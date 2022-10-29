@@ -1,13 +1,74 @@
-@import"../../../../assets/styles/settings.global.scss";
-.login { 
-    &-main {
-        width: 100vw;
-        height: 100vh;
-        background-color: $primary;
-        color: $white;
-        text-align: center;
-    }
-    &-container{
+@import "../../../../assets/styles/settings.global.scss";
+.login {
+  &-main {
+    width: 100vw;
+    height: 100vh;
+    background-color: $primary;
+    color: $white;
+    text-align: center;
+    display: grid;
+    grid-template-columns: auto;
+    justify-content: center;
+    align-items: center;
+  }
 
+  &-container {
+    button {
+      font-weight: bold;
+      font-size: 20px;
     }
+  }
+  &-title {
+    padding-bottom: 10px;
+    display: grid;
+    text-align: center;
+    justify-items: center;
+    gap: 5px;
+    p {
+      font-size: 35px;
+      font-weight: bold;
+    }
+    span {
+      font-size: 28px;
+    }
+    img {
+      max-width: 100px;
+    }
+  }
+
+  &-form {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 20px 0;
+    label {
+      color: $white;
+    }
+  }
+}
+
+@include screen("phone-small-landscape") {
+  .login {
+    &-title {
+        padding-bottom: 10px;
+        display: grid;
+        text-align: center;
+        justify-items: center;
+        gap: 0px;
+        p {
+          font-size: 30px;
+          font-weight: bold;
+        }
+        span {
+          font-size: 20px;
+        }
+        img {
+          max-width: 100px;
+        }
+      }
+  }
+}
+
+@include screen("desktop") {
 }

@@ -21,18 +21,23 @@ body {
 .global-input {
   background-color: $inputBackgroud;
   color: $inputColor;
-  border-radius: 5px;
+  border-radius: 10px;
   border-color: $white;
   width: 300px;
   height: 40px;
 }
 
 .global-button {
-  background-color: $primary;
-  border-color: $primary;
-  border-radius: 5px;
+  background-color: $black;
+  border-color: $black;
+  border-radius: 10px;
   min-width: 300px;
   min-height: 40px;
+}
+
+.global-search {
+  background-color: $primary;
+  border-color: $primary;
 }
 
 .global-button:disabled {
@@ -46,13 +51,21 @@ body {
 
 .container-grid {
   display: grid;
-  gap:5px
+  gap: 5px;
 }
 
 .container-flex {
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
+}
+
+.container-flex-center {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
 }
 
 .previous-button {
@@ -87,5 +100,14 @@ body {
     .ant-checkbox-inner:hover {
       border-color: $primary;
     }
+  }
+
+  .ant-input-search
+    > .ant-input-group
+    > .ant-input-group-addon:last-child
+    .ant-input-search-button {
+    padding-top: 0;
+    padding-bottom: 0;
+    border-radius: 0 10px 10px 0;
   }
 }

@@ -12,7 +12,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { NzCheckboxModule } from "ng-zorro-antd/checkbox";
 import { NzFormModule } from "ng-zorro-antd/form";
 import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
-
+import { NzIconModule } from 'ng-zorro-antd/icon';
 @NgModule({
   declarations: [],
   imports: [
@@ -30,6 +30,7 @@ import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
     NzCheckboxModule,
     NzFormModule,
     NzBreadCrumbModule,
+    NzIconModule
   ],
   exports: [
     FormsModule,
@@ -45,6 +46,7 @@ import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
     NzCheckboxModule,
     NzFormModule,
     NzBreadCrumbModule,
+    NzIconModule
   ],
 })
 export class NgDesingModule {}

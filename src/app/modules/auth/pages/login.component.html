@@ -1,5 +1,21 @@
-<section class="login-main">
+<div class="login-main">
   <div class="login-container">
-    <p>Inicio de sesión</p>
+    <div class="login-title container-flex-center">
+      <p>Créditos la suerte</p>
+      <img src="../../../../assets/icons/dollar.png" alt="logo" />
+      <span>Inicio de sesión</span>
+    </div>
+
+    <form nz-form class="login-form">
+      <input class="global-input" nz-input placeholder="Usuario" />
+      <input class="global-input" nz-input placeholder="Contraseña" />
+      <label
+        class="login-remember checkbox checkbox-hover"
+        nz-checkbox
+        formControlName="remember"
+        >Remember me</label
+      >
+      <button class="global-button" nz-button nzType="primary" [routerLink]="['/home']" routerLinkActive="router-link-active" >Enviar</button>
+    </form>
   </div>
-</section>
+</div>
