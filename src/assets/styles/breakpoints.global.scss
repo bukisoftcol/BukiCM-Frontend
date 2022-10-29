@@ -1,0 +1,26 @@
+$breakpoints: (
+  'phone-mini' : 360px,
+  'phone-mini-plus' : 392px,
+  'phone' : 375px,
+  'phone-plus' : 414px,
+  'phone-small-landscape' : 667px,
+  'phone-landscape' : 736px,
+  'tablet-portrait': 768px,
+  'phone-big-landscape' : 812px,
+  'tablet-landscape': 1024px,
+  'desktop' : 1280px,
+  'big-desktop': 1920px
+) !default;
+
+@mixin screen($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint){
+      @media (min-width: map-get($breakpoints, $breakpoint)){
+        @content;
+      }
+    }
+    @else{
+        @warn "Unfortunately,  can not be found. "
+        + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    }
+  
+  }

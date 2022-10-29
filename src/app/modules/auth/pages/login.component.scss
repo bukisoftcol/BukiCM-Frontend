@@ -1,0 +1,13 @@
+@import"../../../../assets/styles/settings.global.scss";
+.login { 
+    &-main {
+        width: 100vw;
+        height: 100vh;
+        background-color: $primary;
+        color: $white;
+        text-align: center;
+    }
+    &-container{
+
+    }
+}

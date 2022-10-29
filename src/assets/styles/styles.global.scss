@@ -1,0 +1,91 @@
+@import "./fonts.global.scss";
+
+html,
+body {
+  height: 100%;
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: "OpenSans", "Helvetica Neue", sans-serif;
+}
+
+* {
+  font-size: 14px;
+  margin: 0;
+  font-family: "OpenSans-Regular", "Helvetica Neue", sans-serif;
+}
+
+//generals class
+.global-input {
+  background-color: $inputBackgroud;
+  color: $inputColor;
+  border-radius: 5px;
+  border-color: $white;
+  width: 300px;
+  height: 40px;
+}
+
+.global-button {
+  background-color: $primary;
+  border-color: $primary;
+  border-radius: 5px;
+  min-width: 300px;
+  min-height: 40px;
+}
+
+.global-button:disabled {
+  background-color: $disabledColor;
+  border-color: $disabledColor;
+  color: $gray;
+  border-radius: 5px;
+  min-width: 300px;
+  min-height: 40px;
+}
+
+.container-grid {
+  display: grid;
+  gap:5px
+}
+
+.container-flex {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.previous-button {
+  max-width: 3.438rem;
+  max-height: 3.438rem;
+  cursor: pointer;
+}
+
+.shadow-hover:hover {
+  filter: drop-shadow(0 2px 5px $gray);
+}
+
+//fonts class
+.openSans-extraBold {
+  font-family: "OpenSans-ExtraBold", "Helvetica Neue", sans-serif;
+}
+
+.openSans-semiBold {
+  font-family: "OpenSans-SemiBold", "Helvetica Neue", sans-serif;
+}
+
+//ng-zorro
+::ng-deep {
+  .checkbox {
+    .ant-checkbox-checked .ant-checkbox-inner {
+      background-color: $primary;
+      border-color: $primary;
+    }
+  }
+
+  .checkbox-hover:hover {
+    .ant-checkbox-inner:hover {
+      border-color: $primary;
+    }
+  }
+}
