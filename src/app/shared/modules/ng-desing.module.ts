@@ -13,6 +13,7 @@ import { NzCheckboxModule } from "ng-zorro-antd/checkbox";
 import { NzFormModule } from "ng-zorro-antd/form";
 import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 @NgModule({
   declarations: [],
   imports: [
@@ -30,7 +31,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
     NzCheckboxModule,
     NzFormModule,
     NzBreadCrumbModule,
-    NzIconModule
+    NzIconModule,
+    NzSelectModule
   ],
   exports: [
     FormsModule,
@@ -46,7 +48,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
     NzCheckboxModule,
     NzFormModule,
     NzBreadCrumbModule,
-    NzIconModule
+    NzIconModule,
+    NzSelectModule
   ],
 })
 export class NgDesingModule {}

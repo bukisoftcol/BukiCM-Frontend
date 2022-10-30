@@ -24,13 +24,17 @@
       nzType="plus-circle"
       nzTheme="outline"
       style="font-size: 45px; cursor: pointer; width: 10px"
+      [routerLink]="['/new-credit']"  
     ></span>
   </div>
 
   <div class="home-cards">
-
     <div class="home-cards-item" *ngFor="let item of data">
-      <div class="home-cards-item-number home-cards-item-number-{{ item.colorNumber }}">
+      <div
+        class="home-cards-item-number home-cards-item-number-{{
+          item.colorNumber
+        }}"
+      >
         <span>{{ item.id }}</span>
       </div>
       <div class="home-cards-item-customer">
@@ -39,10 +43,9 @@
           <span nz-icon nzType="eye"></span>
         </button>
       </div>
-      <div class="home-cards-item-tag home-cards-item-tag-{{ item.colorTag }}"></div>
+      <div
+        class="home-cards-item-tag home-cards-item-tag-{{ item.colorTag }}"
+      ></div>
     </div>
-
-
-
   </div>
 </div>

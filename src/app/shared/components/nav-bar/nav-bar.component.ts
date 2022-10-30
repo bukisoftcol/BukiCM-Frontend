@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 
 @Component({
   selector: 'app-nav-bar',
@@ -7,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class NavBarComponent implements OnInit {
 
-  constructor() { }
+  constructor(private route : Router) { }
 
   ngOnInit(): void {
   }
@@ -15,6 +16,7 @@ export class NavBarComponent implements OnInit {
   routing(route : string) : void { 
     console.log(route);
     
+    this.route.navigate(["/", route])
   }
 
 }

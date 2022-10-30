@@ -1,0 +1,37 @@
+@import "../../../../assets/styles/settings.global.scss";
+
+.credit {
+  &-main {
+    width: 100vw;
+    height: 90%;
+    display: grid;
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: 10px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    button {
+      max-width: 150px;
+    }
+  }
+  &-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 25px;
+  }
+  &-form {
+    width: 100vw;
+    height: 100%;
+    overflow-y: scroll;
+    display: grid;
+    text-align: left;
+    grid-template-columns: auto;
+    justify-content: center;
+    p {
+      padding-left: 5px;
+    }
+  }
+  button {
+    color: $white;
+  }
+}

@@ -13,17 +13,20 @@
 
 .home {
   &-main {
-    padding: 10px;
+    padding-top: 15px;
+    padding-bottom: 15px;
     display: grid;
     justify-content: center;
-    gap: 10px;
+    gap: 15px;
+    width: 100vw;
+    height: 100%;
   }
   &-search {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: 82% 18%;
     align-items: center;
     align-content: center;
-    gap: 10px;
+    gap: 0px;
     padding-left: 9px;
 
     .ant-btn {
@@ -38,10 +41,10 @@
     flex-wrap: nowrap;
     gap: 5px;
     overflow-y: scroll;
-    height: 500px;
+    height: 100%;
     padding: 10px;
     &-item {
-      width: 330px;
+      width: 300px;
       height: 102px;
       background-color: $white;
       border-radius: 20px;
@@ -99,7 +102,7 @@
         align-items: center;
         justify-items: center;
         span {
-          font-size: 25px;
+          font-size: 20px;
         }
         button {
           background-color: $black;
@@ -138,6 +141,34 @@
       &-tag-gray {
         background-color: $gray;
         border: 1 solid $gray;
+      }
+    }
+  }
+}
+
+@include screen("phone") {
+  .home {
+    &-search {
+      gap: 10px;
+    }
+
+    &-cards {
+      &-item {
+        width: 350px;
+      }
+    }
+  }
+}
+
+@include screen("phone-plus") {
+  .home {
+    &-search {
+      gap: 10px;
+    }
+
+    &-cards {
+      &-item {
+        width: 390px;
       }
     }
   }

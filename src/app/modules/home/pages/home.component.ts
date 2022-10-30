@@ -42,6 +42,20 @@ export class HomeComponent implements OnInit {
       colorNumber: "green",
       colorTag: "",
     },
+    {
+      id: 6,
+      name: "Luis",
+      lastName: "Lopez",
+      colorNumber: "green",
+      colorTag: "",
+    },
+    {
+      id: 7,
+      name: "Luis",
+      lastName: "Lopez",
+      colorNumber: "green",
+      colorTag: "",
+    },
   ];
 
   constructor() {}
