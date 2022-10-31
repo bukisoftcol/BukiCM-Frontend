@@ -1,5 +1,16 @@
 @import "../../../../assets/styles/settings.global.scss";
 
+.global-search {
+  height: 40px;
+  width: 50px;
+  border-radius: 15px;
+}
+
+.global-input-search {
+  height: 40px;
+  border-radius: 15px;
+}
+
 .credit {
   &-main {
     width: 100vw;
@@ -8,7 +19,7 @@
     grid-template-columns: auto;
     justify-items: center;
     gap: 10px;
-    padding-top: 25px;
+    padding-top: 20px;
     padding-bottom: 25px;
     button {
       max-width: 150px;
@@ -18,6 +29,10 @@
     text-align: center;
     font-weight: bold;
     font-size: 25px;
+    padding-bottom: 20px;
+  }
+  &-search { 
+    padding-bottom: 15px;
   }
   &-form {
     width: 100vw;

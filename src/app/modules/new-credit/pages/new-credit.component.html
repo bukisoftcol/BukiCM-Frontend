@@ -4,6 +4,26 @@
   <div class="credit-form">
     <span class="credit-title">Nuevo crédito</span>
 
+    <div class="credit-search">
+      <div class="credit-search-section">
+        <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+          <input
+            type="text"
+            nz-input
+            placeholder="Búsqueda por nombre del cliente"
+            class="global-input-search"
+          />
+        </nz-input-group>
+  
+        <ng-template #suffixIconButton>
+          <button nz-button nzType="primary" nzSearch class="global-search">
+            <span nz-icon nzType="search" style="font-size: 25px"></span>
+          </button>
+        </ng-template>
+      </div>
+
+    </div>
+
     <p>Posición</p>
     <input class="global-input" nz-input placeholder="" />
     <p>Nombre y Apellido</p>
