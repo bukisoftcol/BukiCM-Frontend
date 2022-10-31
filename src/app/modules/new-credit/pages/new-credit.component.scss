@@ -11,6 +11,10 @@
   border-radius: 15px;
 }
 
+.global-input {
+  width: 340px;
+}
+
 .credit {
   &-main {
     width: 100vw;
@@ -31,7 +35,7 @@
     font-size: 25px;
     padding-bottom: 20px;
   }
-  &-search { 
+  &-search {
     padding-bottom: 15px;
   }
   &-form {

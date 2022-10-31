@@ -23,7 +23,7 @@ body {
   color: $inputColor;
   border-radius: 10px;
   border-color: $white;
-  width: 300px;
+  min-width: 300px;
   height: 40px;
 }
 

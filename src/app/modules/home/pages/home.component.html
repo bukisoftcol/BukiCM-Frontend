@@ -39,7 +39,7 @@
       </div>
       <div class="home-cards-item-customer">
         <span>{{ item.name }} {{ item.lastName }}</span>
-        <button nz-button nzType="primary" nzSize="large" nzShape="round">
+        <button nz-button nzType="primary" nzSize="large" nzShape="round" [routerLink]="['/customers/details']" >
           <span nz-icon nzType="eye"></span>
         </button>
       </div>

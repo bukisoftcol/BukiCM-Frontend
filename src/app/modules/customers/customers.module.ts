@@ -2,13 +2,20 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { CustomersRoutingModule } from './customers-routing.module';
+import { CustomersDetailsComponent } from './pages/customers-details/customers-details.component';
+import { NgDesingModule } from 'src/app/shared/modules/ng-desing.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    CustomersDetailsComponent, 
+  ],
   imports: [
     CommonModule,
-    CustomersRoutingModule
+    CustomersRoutingModule,
+    NgDesingModule,
+    SharedModule
   ]
 })
 export class CustomersModule { }

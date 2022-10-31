@@ -1,0 +1,72 @@
+<app-nav-bar></app-nav-bar>
+<div class="customers-detail-main">
+  <p class="customers-detail-title">Detalles del cliente</p>
+  <div class="customers-detail-nav">
+    <div class="customers-detail-position"><span>Posición: 1</span></div>
+    <button
+      class="customers-detail-button-liquidate"
+      nz-button
+      nzType="primary"
+    >
+      Liquidar
+    </button>
+    <button class="customers-detail-button-edit" nz-button nzType="primary">
+      Editar
+    </button>
+    <button class="customers-detail-button-cash" nz-button nzType="primary">
+      Cobrar
+    </button>
+  </div>
+
+  <div class="customers-detail-date">
+    <p>Inicio: 26/10/2022</p>
+    <p>Finalización: 26/12/2022</p>
+  </div>
+
+  <div class="customers-detail-info">
+    <p>
+      Nombre: <span>{{ name }}</span>
+    </p>
+    <p>Doc ID: <span>9288282828 </span></p>
+    <p>Barrio: <span> Las américas </span></p>
+    <p>Dirección: <span> Calle 45, #3-21 </span></p>
+    <p>Ocupación: <span>Vigilante </span></p>
+    <p>Celular: <span>300-2301234 </span></p>
+    <div class="customers-detail-actions">
+      <img
+        class="customers-detail-icons"
+        src="../../../../../assets/icons/gps.png"
+        alt="gps logo"
+      />
+      <img
+        class="customers-detail-icons"
+        src="../../../../../assets/icons/whatsapp.png"
+        alt="whatsapp logo"
+      />
+    </div>
+  </div>
+
+  <div class="customers-detail-reference">
+    <p>Referencia: <span>Alicia Torrado</span></p>
+    <p>Celular: <span>342-3939933</span></p>
+    <div class="customers-detail-actions">
+      <img class="customers-detail-icons" src="../../../../../assets/icons/gps.png" alt="gps logo">
+    <img class="customers-detail-icons" src="../../../../../assets/icons/whatsapp.png" alt="whatsapp logo">
+    </div>
+  </div>
+
+  <div class="customers-detail-values">
+    <p>Valor del crédito: <span>$1.000.000</span></p>
+    <p>Valor cuota: <span>$40.000</span></p>
+    <p>Cuotas abonadas: <span>4</span></p>
+  </div>
+
+  <div class="customers-detail-footer">
+    <button class="customers-detail-footer-pay" nz-button nzType="primary">
+      Abonar
+    </button>
+    <button class="customers-detail-footer-balance" nz-button nzType="primary">
+      Saldo
+    </button>
+  </div>
+</div>

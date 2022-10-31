@@ -1,7 +1,9 @@
-
-@import"../../../../assets/styles/settings.global.scss";
+@import "../../../../assets/styles/settings.global.scss";
 
 nav {
   background-color: $primary !important;
   color: $white !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
