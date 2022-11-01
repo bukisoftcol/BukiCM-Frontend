@@ -1,12 +1,11 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-light">
   <div class="container-fluid">
-    <a class="navbar-brand" style="font-size: 20px;"
+    <p class="navbar-brand" style="font-size: 20px"
       >Creditos la suerte
       <img
-        style="max-width: 30px; margin-left:10px; margin-right:10px"
         src="../../../../assets/icons/dollar.png"
         alt="logo dollar"
-    /></a>
+    /></p>
 
     <button
       class="navbar-toggler"
@@ -41,25 +40,36 @@
           <a class="nav-link active" (click)="routing('')">Clavos</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')">Base del día</a>
+          <a class="nav-link active" (click)="routing('basis-daily')"
+            >Base del día</a
+          >
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')">Gastos</a>
+          <a class="nav-link active" (click)="routing('expenses')">Gastos</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('report-daily')">Informe diario</a>
+          <a class="nav-link active" (click)="routing('report-daily')"
+            >Informe diario</a
+          >
         </li>
         <li class="nav-item">
           <a class="nav-link active" (click)="routing('')">Sincronizar</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')">Crear un usuario</a>
+          <a class="nav-link active" (click)="routing('users')">Gestion de usuarios</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')">Cerrar sesión</a>
+          
         </li>
       </ul>
-      <form class="d-flex"></form>
+
+      
+      <form class="d-flex">
+        <p class="nav-link active nav-close-session" (click)="routing('')">Cerrar sesión</p>
+      </form>
     </div>
   </div>
 </nav>
+
+
+ 

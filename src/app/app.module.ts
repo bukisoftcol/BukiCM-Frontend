@@ -10,19 +10,19 @@ import en from "@angular/common/locales/en";
 import { FormsModule } from "@angular/forms";
 import { HttpClientModule } from "@angular/common/http";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { CustomersComponent } from "./modules/customers/pages/customers.component";
-import { UsersComponent } from "./modules/users/pages/users.component";
+import { NgDesingModule } from "./shared/modules/ng-desing.module";
 
 registerLocaleData(en);
 
 @NgModule({
-  declarations: [AppComponent, CustomersComponent, UsersComponent],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
     BrowserAnimationsModule,
+    NgDesingModule
   ],
   providers: [{ provide: NZ_I18N, useValue: en_US }],
   bootstrap: [AppComponent],

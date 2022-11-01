@@ -12,7 +12,7 @@
 }
 
 .global-input {
-  width: 340px;
+  width: 370px;
 }
 
 .credit {
@@ -52,5 +52,19 @@
   }
   button {
     color: $white;
+  }
+}
+
+@include screen("tablet-landscape") {
+  .credit {
+  }
+}
+
+@include screen("desktop") {
+  .credit {
+    &-form {
+      grid-template-columns: auto auto auto auto;
+      gap: 10px;
+    }
   }
 }

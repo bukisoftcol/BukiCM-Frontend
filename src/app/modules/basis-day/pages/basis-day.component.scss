@@ -1,0 +1,96 @@
+@import "../../../../assets/styles/settings.global.scss";
+
+.basis {
+  &-main {
+    width: 100vw;
+    height: 90%;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 20px;
+  }
+  &-title {
+    font-size: 25px;
+  }
+
+  &-add {
+    width: 100%;
+    background-color: $inputBackgroud;
+    padding: 10px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 15px;
+    p {
+      font-size: 16px;
+    }
+    input {
+      min-height: 40px;
+      border-radius: 10px;
+    }
+    button {
+      border-radius: 10px;
+      background-color: $black;
+      border-color: $black;
+      font-size: 20px;
+      min-height: 40px;
+    }
+  }
+  &-registers {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    background-color: $inputBackgroud;
+    padding: 10px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 10px;
+
+    p {
+      font-size: 16px;
+      padding-bottom: 10px;
+    }
+    &-item {
+      display: grid;
+      grid-template-columns: auto auto auto;
+      background-color: $black;
+      color: $white;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      span {
+        font-size: 18px;
+      }
+      &-num {
+        background-color: $primary;
+        max-width: 30px;
+        border-radius: 25px;
+      }
+    }
+  }
+  &-total {
+    text-align: center;
+    background-color: $primary;
+    border-radius: 10px;
+    span {
+      font-size: 25px;
+      font-weight: bold;
+      color: $white;
+    }
+  }
+}
+
+@include screen("desktop") {
+  .basis {
+    &-main {
+      padding: 50px 500px 50px 500px;
+    }
+    &-add,
+    &-registers {
+      p {
+        font-size: 22px;
+      }
+    }
+  }
+}

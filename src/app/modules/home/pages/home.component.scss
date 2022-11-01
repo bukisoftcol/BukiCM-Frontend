@@ -97,7 +97,6 @@
         background-color: $gray;
         border: 1 solid $gray;
       }
-
       &-customer {
         display: grid;
         align-items: center;
@@ -170,6 +169,32 @@
     &-cards {
       &-item {
         width: 390px;
+      }
+    }
+  }
+}
+
+@include screen("tablet-landscape") {
+  .home {
+    &-search {
+      gap: 100px;
+    }
+    &-cards {
+      &-item {
+        width: 900px;
+        height: 102px;
+        background-color: $white;
+        border-radius: 20px;
+        border: 1px solid $gray-border;
+        display: grid;
+        grid-template-columns: 20% 60% 20%;
+        padding-left: 15px;
+        justify-items: center;
+        &-customer {
+          span {
+            font-size: 24px;
+          }
+        }
       }
     }
   }

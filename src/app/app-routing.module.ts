@@ -39,6 +39,20 @@ const routes: Routes = [
         (m) => m.ReportDailyModule
       ),
   },
+  {
+    path: "basis-daily",
+    loadChildren: () =>
+      import("./modules/basis-day/basis-day.module").then(
+        (m) => m.BasisDayModule
+      ),
+  },
+  {
+    path: "expenses",
+    loadChildren: () =>
+      import("./modules/expenses/expenses.module").then(
+        (m) => m.ExpensesModule
+      ),
+  },
 ];
 
 @NgModule({
