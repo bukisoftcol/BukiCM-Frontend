@@ -8,6 +8,7 @@
     display: grid;
     grid-template-columns: auto;
     gap: 20px;
+    align-content: flex-start;
   }
   &-title {
     font-size: 25px;
@@ -27,13 +28,6 @@
     input {
       min-height: 40px;
       border-radius: 10px;
-    }
-    button {
-      border-radius: 10px;
-      background-color: $black;
-      border-color: $black;
-      font-size: 20px;
-      min-height: 40px;
     }
   }
   &-registers {

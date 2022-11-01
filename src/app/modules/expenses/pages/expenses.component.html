@@ -1,17 +1,20 @@
 <app-nav-bar></app-nav-bar>
 
 <div class="expenses-main">
-  <p class="expenses-title">Gastos</p>
-
-  <div class="expenses-add">
+  <p *ngIf="!isVisibleRegisters" class="expenses-title">Gastos</p>
+  <div *ngIf="!isVisibleRegisters" class="expenses-add">
     <p>Ingresa el valor</p>
     <input nz-input placeholder="" />
     <p>Observación</p>
     <textarea nz-input placeholder=""></textarea>
-    <button nz-button nzType="primary">Guardar</button>
+    <button class="expenses-btn-save" nz-button nzType="primary">Guardar</button>
+    <button class="expenses-btn-reg" nz-button nzType="primary" (click)="visibleRegisters()">
+      Ver registros
+    </button>
   </div>
 
-  <div class="expenses-registers">
+  <p *ngIf="isVisibleRegisters" class="expenses-title">Registro de gastos</p>
+  <div *ngIf="isVisibleRegisters" class="expenses-registers">
     <p>Registros</p>
     <div class="expenses-registers-item">
       <div class="expenses-registers-item-section">
@@ -94,8 +97,16 @@
       <p>Gasolina de la moto gastada en la madrugada</p>
     </div>
   </div>
-
-  <div class="expenses-total">
-    <span>TOTAL: $200.000</span>
+  <div *ngIf="isVisibleRegisters" class="expenses-total">
+    <span *ngIf="isVisibleRegisters">TOTAL: $200.000</span>
   </div>
+  <button
+    *ngIf="isVisibleRegisters"
+    nz-button
+    nzType="primary"
+    (click)="visibleRegisters()"
+    class="expenses-btn-back"
+  >
+    Regresar
+  </button>
 </div>
