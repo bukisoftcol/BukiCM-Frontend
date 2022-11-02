@@ -33,6 +33,7 @@ export class NewCreditComponent implements OnInit {
 
   buildForm(): void {
     this.reactiveForm = this.fb.group({
+      searchCustomer: new FormControl("", [Validators.required]),
       position: new FormControl("", [Validators.required]),
       name: new FormControl("", [Validators.required]),
       lastName: new FormControl("", [Validators.required]),
@@ -100,7 +101,60 @@ export class NewCreditComponent implements OnInit {
       });
   }
 
+  getCustomerById(): void {
+    const identification = this.reactiveForm.get("searchCustomer")?.value;
+
+    if (identification.length > 0) {
+      this.newCreditService
+        .getCustomer(identification)
+        .pipe(untilDestroyed(this))
+        .subscribe((response: IHome.IHomeResponse) => {
+          if (response.error === null) {
+            if (response.result.length > 0) {
+              this.setCustomerData(response.result[0]);
+            } else {
+              this.createNotification(
+                "success",
+                "",
+                "El usuario no está aún registrado"
+              );
+            }
+          } else if (!response) {
+            this.createNotification(
+              "error",
+              "Algo salió mal",
+              "Verifica tu conexión a internet e intentalo nuevamente."
+            );
+          }
+        });
+    } else {
+      this.createNotification(
+        "info",
+        "Espacio vacío",
+        "Debes suministrar una cédula válida."
+      );
+    }
+  }
+
+  setCustomerData(customer: any): void {
+    this.reactiveForm.get("name")?.setValue(customer.name);
+    this.reactiveForm.get("lastName")?.setValue(customer.lastName);
+    this.reactiveForm.get("identification")?.setValue(customer.identification);
+    this.reactiveForm.get("neighborhood")?.setValue(customer.neighborhood);
+    this.reactiveForm.get("address")?.setValue(customer.address);
+    this.reactiveForm.get("career")?.setValue(customer.career);
+    this.reactiveForm.get("phone")?.setValue(customer.phone);
+    this.reactiveForm.get("referenceName")?.setValue(customer.referenceName);
+    this.reactiveForm.get("referencePhone")?.setValue(customer.referencePhone);
+  }
+
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
+  }
+
+  sumTotal(): void {
+    const capital = this.reactiveForm.get("capitalValue")?.value;
+    const interests = this.reactiveForm.get("interests")?.value;
+    this.reactiveForm.get("totalCredit")?.setValue(capital + interests);
   }
 }

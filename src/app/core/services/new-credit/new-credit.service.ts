@@ -23,4 +23,18 @@ export class NewCreditService {
         })
       );
   }
+
+  getCustomer(identification: string) {
+    return this.http
+      .get(`${environment.urlMockApi}/get-customer/${identification}`)
+      .pipe(
+        map((request: any): any => {
+          return request;
+        }),
+        catchError((e) => {
+          console.log("An error has occurred");
+          return of(false);
+        })
+      );
+  }
 }
