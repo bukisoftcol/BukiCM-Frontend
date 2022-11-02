@@ -1,6 +1,15 @@
 <app-nav-bar></app-nav-bar>
 
-<div class="home-main">
+<div *ngIf="isLoading" class="home-spinner">
+  <div
+    class="spinner-border"
+    style="width: 3rem; height: 3rem"
+    role="status"
+  ></div>
+  <span class="">Cargando...</span>
+</div>
+
+<div *ngIf="isVisibleMain" class="home-main">
   <div class="home-search">
     <div class="home-search-section">
       <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -9,6 +18,7 @@
           nz-input
           placeholder="Búsqueda por nombre del cliente"
           class="global-input-search"
+          [(ngModel)]="filterByName" name="filterByName"
         />
       </nz-input-group>
 
@@ -24,22 +34,28 @@
       nzType="plus-circle"
       nzTheme="outline"
       style="font-size: 45px; cursor: pointer; width: 10px"
-      [routerLink]="['/new-credit']"  
+      [routerLink]="['/new-credit']"
     ></span>
   </div>
 
   <div class="home-cards">
-    <div class="home-cards-item" *ngFor="let item of data">
+    <div class="home-cards-item" *ngFor="let item of data | filter:filterByName">
       <div
         class="home-cards-item-number home-cards-item-number-{{
-          item.colorNumber
+          item.colorNum
         }}"
       >
-        <span>{{ item.id }}</span>
+        <span>{{ item?.id }}</span>
       </div>
       <div class="home-cards-item-customer">
-        <span>{{ item.name }} {{ item.lastName }}</span>
-        <button nz-button nzType="primary" nzSize="large" nzShape="round" [routerLink]="['/customers/details']" >
+        <span>{{ item?.name }} {{ item?.lastName }}</span>
+        <button
+          nz-button
+          nzType="primary"
+          nzSize="large"
+          nzShape="round"
+          (click)="details(item.id)"
+        >
           <span nz-icon nzType="eye"></span>
         </button>
       </div>
@@ -49,3 +65,137 @@
     </div>
   </div>
 </div>
+
+<div *ngIf="isVisibleDetail" class="customers-detail-main">
+  <p class="customers-detail-title">Detalles del cliente</p>
+  <div class="customers-detail-nav">
+    <div class="customers-detail-position">
+      <span>Posición: {{ creditDetail?.uuid }}</span>
+    </div>
+    <button
+      class="customers-detail-button-liquidate"
+      nz-button
+      nzType="primary"
+    >
+      Liquidar
+    </button>
+    <button class="customers-detail-button-edit" nz-button nzType="primary">
+      Editar
+    </button>
+    <button class="customers-detail-button-cash" nz-button nzType="primary">
+      Cobrar
+    </button>
+  </div>
+
+  <div class="customers-detail-date">
+    <p>Inicio: {{ creditDetail?.details.startDate }}</p>
+    <p>Finalización: {{ creditDetail?.details.finishDate }}</p>
+  </div>
+
+  <div class="customers-detail-info">
+    <p>
+      Nombre: <span>{{ creditDetail?.name }}</span>
+    </p>
+    <p>
+      Doc ID: <span>{{ creditDetail?.details.identification }} </span>
+    </p>
+    <p>
+      Barrio: <span> {{ creditDetail?.details.neighborhood }} </span>
+    </p>
+    <p>
+      Dirección: <span> {{ creditDetail?.details.address }} </span>
+    </p>
+    <p>
+      Ocupación: <span> {{ creditDetail?.details.neighborhood }} </span>
+    </p>
+    <p>
+      Celular: <span> {{ creditDetail?.details.phone }} </span>
+    </p>
+    <div class="customers-detail-actions">
+      <img
+        class="customers-detail-icons"
+        src="../../../../../assets/icons/gps.png"
+        alt="gps logo"
+      />
+      <a target="_black" href="https://wa.me/+57{{ creditDetail?.details.phone  }}?text=%C2%A1Hola+buenos+días!">
+        <img
+          class="customers-detail-icons"
+          src="../../../../../assets/icons/whatsapp.png"
+          alt="whatsapp logo"
+        />
+      </a>
+    </div>
+  </div>
+
+  <div class="customers-detail-reference">
+    <p>
+      Referencia: <span> {{ creditDetail?.details?.reference }} </span>
+    </p>
+    <p>
+      Celular: <span> {{ creditDetail?.details?.phoneReference }} </span>
+    </p>
+    <div class="customers-detail-actions">
+      <img
+        class="customers-detail-icons"
+        src="../../../../../assets/icons/gps.png"
+        alt="gps logo"
+      />
+      <a 
+        target="_black" 
+        href="https://wa.me/+57{{ creditDetail?.details?.phoneReference  }}?text=%C2%A1Hola+buenos+días!"
+      >
+        <img
+          class="customers-detail-icons"
+          src="../../../../../assets/icons/whatsapp.png"
+          alt="whatsapp logo"
+        />
+      </a>
+    </div>
+  </div>
+
+  <div class="customers-detail-values">
+    <p>
+      Valor del crédito: <span>{{ creditDetail?.details?.totalCredit }} </span>
+    </p>
+    <p>
+      Valor cuota: <span>{{ creditDetail?.details?.quotaValue }} </span>
+    </p>
+    <p>
+      Cuotas abonadas: <span>{{ creditDetail?.details?.quotasPaid }} </span>
+    </p>
+  </div>
+
+  <div class="customers-detail-footer">
+    <button class="customers-detail-footer-pay" nz-button nzType="primary" (click)="pay()" >
+      Abonar
+    </button>
+    <button class="customers-detail-footer-balance" nz-button nzType="primary" (click)="showModal()">
+      Saldo
+    </button>
+  </div>
+
+  <button
+    class="expenses-btn-back"
+    nz-button
+    nzType="primary"
+    (click)="details(0)"
+  >
+    Regresar
+  </button>
+</div>
+
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="Saldo del crédito"  nzOkText="Aceptar" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+  <ng-container *nzModalContent>
+    <p style="font-size:25px;">${{ creditDetail?.details?.paymentBalance }}</p>
+  </ng-container>
+</nz-modal>
+
+<nz-modal [(nzVisible)]="isVisiblePay" nzTitle="Abono de crédito" nzOkText="Guardar" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+  <ng-container *nzModalContent>
+    <div class="container-modal-main">
+      <p style="font-size:20px;">Ingrese el valor del abono</p>
+      <input type="number" [(ngModel)]="payQuota" nz-input placeholder="$"  />
+    </div>    
+  </ng-container>
+</nz-modal>

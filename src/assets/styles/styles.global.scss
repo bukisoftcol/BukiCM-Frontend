@@ -114,6 +114,15 @@ body {
   min-height: 40px;
 }
 
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+input[type=number] { -moz-appearance:textfield; }
+
 //ng-zorro
 ::ng-deep {
   .checkbox {
@@ -136,5 +145,10 @@ body {
     padding-top: 0;
     padding-bottom: 0;
     border-radius: 0 10px 10px 0;
+  }
+
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    border-radius: 10px;
+    background-color: $inputBackgroud;
   }
 }

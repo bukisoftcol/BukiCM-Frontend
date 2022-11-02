@@ -1,64 +1,115 @@
 import { Component, OnInit } from "@angular/core";
+import { HomeService } from "src/app/core/services/home/home.service";
+import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
+import { IHome } from "src/app/core/models/home.interface";
+import { NzNotificationService } from "ng-zorro-antd/notification";
 
+@UntilDestroy()
 @Component({
   selector: "app-home",
   templateUrl: "./home.component.html",
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-  data = [
-    {
-      id: 1,
-      name: "Paola",
-      lastName: "Torres",
-      colorNumber: "green",
-      colorTag: "red",
-    },
-    {
-      id: 2,
-      name: "Fernando",
-      lastName: "Lopez",
-      colorNumber: "gray",
-      colorTag: "blue",
-    },
-    {
-      id: 3,
-      name: "Lizeth",
-      lastName: "Rivas",
-      colorNumber: "red",
-      colorTag: "green",
-    },
-    {
-      id: 4,
-      name: "Ximena",
-      lastName: "Alvarez",
-      colorNumber: "green",
-      colorTag: "",
-    },
-    {
-      id: 5,
-      name: "Luis",
-      lastName: "Lopez",
-      colorNumber: "green",
-      colorTag: "",
-    },
-    {
-      id: 6,
-      name: "Luis",
-      lastName: "Lopez",
-      colorNumber: "green",
-      colorTag: "",
-    },
-    {
-      id: 7,
-      name: "Luis",
-      lastName: "Lopez",
-      colorNumber: "green",
-      colorTag: "",
-    },
-  ];
+  data: IHome.Result[] = [];
+  creditDetail: any = {};
+  isVisibleMain: boolean = false;
+  isVisibleDetail: boolean = false;
+  isLoading: boolean = true;
+  whatsapp: string = "https://wa.me/+573044186996?text=%C2%A1Estoy+interesado!";
+  isVisible = false;
+  isVisiblePay = false;
+  payQuota: string = "";
+  idCredit: number = 0;
+  filterByName : string = '';
 
-  constructor() {}
+  constructor(
+    private homeService: HomeService,
+    private notification: NzNotificationService
+  ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.getCredits();
+  }
+
+  getCredits(): void {
+    this.homeService
+      .getCredits()
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IHome.IHomeResponse) => {
+        if (response.error === null) {
+          this.data = response.result;
+          this.isVisibleMain = true;
+          this.isLoading = false;
+        } else if (!response) {
+          this.createNotification(
+            "error",
+            "Algo salió mal",
+            "Verifica tu conexión a internet e intentalo nuevamente."
+          );
+        }
+      });
+  }
+
+  details(id: number): void {
+    if (id > 0) {
+      const filter = this.data.filter((item) => item.id === id);
+      this.creditDetail = filter[0];
+    }
+    this.isVisibleMain = !this.isVisibleMain;
+    this.isVisibleDetail = !this.isVisibleDetail;
+  }
+
+  createNotification(type: string, title: string, message: string): void {
+    this.notification.create(type, title, message);
+  }
+
+  showModal(): void {
+    this.isVisible = true;
+  }
+
+  handleOk(): void {
+    this.isVisible = false;
+    if (this.payQuota.toString().length > 0) {
+      this.saveQuotaPay();
+      this.isVisiblePay = false;
+      this.payQuota = "";
+    }
+  }
+
+  saveQuotaPay(): void {
+    const data = {
+      idCredit: this.creditDetail.uuid,
+      total: this.payQuota,
+    };
+
+    this.homeService
+      .setPayQuota(data)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IHome.IHomeResponse) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            "Abono realizado correctamente"
+          );
+        } else if (!response) {
+          this.createNotification(
+            "error",
+            "Algo salió mal",
+            "Verifica tu conexión a internet e intentalo nuevamente."
+          );
+        }
+      });
+  }
+
+  handleCancel(): void {
+    this.payQuota = "";
+    this.isVisible = false;
+    this.isVisiblePay = false;
+  }
+
+  pay(): void {
+    this.isVisiblePay = true;
+  }
 }

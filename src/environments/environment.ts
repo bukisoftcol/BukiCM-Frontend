@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  urlMockApi: 'http://localhost:3501/api/v1'
 };
 
 /*

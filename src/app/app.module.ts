@@ -12,6 +12,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { NgDesingModule } from "./shared/modules/ng-desing.module";
 
+
 registerLocaleData(en);
 
 @NgModule({

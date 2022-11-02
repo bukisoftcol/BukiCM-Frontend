@@ -1,7 +1,7 @@
 <app-nav-bar></app-nav-bar>
 
 <div class="credit-main">
-  <div class="credit-form">
+  <form class="credit-form" nz-form [formGroup]="reactiveForm">
     <span class="credit-title">Nuevo crédito</span>
     <div></div>
     <div></div>
@@ -29,57 +29,159 @@
     </div>
 
     <p>Posición</p>
-    <input class="global-input" nz-input placeholder="" />
-    <p>Nombre y Apellido</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="position"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
+
+    <p>Nombre</p>
+    <input
+      formControlName="name"
+      class="global-input"
+      nz-input
+      placeholder=""
+    />
+
+    <p>Apellido</p>
+    <input
+      formControlName="lastName"
+      class="global-input"
+      nz-input
+      placeholder=""
+    />
 
     <p>Documento ID</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="identification"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Barrio</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="neighborhood"
+      class="global-input"
+      nz-input
+      placeholder=""
+    />
 
     <p>Dirección</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="address"
+      class="global-input"
+      nz-input
+      placeholder=""
+    />
 
     <p>Ocupación</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="career"
+      class="global-input"
+      nz-input
+      placeholder=""
+    />
 
     <p>Celular</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="phone"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Referencia</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="referenceName"
+      class="global-input"
+      nz-input
+      placeholder=""
+    />
 
     <p>Celular referencia</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="referencePhone"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Valor capital</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="capitalValue"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Intereses</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="interests"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Total credito</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="totalCredit"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Valor cuota</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="quotaValue"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Tipo de cobro</p>
-    <nz-select style="min-width: 295px">
-      <nz-option nzValue="jack" nzLabel="Diario"></nz-option>
-      <nz-option nzValue="lucy" nzLabel="Semanal"></nz-option>
-      <nz-option nzValue="lucy" nzLabel="Quincenal"></nz-option>
-      <nz-option nzValue="lucy" nzLabel="Mensual"></nz-option>
+    <nz-select formControlName="typePayment" style="min-width: 370px;" >
+      <nz-option nzValue="1" nzLabel="Diario"></nz-option>
+      <nz-option nzValue="2" nzLabel="Semanal"></nz-option>
+      <nz-option nzValue="3" nzLabel="Quincenal"></nz-option>
+      <nz-option nzValue="4" nzLabel="Mensual"></nz-option>
     </nz-select>
 
     <p>Cuotas</p>
-    <input class="global-input" nz-input placeholder="" />
+    <input
+      formControlName="quotaNumbers"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
 
     <p>Seguro</p>
-    <input class="global-input" nz-input placeholder="" />
-  </div>
+    <input
+      formControlName="creditInsurance"
+      class="global-input"
+      nz-input
+      placeholder=""
+      type="number"
+    />
+  </form>
 
-  <button nz-button nzType="primary" class="global-button">Guardar</button>
+  <button
+    nz-button
+    nzType="primary"
+    class="global-button"
+    [disabled]="!reactiveForm.valid"
+    (click) ="question()"
+  >
+    Guardar
+  </button>
 </div>

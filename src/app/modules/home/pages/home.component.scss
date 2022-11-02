@@ -11,12 +11,22 @@
   border-radius: 15px;
 }
 
+.home-spinner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
 .home {
   &-main {
-    padding-top: 15px;
+    padding-top: 25px;
     padding-bottom: 15px;
     display: grid;
     justify-content: center;
+    align-content: flex-start;
     gap: 15px;
     width: 100vw;
     height: 90%;
@@ -195,6 +205,158 @@
             font-size: 24px;
           }
         }
+      }
+    }
+  }
+}
+
+.customers-detail {
+  &-main {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 20px;
+  }
+  &-title {
+    font-size: 25px;
+  }
+  &-nav {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+  }
+  &-position {
+    width: 100%;
+    height: 100%;
+    background-color: $black;
+    color: white;
+
+    display: grid;
+    text-align: center;
+    align-items: center;
+  }
+  &-button {
+    &-liquidate {
+      background-color: $red;
+      border-color: $red;
+      border-radius: 0;
+    }
+    + &-edit {
+      background-color: $orange;
+      border-color: $orange;
+      border-radius: 0;
+    }
+    &-cash {
+      background-color: $green;
+      border-color: $green;
+      border-radius: 0;
+    }
+  }
+  &-date,
+  &-info,
+  &-reference,
+  &-values {
+    background-color: $inputBackgroud;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    padding: 5px;
+    p {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    span {
+      font-size: 16px;
+    }
+  }
+  &-actions {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    padding: 10px;
+  }
+  &-icons {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+  }
+  &-footer {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;
+    &-pay {
+      border-radius: 10px;
+      background-color: $green;
+      border-color: $green;
+    }
+    &-balance {
+      border-radius: 10px;
+      background-color: $orange;
+      border-color: $orange;
+    }
+  }
+}
+
+@include screen("desktop") {
+  .customers-detail {
+    &-main {
+      padding: 50px 300px 50px 300px;
+    }
+    &-title {
+      font-size: 30px;
+    }
+    &-position {
+      span {
+        font-size: 25px;
+      }
+    }
+    &-button {
+      &-liquidate,
+      &-edit,
+      &-cash {
+        font-size: 25px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+    }
+    &-footer {
+      &-pay {
+        border-radius: 10px;
+        background-color: $green;
+        border-color: $green;
+        font-size: 25px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+      &-balance {
+        border-radius: 10px;
+        background-color: $orange;
+        border-color: $orange;
+        font-size: 25px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+    }
+    &-date,
+    &-info,
+    &-reference,
+    &-values {
+      background-color: $inputBackgroud;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      padding: 15px;
+      p {
+        font-weight: bold;
+        font-size: 20px;
+      }
+      span {
+        font-size: 20px;
       }
     }
   }
