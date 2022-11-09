@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
+import { AuthGuard } from "./core/guards/auth.guard";
 
 const routes: Routes = [
   { path: "", pathMatch: "full", redirectTo: "login" },
@@ -9,16 +10,19 @@ const routes: Routes = [
       import("./modules/auth/auth.module").then((m) => m.AuthModule),
   },
   {
+    canActivate: [AuthGuard],
     path: "home",
     loadChildren: () =>
       import("./modules/home/home.module").then((m) => m.HomeModule),
   },
   {
+    canActivate: [AuthGuard],
     path: "users",
     loadChildren: () =>
       import("./modules/users/users.module").then((m) => m.UsersModule),
   },
   {
+    canActivate: [AuthGuard],
     path: "customers",
     loadChildren: () =>
       import("./modules/customers/customers.module").then(
@@ -26,6 +30,7 @@ const routes: Routes = [
       ),
   },
   {
+    canActivate: [AuthGuard],
     path: "new-credit",
     loadChildren: () =>
       import("./modules/new-credit/new-credit.module").then(
@@ -33,6 +38,7 @@ const routes: Routes = [
       ),
   },
   {
+    canActivate: [AuthGuard],
     path: "report-daily",
     loadChildren: () =>
       import("./modules/report-daily/report-daily.module").then(
@@ -40,6 +46,7 @@ const routes: Routes = [
       ),
   },
   {
+    canActivate: [AuthGuard],
     path: "basis-daily",
     loadChildren: () =>
       import("./modules/basis-day/basis-day.module").then(
@@ -47,6 +54,7 @@ const routes: Routes = [
       ),
   },
   {
+    canActivate: [AuthGuard],
     path: "expenses",
     loadChildren: () =>
       import("./modules/expenses/expenses.module").then(

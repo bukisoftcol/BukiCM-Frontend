@@ -14,9 +14,12 @@ export class NavBarComponent implements OnInit {
   }
 
   routing(route : string) : void { 
-    console.log(route);
-    
     this.route.navigate(["/", route])
+  }
+
+  logOutSession(): void {   
+    sessionStorage.removeItem('token');
+    this.route.navigate(["/", "login"]);
   }
 
 }

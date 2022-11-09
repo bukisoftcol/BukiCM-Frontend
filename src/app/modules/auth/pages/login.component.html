@@ -6,16 +6,19 @@
       <span>Inicio de sesión</span>
     </div>
 
-    <form nz-form class="login-form">
-      <input class="global-input" nz-input placeholder="Usuario" />
-      <input class="global-input" nz-input placeholder="Contraseña" />
+    <form nz-form class="login-form" [formGroup]="reactiveForm">
+      <input formControlName="userName" class="global-input" nz-input placeholder="Usuario" />
+      <input formControlName="password" class="global-input" nz-input placeholder="Contraseña" type="password"/>
       <label
         class="login-remember checkbox checkbox-hover"
         nz-checkbox
 
         >Remember me</label
       >
-      <button class="global-button" nz-button nzType="primary" [routerLink]="['/home']" routerLinkActive="router-link-active" >Enviar</button>
+      <button (click)="auth()" class="global-button" nz-button nzType="primary" [disabled]="!reactiveForm.valid || isLoading">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="isLoading"></span>
+        Enviar
+      </button>
     </form>
   </div>
 </div>

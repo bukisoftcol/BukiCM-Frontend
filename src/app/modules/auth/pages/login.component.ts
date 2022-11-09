@@ -1,19 +1,73 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import { Router } from "@angular/router";
+import { NzNotificationService } from "ng-zorro-antd/notification";
+import { LoginService } from "../../../core/services/auth/login.service";
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  selector: "app-login",
+  templateUrl: "./login.component.html",
+  styleUrls: ["./login.component.scss"],
 })
 export class LoginComponent implements OnInit {
+  idGlbal: number = 0;
+  reactiveForm: FormGroup = new FormGroup({});
+  isLoading: boolean = false;
 
-  constructor() { }
-
-  idGlbal : number = 0;
+  constructor(
+    private fb: FormBuilder,
+    private loginService: LoginService,
+    private notification: NzNotificationService,
+    private route: Router
+  ) {}
 
   ngOnInit(): void {
+    this.buildForm();
   }
 
+  buildForm(): void {
+    this.reactiveForm = this.fb.group({
+      userName: new FormControl("", [Validators.required]),
+      password: new FormControl("", [Validators.required]),
+    });
 
+    this.reactiveForm.valueChanges.subscribe((value: any) => {
+    });
+  }
+
+  auth(): void {
+    this.isLoading = true;
+    this.loginService
+      .authentication(this.reactiveForm.value)
+      .pipe()
+      .subscribe((response: any) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            "Haz iniciado sesión correctamente"
+          );
+          sessionStorage.setItem('token', response.result?.token)
+          this.reactiveForm.reset();
+          this.isLoading = false;
+          setTimeout(() => {
+            this.route.navigate(["/", "home"]);
+          }, 500);
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+          this.reactiveForm.reset();
+          this.isLoading = false;
+        }
+      });
+  }
+
+  createNotification(type: string, title: string, message: string): void {
+    this.notification.create(type, title, message);
+  }
 
 }
