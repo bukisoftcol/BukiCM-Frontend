@@ -1,7 +1,16 @@
 <app-nav-bar></app-nav-bar>
 
-<div class="users-main">
-  <div class="users-form">
+<div *ngIf="isLoading" class="spinner">
+  <div
+    class="spinner-border"
+    style="width: 3rem; height: 3rem"
+    role="status"
+  ></div>
+  <span class="">Cargando...</span>
+</div>
+
+<div *ngIf="!isLoading" class="users-main">
+  <form nz-form [formGroup]="reactiveForm" class="users-form">
     <span class="users-title">Gestion de usuarios</span>
     <div></div>
     <div></div>
@@ -11,46 +20,122 @@
           <input
             type="text"
             nz-input
-            placeholder="Búsqueda por nombre de usuario"
+            placeholder="Búsqueda por cédula"
             class="global-input-search"
+            formControlName="search"
+            type="number"
           />
         </nz-input-group>
 
         <ng-template #suffixIconButton>
-          <button nz-button nzType="primary" nzSearch class="global-search">
-            <span nz-icon nzType="search" style="font-size: 25px"></span>
+          <button nz-button nzType="primary" nzSearch class="global-search" [disabled]="reactiveForm.get('search')?.value == '' ? true : false">
+            <span nz-icon nzType="search" style="font-size: 25px" (click)="getByIdentification()"></span>
           </button>
         </ng-template>
       </div>
     </div>
     <p>Nombre de usuario</p>
-    <input class="global-input" nz-input placeholder="" />
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('userName')?.value === '')  ? ' ' : (reactiveForm.get('userName')?.valid === true) ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Mínimo 3 caracteres"
+          nzHasFeedback
+      >
+      <input formControlName="userName"  class="global-input" nz-input placeholder="" />
+      </nz-form-control>
+    </nz-form-item>    
 
-    <p>Nombre y Apellido</p>
-    <input class="global-input" nz-input placeholder="" />
+    <p>Nombre</p>
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('name')?.value === '')  ? ' ' : (reactiveForm.get('name')?.valid === true) ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Mínimo 3 caracteres"
+          nzHasFeedback
+      >
+          <input formControlName="name"  class="global-input" nz-input placeholder=""  />
+      </nz-form-control>
+    </nz-form-item>
+   
+
+    <p>Apellido</p>
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('lastName')?.value === '')  ? ' ' : (reactiveForm.get('lastName')?.valid === true) ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Mínimo 3 caracteres"
+          nzHasFeedback
+      >
+      <input formControlName="lastName"  class="global-input" nz-input placeholder="" />
+      </nz-form-control>
+    </nz-form-item>    
+  
 
     <p>Documento ID</p>
-    <input class="global-input" nz-input placeholder="" />
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('identification')?.value === '') || (this.reactiveForm.get('identification')?.status == 'DISABLED')  ? ' ' : (reactiveForm.get('identification')?.valid === true) ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Identificación inválida"
+          nzHasFeedback
+          
+      >
+      <input  formControlName="identification"  class="global-input" nz-input placeholder="" type="number" />
+      </nz-form-control>
+    </nz-form-item>    
+    
 
     <p>Celular</p>
-    <input class="global-input" nz-input placeholder="" />
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('phone')?.value === '')  ? ' ' : (reactiveForm.get('phone')?.valid === true) ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Número inválido"
+          nzHasFeedback
+      >
+      <input formControlName="phone"  class="global-input" nz-input placeholder="" type="number"/>
+      </nz-form-control>
+    </nz-form-item>    
+    
 
     <p>Tipo de usuario</p>
-    <nz-select style="min-width: 295px">
-      <nz-option nzValue="jack" nzLabel="Administrador"></nz-option>
-      <nz-option nzValue="lucy" nzLabel="Asistente"></nz-option>
+    <nz-select formControlName="idRol"  style="min-width: 295px" nzPlaceHolder="Selecciona una opción">
+      <nz-option nzValue="1" nzLabel="Administrador"></nz-option>
+      <nz-option nzValue="2" nzLabel="Asistente"></nz-option>
     </nz-select>
 
     <p>Contraseña</p>
-    <input class="global-input" nz-input placeholder="" />
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('password')?.value === '')  ? ' ' : validationPass ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Constraseña no coincide"
+          nzHasFeedback
+      >
+      <input formControlName="password"  class="global-input" nz-input placeholder="" type="password" />
+      </nz-form-control>
+    </nz-form-item>    
+    
 
     <p>Confirmar contraseña</p>
-    <input class="global-input" nz-input placeholder="" />
-  </div>
+    <nz-form-item>
+      <nz-form-control
+          [nzValidateStatus]="(reactiveForm.get('confirmPassword')?.value === '')  ? ' ' : validationPass ? 'success' : 'error'"
+          [nzSpan]="0"
+          nzErrorTip="Constraseña no coincide"
+          nzHasFeedback
+      >
+      <input formControlName="confirmPassword"  class="global-input" nz-input placeholder="" type="password"/>
+      </nz-form-control>
+    </nz-form-item>   
+    
+
+  </form>
 
   <div class="users-footer">
-    <button nz-button nzType="primary" class="global-button">Guardar</button>
-    <button nz-button nzType="primary" class="global-button users-btn-delete">
+    <button nz-button nzType="primary" class="global-button" [disabled]="!reactiveForm.valid || !validationPass || (reactiveForm.get('password')?.value == '')" (click)="showSaveConfirm()">{{ btnAction }}</button>
+    <button nz-button nzType="primary" class="global-button users-btn-delete" [disabled]="!reactiveForm.valid || !validationPass || (reactiveForm.get('password')?.value == '')" (click)="showDeleteConfirm()">
       Eliminar
     </button>
   </div>

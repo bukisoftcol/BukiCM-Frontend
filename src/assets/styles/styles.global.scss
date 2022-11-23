@@ -18,6 +18,16 @@ body {
 }
 
 //generals class
+
+.spinner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
 .global-input {
   background-color: $inputBackgroud;
   color: $inputColor;
