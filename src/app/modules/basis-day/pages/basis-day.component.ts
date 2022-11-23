@@ -1,4 +1,9 @@
 import { Component, OnInit } from "@angular/core";
+import { NzModalService } from "ng-zorro-antd/modal";
+import { NzNotificationService } from "ng-zorro-antd/notification";
+import { IBasisDay } from "src/app/core/models/basis-day.interface";
+import { IResponseHTTP } from "src/app/core/models/http.interface";
+import { BasisDayService } from "src/app/core/services/basis-day/basis-day.service";
 
 @Component({
   selector: "app-basis-day",
@@ -7,12 +12,81 @@ import { Component, OnInit } from "@angular/core";
 })
 export class BasisDayComponent implements OnInit {
   isVisibleRegisters: boolean = false;
+  value: string = "";
+  isLoading: boolean = false;
+  registers: IBasisDay[] = [];
+  total: number = 0;
 
-  constructor() {}
+  constructor(
+    private modal: NzModalService,
+    private basisDayService: BasisDayService,
+    private notification: NzNotificationService
+  ) {}
 
   ngOnInit(): void {}
 
   visibleRegisters(): void {
-    this.isVisibleRegisters = !this.isVisibleRegisters;
+    this.getAll();
+  }
+
+  showSaveConfirm(): void {
+    this.modal.confirm({
+      nzTitle: "<i>¿Deseas guardar estos cambios?</i>",
+      nzContent: `<p> Cantidad: $${this.value}</p>`,
+      nzOkText: "Si",
+      nzOnOk: () => this.save(),
+    });
+  }
+
+  save(): void {
+    this.isLoading = true;
+    this.basisDayService
+      .save(this.value)
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            response.message || "Cambios almacenados correctamente"
+          );
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.value = "";
+        this.isLoading = false;
+      });
+  }
+
+  getAll(): void {
+    this.isLoading = true;
+    this.basisDayService
+      .getAll()
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.filterListRegister(response?.result);
+          this.generateTotal();
+          this.isVisibleRegisters = !this.isVisibleRegisters;
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.isLoading = false;
+      });
+  }
+
+  filterListRegister(list: IBasisDay[]): void {
+    const userId = sessionStorage.getItem("idGlobalUser") || "0";
+    this.registers = list.filter((item) => item.userId == parseInt(userId, 10));
+  }
+
+  generateTotal(): void {
+    for (const iterator of this.registers) {
+      this.total = this.total + parseInt(iterator.totalMoney, 10);
+    }
+  }
+
+  createNotification(type: string, title: string, message: string): void {
+    this.notification.create(type, title, message);
   }
 }

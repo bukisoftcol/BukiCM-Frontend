@@ -1,6 +1,6 @@
 export interface IResponseHTTP {
   error: null;
-  result: IResult;
+  result: any;
   message?: string;
 }
 

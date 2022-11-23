@@ -19,6 +19,8 @@ export class NavBarComponent implements OnInit {
 
   logOutSession(): void {   
     sessionStorage.removeItem('token');
+    sessionStorage.removeItem('idGlobalUser')
+    sessionStorage.removeItem('idGlobalRol')
     this.route.navigate(["/", "login"]);
   }
 

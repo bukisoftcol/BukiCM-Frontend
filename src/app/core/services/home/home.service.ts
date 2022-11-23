@@ -19,7 +19,7 @@ export class HomeService {
         return response;
       }),
       catchError((e) => {
-        console.log(`Ops there is a error: ${e}`);
+        console.log(`Ops there is a error: ${e.error.message}`);
         return of(false);
       })
     );

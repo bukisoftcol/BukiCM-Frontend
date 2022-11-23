@@ -119,8 +119,8 @@ export class UsersComponent implements OnInit {
       identification: user?.identification,
       phone: user?.phone,
       idRol: user?.rolesId.toString(),
-      password: "12345",
-      confirmPassword: "12345",
+      password: "%&@432_ATH",
+      confirmPassword: "%&@432_ATH",
     });
   }
 

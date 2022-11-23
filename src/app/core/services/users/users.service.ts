@@ -98,7 +98,7 @@ export class UsersService {
       Username: data.userName,
       Email: "none@email.com",
       RolesId: parseInt(data.idRol, 10) ,
-      Password: data.password,
+      Password: data.password === '%&@432_ATH' ? '' : data.password,
       identification: data.identification.toString(),
       phone: data.phone.toString(),
     };
