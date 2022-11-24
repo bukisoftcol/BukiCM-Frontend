@@ -28,7 +28,7 @@
       class="expenses-btn-reg"
       nz-button
       nzType="primary"
-      (click)="visibleRegisters()"
+      (click)="getAll()"
     >
       Ver registros
     </button>
@@ -47,13 +47,13 @@
     </div>
   </div>
   <div *ngIf="isVisibleRegisters" class="basis-total">
-    <span>TOTAL: ${{total | number}}</span>
+    <span>TOTAL: ${{ total | number }}</span>
   </div>
   <button
     *ngIf="isVisibleRegisters"
     nz-button
     nzType="primary"
-    (click)="visibleRegisters()"
+    (click)="goBack()"
     class="expenses-btn-back"
   >
     Regresar

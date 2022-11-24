@@ -4,19 +4,17 @@ import { HttpClient } from "@angular/common/http";
 import { map, catchError } from "rxjs/operators";
 import { of } from "rxjs";
 import { IResponseHTTP } from "../../models/http.interface";
-import { AUTH_KEYS } from "src/app/shared/constants/global.constants";
 @Injectable({
   providedIn: "root",
 })
 export class BasisDayService {
-  userId = sessionStorage.getItem("idGlobalUser") || "0";
-
   constructor(private http: HttpClient) {}
 
   save(total: any) {
+    const userId = sessionStorage.getItem("idGlobalUser") || "0";
     return this.http
       .post<any>(`${environment.urlpi}/basisday/register`, {
-        UserId: parseInt(this.userId, 10),
+        UserId: parseInt(userId, 10),
         TotalMoney: total.toString(),
       })
       .pipe(

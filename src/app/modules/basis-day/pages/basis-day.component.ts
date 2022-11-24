@@ -25,8 +25,8 @@ export class BasisDayComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  visibleRegisters(): void {
-    this.getAll();
+  goBack() : void { 
+    this.isVisibleRegisters = !this.isVisibleRegisters;
   }
 
   showSaveConfirm(): void {
