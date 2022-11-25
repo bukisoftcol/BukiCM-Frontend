@@ -15,6 +15,14 @@
   width: 370px;
 }
 
+.global-button {
+  min-width: 370px;
+}
+
+.global-button:disabled {
+  min-width: 370px;
+}
+
 .credit {
   &-main {
     width: 100vw;
@@ -28,7 +36,6 @@
     button {
       max-width: 150px;
     }
-
   }
   &-title {
     text-align: center;

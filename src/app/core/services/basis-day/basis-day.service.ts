@@ -13,7 +13,7 @@ export class BasisDayService {
   save(total: any) {
     const userId = sessionStorage.getItem("idGlobalUser") || "0";
     return this.http
-      .post<any>(`${environment.urlpi}/basisday/register`, {
+      .post<any>(`${environment.urlapi}/basisday/register`, {
         UserId: parseInt(userId, 10),
         TotalMoney: total.toString(),
       })
@@ -31,7 +31,7 @@ export class BasisDayService {
   }
 
   getAll() {
-    return this.http.get<any>(`${environment.urlpi}/basisday`).pipe(
+    return this.http.get<any>(`${environment.urlapi}/basisday`).pipe(
       map((request: IResponseHTTP): any => {
         return request;
       }),

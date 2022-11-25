@@ -9,6 +9,7 @@ import { NzModalService } from "ng-zorro-antd/modal";
 import { NzNotificationService } from "ng-zorro-antd/notification";
 import { IResponseHTTP, IResult } from "src/app/core/models/http.interface";
 import { UsersService } from "src/app/core/services/users/users.service";
+import { untilDestroyed } from '@ngneat/until-destroy';
 
 @Component({
   selector: "app-users",
@@ -57,14 +58,14 @@ export class UsersComponent implements OnInit {
   }
 
   subscriptionsForm(): void {
-    this.reactiveForm.valueChanges.subscribe((value: any) => {
+    this.reactiveForm.valueChanges.pipe(untilDestroyed(this)).subscribe((value: any) => {
       this.validationPass =
         value.password === value.confirmPassword ? true : false;
     });
   }
 
   subscriptionSearch(): void {
-    this.reactiveForm.get("search")?.valueChanges.subscribe((value) => {
+    this.reactiveForm.get("search")?.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
       if (value === "") {
         this.clearForm();
         this.reactiveForm.get("identification")?.enable();
@@ -94,7 +95,7 @@ export class UsersComponent implements OnInit {
     this.isLoading = true;
     this.userService
       .getByIdentification(this.reactiveForm.get("search")?.value)
-      .pipe()
+      .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.createNotification("success", "Exito", "Usuario encontrado");
@@ -140,7 +141,7 @@ export class UsersComponent implements OnInit {
     this.isLoading = true;
     this.userService
       .save(this.reactiveForm.value)
-      .pipe()
+      .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.createNotification(
@@ -162,7 +163,7 @@ export class UsersComponent implements OnInit {
     this.reactiveForm.get("identification")?.enable();
     this.userService
       .update(this.idUser, this.reactiveForm.value)
-      .pipe()
+      .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.createNotification(
@@ -196,7 +197,7 @@ export class UsersComponent implements OnInit {
     this.isLoading = true;
     this.userService
       .delete(this.idUser)
-      .pipe()
+      .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.createNotification(

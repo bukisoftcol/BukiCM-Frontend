@@ -14,7 +14,7 @@ export class UsersService {
   getByIdentification(identification: string) {
     return this.http
       .get<any>(
-        `${environment.urlpi}/users/get-by-identification/${identification}`
+        `${environment.urlapi}/users/get-by-identification/${identification}`
       )
       .pipe(
         map((request: IResponseHTTP): any => {
@@ -31,7 +31,7 @@ export class UsersService {
 
   getByUserName(userName: string) {
     return this.http
-      .get<any>(`${environment.urlpi}/users/get-by-username/${userName}`)
+      .get<any>(`${environment.urlapi}/users/get-by-username/${userName}`)
       .pipe(
         map((request: IResponseHTTP): any => {
           return request;
@@ -47,7 +47,7 @@ export class UsersService {
 
   save(data: any) {
     return this.http
-      .post<any>(`${environment.urlpi}/users/register`, this.dataForm(data))
+      .post<any>(`${environment.urlapi}/users/register`, this.dataForm(data))
       .pipe(
         map((request: IResponseHTTP): any => {
           return request;
@@ -63,7 +63,7 @@ export class UsersService {
 
   update(id: number, data: any) {
     return this.http
-      .put<any>(`${environment.urlpi}/users/${id}`, this.dataForm(data))
+      .put<any>(`${environment.urlapi}/users/${id}`, this.dataForm(data))
       .pipe(
         map((request: IResponseHTTP): any => {
           return request;
@@ -78,7 +78,7 @@ export class UsersService {
   }
 
   delete(id: number) {
-    return this.http.delete<any>(`${environment.urlpi}/users/${id}`).pipe(
+    return this.http.delete<any>(`${environment.urlapi}/users/${id}`).pipe(
       map((request: IResponseHTTP): any => {
         return request;
       }),
