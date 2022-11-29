@@ -33,8 +33,6 @@ export class NewCreditComponent implements OnInit {
     private notification: NzNotificationService
   ) {}
 
-
-
   ngOnInit(): void {
     this.buildForm();
     this.getAllCustomers();
@@ -111,7 +109,7 @@ export class NewCreditComponent implements OnInit {
             "Lo sentimos",
             "El cliente ya tiene un crédito activo"
           );
-          this.reactiveForm.get('searchCustomer')?.setValue('');
+          this.reactiveForm.get("searchCustomer")?.setValue("");
         } else if (response.error) {
           this.getCustomerById();
         }
@@ -156,6 +154,7 @@ export class NewCreditComponent implements OnInit {
             response?.message || "Este cliente ya posee un crédito activo"
           );
         }
+        this.getAllCustomers();
         this.reactiveForm.get("searchCustomer")?.setValue("");
         this.isLoading = false;
       });
@@ -199,6 +198,9 @@ export class NewCreditComponent implements OnInit {
   }
 
   getAllCustomers(): void {
+    this.filteredOptions = [];
+    this.customersList = [];
+    this.listSearch = [];
     this.isLoading = true;
     this.newCreditService
       .getAllCustomers()
@@ -237,7 +239,7 @@ export class NewCreditComponent implements OnInit {
     });
   }
 
-  clearForm(): void {
+  clearForm(general: boolean = false): void {
     this.reactiveForm.patchValue({
       name: "",
       lastName: "",
@@ -257,6 +259,10 @@ export class NewCreditComponent implements OnInit {
       quotaNumbers: "",
       creditInsurance: "",
     });
+
+    if (general) {
+      this.reactiveForm.get("searchCustomer")?.patchValue("");
+    }
   }
 
   saveCustomer(): void {
@@ -275,7 +281,12 @@ export class NewCreditComponent implements OnInit {
           );
         }
         this.isLoading = false;
-        this.reactiveForm.get("searchCustomer")?.setValue("");
+        if (
+          response.error !==
+          "Existe un cliente con el mismo nombre, por favor coloca un distintivo."
+        ) {
+          this.reactiveForm.get("searchCustomer")?.setValue("");
+        }
       });
   }
 
@@ -299,28 +310,45 @@ export class NewCreditComponent implements OnInit {
   }
 
   getCustomerByIdentification(): void {
-    this.newCreditService
-      .getCustomerByIdentification(
-        this.reactiveForm.get("identification")?.value.toString()
-      )
-      .pipe(untilDestroyed(this))
-      .subscribe((response: IResponseHTTP) => {
-        if (response.error === null) {
-          this.idCustomer = response.result?.id > 0 ? response.result?.id : 0;
-          if (this.idCustomer > 0) {
-            this.setFormCustomer(response.result);
-            this.reactiveForm.get("identification")?.disable();
-          }
-        } else if (response.result === null) {
-          // this.createNotification(
-          //   "warning",
-          //   "Lo sentimos",
-          //   response.error ||
-          //     "Presentamos un error en el servicio de clientes"
-          // );
-        }
-        this.reactiveForm.get("identification")?.enable();
-        this.isLoading = false;
-      });
+    const identification = this.reactiveForm
+      ?.get("identification")
+      ?.value.toString();
+
+    if (identification) {
+      this.newCreditService
+        .getCustomerByIdentification(identification)
+        .pipe(untilDestroyed(this))
+        .subscribe((response: IResponseHTTP) => {
+          this.responseGetCustomer(response);
+          this.reactiveForm.get("identification")?.enable();
+          this.isLoading = false;
+        });
+    }
+  }
+
+  responseGetCustomer(response: any): void {
+    if (
+      (response.error === null && response.message === "") ||
+      response.message === null
+    ) {
+      this.idCustomer = response.result?.id > 0 ? response.result?.id : 0;
+      if (this.idCustomer > 0) {
+        this.setFormCustomer(response.result);
+        this.reactiveForm.get("identification")?.disable();
+      }
+    } else if (response.error) {
+    } else if (response.result === null) {
+      this.createNotification(
+        "warning",
+        "Lo sentimos",
+        response.message || "Presentamos un error en el servicio de clientes"
+      );
+      if (
+        response.message !==
+        "Existe un cliente con el mismo nombre, por favor coloca un distintivo."
+      ) {
+        this.clearForm();
+      }
+    }
   }
 }

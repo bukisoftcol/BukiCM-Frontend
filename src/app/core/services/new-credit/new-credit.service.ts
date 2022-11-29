@@ -42,6 +42,7 @@ export class NewCreditService {
       .get<any>(`${environment.urlapi}/credits/get-by-customer/${idCustomer}`)
       .pipe(
         map((request: IResponseHTTP): any => {
+
           return request;
         }),
         catchError((e) => {
@@ -64,8 +65,9 @@ export class NewCreditService {
         }),
         catchError((e) => {
           return of({
-            error: e.error.message,
+            message: e.error.message,
             result: null,
+            error: true
           });
         })
       );

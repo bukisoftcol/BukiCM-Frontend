@@ -9,8 +9,9 @@ import { NzModalService } from "ng-zorro-antd/modal";
 import { NzNotificationService } from "ng-zorro-antd/notification";
 import { IResponseHTTP, IResult } from "src/app/core/models/http.interface";
 import { UsersService } from "src/app/core/services/users/users.service";
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: "app-users",
   templateUrl: "./users.component.html",
@@ -68,6 +69,7 @@ export class UsersComponent implements OnInit {
     this.reactiveForm.get("search")?.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
       if (value === "") {
         this.clearForm();
+        this.idUser = 0;
         this.reactiveForm.get("identification")?.enable();
         this.btnAction = "Guardar";
       }
@@ -93,6 +95,8 @@ export class UsersComponent implements OnInit {
 
   getByIdentification(): void {
     this.isLoading = true;
+    console.log(this.reactiveForm.get("search")?.value);
+    
     this.userService
       .getByIdentification(this.reactiveForm.get("search")?.value)
       .pipe(untilDestroyed(this))

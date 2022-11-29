@@ -5,13 +5,26 @@ export namespace IHome {
   }
 
   export interface Result {
-    id: number;
-    uuid: number;
+    idCredit: number;
+    position: number;
     name: string;
     lastName: string;
     colorNum: string;
     colorTag: string;
-    details: Details;
+    startDate: string;
+    finishDate: string;
+    identification: string;
+    neighborhood: string;
+    address: string;
+    carrer: string;
+    phone: string;
+    reference: string;
+    phoneReference: string;
+    totalCredit: string;
+    quotaValue: string;
+    quotasPaid: number;
+    paymentBalance: string;
+    idCustomer : number;
   }
 
   export interface Details {

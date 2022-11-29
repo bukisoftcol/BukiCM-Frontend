@@ -45,7 +45,7 @@
           item.colorNum
         }}"
       >
-        <span>{{ item?.id }}</span>
+        <span>{{ item?.position }}</span>
       </div>
       <div class="home-cards-item-customer">
         <span>{{ item?.name }} {{ item?.lastName }}</span>
@@ -54,7 +54,7 @@
           nzType="primary"
           nzSize="large"
           nzShape="round"
-          (click)="details(item.id)"
+          (click)="details(item.idCredit)"
         >
           <span nz-icon nzType="eye"></span>
         </button>
@@ -88,28 +88,28 @@
   </div>
 
   <div class="customers-detail-date">
-    <p>Inicio: {{ creditDetail?.details.startDate }}</p>
-    <p>Finalización: {{ creditDetail?.details.finishDate }}</p>
+    <p>Inicio: {{ creditDetail?.startDate }}</p>
+    <p>Finalización: {{ creditDetail?.finishDate }}</p>
   </div>
 
   <div class="customers-detail-info">
     <p>
-      Nombre: <span>{{ creditDetail?.name }}</span>
+      Nombre: <span>{{ creditDetail?.name }} {{ creditDetail?.lastName }}</span>
     </p>
     <p>
-      Doc ID: <span>{{ creditDetail?.details.identification }} </span>
+      Doc ID: <span>{{ creditDetail?.identification }} </span>
     </p>
     <p>
-      Barrio: <span> {{ creditDetail?.details.neighborhood }} </span>
+      Barrio: <span> {{ creditDetail?.neighborhood }} </span>
     </p>
     <p>
-      Dirección: <span> {{ creditDetail?.details.address }} </span>
+      Dirección: <span> {{ creditDetail?.address }} </span>
     </p>
     <p>
-      Ocupación: <span> {{ creditDetail?.details.neighborhood }} </span>
+      Ocupación: <span> {{ creditDetail?.neighborhood }} </span>
     </p>
     <p>
-      Celular: <span> {{ creditDetail?.details.phone }} </span>
+      Celular: <span> {{ creditDetail?.phone }} </span>
     </p>
     <div class="customers-detail-actions">
       <img
@@ -117,7 +117,7 @@
         src="../../../../../assets/icons/gps.png"
         alt="gps logo"
       />
-      <a target="_black" href="https://wa.me/+57{{ creditDetail?.details.phone  }}?text=%C2%A1Hola+buenos+días!">
+      <a target="_black" href="https://wa.me/+57{{ creditDetail?.phone  }}?text=%C2%A1Hola+buenos+días!">
         <img
           class="customers-detail-icons"
           src="../../../../../assets/icons/whatsapp.png"
@@ -129,10 +129,10 @@
 
   <div class="customers-detail-reference">
     <p>
-      Referencia: <span> {{ creditDetail?.details?.reference }} </span>
+      Referencia: <span> {{ creditDetail?.reference }} </span>
     </p>
     <p>
-      Celular: <span> {{ creditDetail?.details?.phoneReference }} </span>
+      Celular: <span> {{ creditDetail?.phoneReference }} </span>
     </p>
     <div class="customers-detail-actions">
       <img
@@ -155,13 +155,13 @@
 
   <div class="customers-detail-values">
     <p>
-      Valor del crédito: <span>{{ creditDetail?.details?.totalCredit }} </span>
+      Valor del crédito: <span>{{ creditDetail?.totalCredit }} </span>
     </p>
     <p>
-      Valor cuota: <span>{{ creditDetail?.details?.quotaValue }} </span>
+      Valor cuota: <span>{{ creditDetail?.quotaValue }} </span>
     </p>
     <p>
-      Cuotas abonadas: <span>{{ creditDetail?.details?.quotasPaid }} </span>
+      Cuotas abonadas: <span>{{ creditDetail?.quotasPaid }} </span>
     </p>
   </div>
 
@@ -187,7 +187,7 @@
 
 <nz-modal [(nzVisible)]="isVisible" nzTitle="Saldo del crédito"  nzOkText="Aceptar" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
   <ng-container *nzModalContent>
-    <p style="font-size:25px;">${{ creditDetail?.details?.paymentBalance }}</p>
+    <p style="font-size:25px;">${{ creditDetail?.paymentBalance }}</p>
   </ng-container>
 </nz-modal>
 
