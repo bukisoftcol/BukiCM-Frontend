@@ -12,7 +12,15 @@
 }
 
 .global-input {
-  width: 340px;
+  min-width: 340px;
+}
+
+.global-button {
+  min-width: 340px;
+}
+
+.global-button:disabled {
+  min-width: 340px;
 }
 
 .users {
@@ -73,7 +81,7 @@
       grid-template-columns: auto auto;
     }
 
-    &-form{
+    &-form {
       grid-template-columns: auto auto;
       gap: 10px;
       align-items: center;

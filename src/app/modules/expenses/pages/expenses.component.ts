@@ -1,4 +1,9 @@
 import { Component, OnInit } from "@angular/core";
+import { NzModalService } from "ng-zorro-antd/modal";
+import { NzNotificationService } from "ng-zorro-antd/notification";
+import { IExpenses } from "src/app/core/models/expenses.interface";
+import { IResponseHTTP } from "src/app/core/models/http.interface";
+import { ExpensesService } from "src/app/core/services/expenses/expenses.service";
 
 @Component({
   selector: "app-expenses",
@@ -7,11 +12,83 @@ import { Component, OnInit } from "@angular/core";
 })
 export class ExpensesComponent implements OnInit {
   isVisibleRegisters: boolean = false;
-  constructor() {}
+  expenseValue: string = "";
+  observationValue: string = "";
+  isLoading: boolean = false;
+  listRegister : IExpenses[] = [];
+  total : number = 0;
+
+  constructor(
+    private modal: NzModalService,
+    private expensesService: ExpensesService,
+    private notification: NzNotificationService
+  ) {}
 
   ngOnInit(): void {}
 
-  visibleRegisters(): void { 
+  showSaveConfirm(): void {
+    this.modal.confirm({
+      nzTitle: "<i>¿Deseas guardar estos cambios?</i>",
+      nzContent: `<p> Cantidad: $${this.expenseValue}</p>`,
+      nzOkText: "Si",
+      nzOnOk: () => this.save(),
+    });
+  }
+
+  goBack() : void { 
     this.isVisibleRegisters = !this.isVisibleRegisters;
+  }
+
+  save(): void {
+    this.isLoading = true;
+    this.expensesService
+      .save(this.observationValue, this.expenseValue)
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            response.message || "Cambios almacenados correctamente"
+          );
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.expenseValue = "";
+        this.observationValue = "";
+        this.isLoading = false;
+      });
+  }
+
+  getAll(): void {
+    this.isLoading = true;
+    this.expensesService
+      .getAll()
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {        
+        if (response.error === null) {
+          this.filterListRegister(response?.result);
+          this.generateTotal();
+          this.isVisibleRegisters = !this.isVisibleRegisters;
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.isLoading = false;
+      });
+  }
+
+  filterListRegister(list: IExpenses[]): void {
+    const userId = sessionStorage.getItem("idGlobalUser") || "0";
+    this.listRegister = list.filter((item) => item.userId == parseInt(userId, 10));
+  }
+
+  generateTotal(): void {
+    for (const iterator of this.listRegister) {
+      this.total = this.total + parseInt(iterator.totalExpenses, 10);
+    }
+  }
+
+  createNotification(type: string, title: string, message: string): void {
+    this.notification.create(type, title, message);
   }
 }

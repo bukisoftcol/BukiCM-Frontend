@@ -47,7 +47,7 @@
     }
     &-item {
       display: grid;
-      grid-template-columns: auto auto auto;
+      grid-template-columns: 10% 55% 25%;
       background-color: $black;
       color: $white;
       padding: 10px;
@@ -71,6 +71,26 @@
       font-size: 25px;
       font-weight: bold;
       color: $white;
+    }
+  }
+}
+
+@include screen("phone-mini") {
+  .basis {
+    &-registers {
+      &-item {
+        grid-template-columns: 10% 67% 25%;
+      }
+    }
+  }
+}
+
+@include screen("phone-plus") {
+  .basis {
+    &-registers {
+      &-item {
+        grid-template-columns: 10% 65% 25%;
+      }
     }
   }
 }

@@ -53,6 +53,8 @@ export class LoginComponent implements OnInit {
             "Haz iniciado sesión correctamente"
           );
           sessionStorage.setItem('token', response.result?.token)
+          sessionStorage.setItem('idGlobalUser', response.result?.id)
+          sessionStorage.setItem('idGlobalRol', response.result?.rolesId)
           this.reactiveForm.reset();
           this.isLoading = false;
           setTimeout(() => {

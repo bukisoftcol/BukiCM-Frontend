@@ -8,7 +8,8 @@ import {
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { NzModalService } from "ng-zorro-antd/modal";
 import { NzNotificationService } from "ng-zorro-antd/notification";
-import { IHome } from "src/app/core/models/home.interface";
+import { ICustomers } from "src/app/core/models/customers.interface";
+import { IResponseHTTP } from "src/app/core/models/http.interface";
 import { NewCreditService } from "src/app/core/services/new-credit/new-credit.service";
 
 @UntilDestroy()
@@ -19,6 +20,11 @@ import { NewCreditService } from "src/app/core/services/new-credit/new-credit.se
 })
 export class NewCreditComponent implements OnInit {
   reactiveForm: FormGroup = new FormGroup({});
+  isLoading: boolean = false;
+  customersList: ICustomers[] = [];
+  listSearch: any[] = [];
+  idCustomer: number = 0;
+  filteredOptions: string[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -29,11 +35,13 @@ export class NewCreditComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildForm();
+    this.getAllCustomers();
+    this.filteredOptions = this.listSearch;
   }
 
   buildForm(): void {
     this.reactiveForm = this.fb.group({
-      searchCustomer: new FormControl("", [Validators.required]),
+      searchCustomer: new FormControl(""),
       position: new FormControl("", [Validators.required]),
       name: new FormControl("", [Validators.required]),
       lastName: new FormControl("", [Validators.required]),
@@ -62,78 +70,109 @@ export class NewCreditComponent implements OnInit {
       creditInsurance: new FormControl("", [Validators.required]),
     });
 
-    this.reactiveForm.valueChanges.subscribe((value) => {
-      if (value.capitalValue > 0 && value.interests > 0) {
-        const total = value.interests + value.capitalValue;
-        //this.reactiveForm.get("totalCredit")?.setValue(total);
-      }
-    });
+    this.reactiveForm.valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        if (value.capitalValue > 0 && value.interests > 0) {
+          const total = value.interests + value.capitalValue;
+          //this.reactiveForm.get("totalCredit")?.setValue(total);
+        }
+      });
+
+    this.reactiveForm
+      .get("searchCustomer")
+      ?.valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        this.idCustomer = this.customersList.filter(
+          (x) => x?.name + " " + x?.lastName === value
+        )[0]?.id;
+
+        if (this.idCustomer > 0) {
+          this.getCreditByCustomer();
+        }
+
+        if (value == "") {
+          this.clearForm();
+        }
+      });
   }
 
-  question(): void {
-    this.modal.info({
-      nzTitle: "¿Realmente deseas crear este crédito?",
-      nzContent: "",
-      nzCentered: true,
+  getCreditByCustomer(): void {
+    this.isLoading = true;
+    this.newCreditService
+      .getCreditByCustomer(this.idCustomer)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "warning",
+            "Lo sentimos",
+            "El cliente ya tiene un crédito activo"
+          );
+          this.reactiveForm.get("searchCustomer")?.setValue("");
+        } else if (response.error) {
+          this.getCustomerById();
+        }
+        this.reactiveForm.get("identification")?.enable();
+        this.isLoading = false;
+      });
+  }
+
+  showSaveConfirm(): void {
+    this.modal.confirm({
+      nzTitle: "<i>¿Realmente deseas crear este crédito?</i>",
+      nzContent: ``,
+      nzOkText: "Si",
       nzOnOk: () => this.save(),
     });
   }
 
   save(): void {
+    this.isLoading = true;
+    if (this.idCustomer > 0) {
+      this.updateCustomer();
+    } else {
+      this.saveCustomer();
+    }
+  }
+
+  saveCredit(): void {
     this.newCreditService
-      .addCredit(this.reactiveForm.value)
+      .save(this.idCustomer, this.reactiveForm.value)
       .pipe(untilDestroyed(this))
-      .subscribe((response: IHome.IHomeResponse) => {
+      .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.createNotification(
             "success",
             "Exito",
-            "Crédito creado correctamente"
+            response.message || "Cambios almacenados correctamente"
           );
-          this.reactiveForm.reset();
-        } else if (!response) {
+        } else if (response.result === null) {
           this.createNotification(
-            "error",
-            "Algo salió mal",
-            "Verifica tu conexión a internet e intentalo nuevamente."
+            "warning",
+            "Lo sentimos",
+            response?.message || "Este cliente ya posee un crédito activo"
           );
         }
+        this.getAllCustomers();
+        this.reactiveForm.get("searchCustomer")?.setValue("");
+        this.isLoading = false;
       });
   }
-
   getCustomerById(): void {
-    const identification = this.reactiveForm.get("searchCustomer")?.value;
-
-    if (identification.length > 0) {
-      this.newCreditService
-        .getCustomer(identification)
-        .pipe(untilDestroyed(this))
-        .subscribe((response: IHome.IHomeResponse) => {
-          if (response.error === null) {
-            if (response.result.length > 0) {
-              this.setCustomerData(response.result[0]);
-            } else {
-              this.createNotification(
-                "success",
-                "",
-                "El usuario no está aún registrado"
-              );
-            }
-          } else if (!response) {
-            this.createNotification(
-              "error",
-              "Algo salió mal",
-              "Verifica tu conexión a internet e intentalo nuevamente."
-            );
-          }
-        });
-    } else {
-      this.createNotification(
-        "info",
-        "Espacio vacío",
-        "Debes suministrar una cédula válida."
-      );
-    }
+    this.isLoading = true;
+    this.newCreditService
+      .getCustomerById(this.idCustomer)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.setFormCustomer(response.result);
+        } else if (response.result === null) {
+          this.createNotification("warning", "Lo sentimos", response.error);
+        }
+        this.reactiveForm.get("identification")?.enable();
+        this.isLoading = false;
+      });
   }
 
   setCustomerData(customer: any): void {
@@ -156,5 +195,160 @@ export class NewCreditComponent implements OnInit {
     const capital = this.reactiveForm.get("capitalValue")?.value;
     const interests = this.reactiveForm.get("interests")?.value;
     this.reactiveForm.get("totalCredit")?.setValue(capital + interests);
+  }
+
+  getAllCustomers(): void {
+    this.filteredOptions = [];
+    this.customersList = [];
+    this.listSearch = [];
+    this.isLoading = true;
+    this.newCreditService
+      .getAllCustomers()
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.customersList = response.result;
+          for (const iterator of response.result) {
+            const fullName = `${iterator?.name} ${iterator.lastName}`;
+            this.listSearch.push(fullName);
+          }
+        } else if (response.result === null) {
+          this.createNotification("warning", "Lo sentimos", response.error);
+        }
+        this.isLoading = false;
+      });
+  }
+
+  onChange(value: string): void {
+    this.filteredOptions = this.listSearch.filter(
+      (option) => option.toLowerCase().indexOf(value.toLowerCase()) !== -1
+    );
+  }
+
+  setFormCustomer(data: any): void {
+    this.reactiveForm.patchValue({
+      name: data.name,
+      lastName: data.lastName,
+      identification: data.identification,
+      neighborhood: data.neighborhood,
+      address: data.address,
+      career: data.career,
+      phone: data.phone,
+      referenceName: data.referenceName,
+      referencePhone: data.referencePhone,
+    });
+  }
+
+  clearForm(general: boolean = false): void {
+    this.reactiveForm.patchValue({
+      name: "",
+      lastName: "",
+      identification: "",
+      neighborhood: "",
+      address: "",
+      career: "",
+      phone: "",
+      referenceName: "",
+      referencePhone: "",
+      position: "",
+      totalCredit: "",
+      quotaValue: "",
+      interests: "",
+      capitalValue: "",
+      typePayment: "",
+      quotaNumbers: "",
+      creditInsurance: "",
+    });
+
+    if (general) {
+      this.reactiveForm.get("searchCustomer")?.patchValue("");
+    }
+  }
+
+  saveCustomer(): void {
+    this.newCreditService
+      .saveCustomer(this.reactiveForm.value)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.idCustomer = response.result;
+          this.saveCredit();
+        } else if (response.result === null) {
+          this.createNotification(
+            "warning",
+            "Lo sentimos",
+            response?.error || "Este cliente ya posee un crédito activo"
+          );
+        }
+        this.isLoading = false;
+        if (
+          response.error !==
+          "Existe un cliente con el mismo nombre, por favor coloca un distintivo."
+        ) {
+          this.reactiveForm.get("searchCustomer")?.setValue("");
+        }
+      });
+  }
+
+  updateCustomer(): void {
+    this.isLoading = true;
+    this.reactiveForm.get("identification")?.enable();
+    this.newCreditService
+      .updateCustomer(this.idCustomer, this.reactiveForm.value)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.saveCredit();
+        } else if (response.result === null) {
+          this.createNotification("warning", "Lo sentimos", response.error);
+        }
+        this.reactiveForm.get("searchCustomer")?.setValue("");
+        this.idCustomer = 0;
+        this.clearForm();
+        this.isLoading = false;
+      });
+  }
+
+  getCustomerByIdentification(): void {
+    const identification = this.reactiveForm
+      ?.get("identification")
+      ?.value.toString();
+
+    if (identification) {
+      this.newCreditService
+        .getCustomerByIdentification(identification)
+        .pipe(untilDestroyed(this))
+        .subscribe((response: IResponseHTTP) => {
+          this.responseGetCustomer(response);
+          this.reactiveForm.get("identification")?.enable();
+          this.isLoading = false;
+        });
+    }
+  }
+
+  responseGetCustomer(response: any): void {
+    if (
+      (response.error === null && response.message === "") ||
+      response.message === null
+    ) {
+      this.idCustomer = response.result?.id > 0 ? response.result?.id : 0;
+      if (this.idCustomer > 0) {
+        this.setFormCustomer(response.result);
+        this.reactiveForm.get("identification")?.disable();
+      }
+    } else if (response.error) {
+    } else if (response.result === null) {
+      this.createNotification(
+        "warning",
+        "Lo sentimos",
+        response.message || "Presentamos un error en el servicio de clientes"
+      );
+      if (
+        response.message !==
+        "Existe un cliente con el mismo nombre, por favor coloca un distintivo."
+      ) {
+        this.clearForm();
+      }
+    }
   }
 }

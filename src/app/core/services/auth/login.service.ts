@@ -14,7 +14,7 @@ export class LoginService {
 
   authentication(data: any) {
     return this.http
-      .post<any>(`${environment.urlpi}/users/authenticate`, data)
+      .post<any>(`${environment.urlapi}/users/authenticate`, data)
       .pipe(
         map((request: any): any => {
           return request;

@@ -3,6 +3,7 @@ import { HomeService } from "src/app/core/services/home/home.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { IHome } from "src/app/core/models/home.interface";
 import { NzNotificationService } from "ng-zorro-antd/notification";
+import { IResponseHTTP } from "src/app/core/models/http.interface";
 
 @UntilDestroy()
 @Component({
@@ -21,7 +22,7 @@ export class HomeComponent implements OnInit {
   isVisiblePay = false;
   payQuota: string = "";
   idCredit: number = 0;
-  filterByName : string = '';
+  filterByName: string = "";
 
   constructor(
     private homeService: HomeService,
@@ -36,7 +37,7 @@ export class HomeComponent implements OnInit {
     this.homeService
       .getCredits()
       .pipe(untilDestroyed(this))
-      .subscribe((response: IHome.IHomeResponse) => {
+      .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.data = response.result;
           this.isVisibleMain = true;
@@ -52,12 +53,26 @@ export class HomeComponent implements OnInit {
   }
 
   details(id: number): void {
+    console.log(id);
+    console.log(this.data);
     if (id > 0) {
-      const filter = this.data.filter((item) => item.id === id);
+      const filter = this.data.filter((item) => item.idCredit === id);
+      console.log(filter);
+      
       this.creditDetail = filter[0];
     }
-    this.isVisibleMain = !this.isVisibleMain;
-    this.isVisibleDetail = !this.isVisibleDetail;
+
+    const isEmpty = Object.keys(this.creditDetail).length === 0;
+    if (!isEmpty) {
+      this.isVisibleMain = !this.isVisibleMain;
+      this.isVisibleDetail = !this.isVisibleDetail;
+    } else {
+      this.createNotification(
+        "warning",
+        "Lo sentimos",
+        "No fue posible cargar los detalles del credito"
+      );
+    }
   }
 
   createNotification(type: string, title: string, message: string): void {

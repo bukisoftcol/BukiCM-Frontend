@@ -3,6 +3,7 @@ import { environment } from "src/environments/environment";
 import { HttpClient } from "@angular/common/http";
 import { map, catchError } from "rxjs/operators";
 import { of } from "rxjs";
+import { IResponseHTTP } from "../../models/http.interface";
 
 @Injectable({
   providedIn: "root",
@@ -11,18 +12,19 @@ export class HomeService {
   constructor(private http: HttpClient) {}
 
   getCredits() {
-    let response: any;
-
-    return this.http.get(`${environment.urlMockApi}/get-all`).pipe(
-      map((request: any): any => {
-        response = request;
-        return response;
-      }),
-      catchError((e) => {
-        console.log(`Ops there is a error: ${e}`);
-        return of(false);
-      })
-    );
+    return this.http
+      .get<any>(`${environment.urlapi}/credits`)
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return request;
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
   }
 
   setPayQuota(data: any) {
