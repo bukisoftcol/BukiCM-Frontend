@@ -56,7 +56,7 @@
     filter: drop-shadow(0 1px 1px $gray);
     &-item {
       width: 300px;
-      height: 102px;
+      min-height: 132px;
       background-color: $white;
       border-radius: 20px;
       border: 1px solid $gray-border;
@@ -64,7 +64,10 @@
       grid-template-columns: 20% 60% 20%;
       padding-left: 15px;
       justify-items: center;
-
+      cursor: pointer;
+      &--border {
+        border: 2px solid red;
+      }
       &-number {
         display: grid;
         text-align: center;
@@ -127,9 +130,9 @@
       &-tag {
         background-color: $white;
         min-width: 50px;
-        min-height: 100px;
-        border-bottom-right-radius: 20px;
-        border-top-right-radius: 20px;
+        min-height: 94px;
+        border-bottom-right-radius: 15px;
+        border-top-right-radius: 15px;
         justify-self: flex-end;
       }
       &-tag-yellow {
@@ -164,6 +167,182 @@
   }
 }
 
+.customers-detail {
+  &-main {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 20px;
+  }
+  &-title {
+    font-size: 25px;
+  }
+  &-nav {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto;
+  }
+  &-position {
+    width: 100%;
+    height: 100%;
+    background-color: $black;
+    color: $white;
+
+    display: grid;
+    text-align: center;
+    align-items: center;
+  }
+  &-button {
+    &-liquidate {
+      width: 100%;
+      height: 100%;
+      background-color: $red;
+      border-color: $red;
+      border-radius: 0;
+    }
+    &-edit {
+      width: 100%;
+      height: 100%;
+      background-color: $orange;
+      border-color: $orange;
+      border-radius: 0;
+      span {
+        font-size: 25px;
+      }
+    }
+    &-payment {
+      width: 100%;
+      height: 100%;
+      background-color: $green;
+      border-color: $green;
+      border-radius: 0;
+      span {
+        font-size: 25px;
+      }
+    }
+    &-cash {
+      width: 100%;
+      height: 100%;
+      background-color: $gray;
+      border-color: $gray;
+      border-radius: 0;
+      span {
+        font-size: 25px;
+      }
+    }
+  }
+  &-date,
+  &-info,
+  &-reference,
+  &-values {
+    background-color: $inputBackgroud;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    padding: 15px;
+
+    p {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    span {
+      font-size: 16px;
+    }
+    input {
+      background-color: $white;
+      color: $black;
+      font-size: 16px;
+    }
+  }
+  &-actions {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    padding: 10px;
+  }
+  &-icons {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+  }
+  &-footer {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;
+    &-pay {
+      border-radius: 10px;
+      background-color: $green;
+      border-color: $green;
+    }
+    &-balance {
+      border-radius: 10px;
+      background-color: $orange;
+      border-color: $orange;
+    }
+  }
+}
+
+.container-detail {
+  height: 100%;
+  overflow-y: scroll;
+}
+
+.customers-payment {
+  &-title {
+    font-size: 25px;
+    padding-bottom: 20px;
+  }
+  &-main {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 10px;
+    padding: 20px;
+    height: 90%;
+  }
+  &-detail {
+    display: grid;
+    grid-template-columns: 50% auto;
+    gap:5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    span {
+      font-size: 18px;
+      font-weight: bolder;
+    }
+    p {
+      font-size: 18px;
+    }
+
+    &-1,
+    &-2,
+    &-date,
+    &-cant {
+      background-color: $inputBackgroud;
+      border-radius: 10px;
+      border: 1px solid $black;
+      text-align: center;
+      padding: 5px;
+    }
+
+    &-date,
+    &-cant {
+      background-color: $black;
+      color: $white;
+    }
+  }
+  &-total {
+    background-color: $black;
+    width: 100%;
+    color: $white;
+    border-radius: 10px;
+    text-align: center;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    p {
+      font-size: 25px;
+    }
+  }
+}
+
 @include screen("phone") {
   .home {
     &-search {
@@ -192,6 +371,19 @@
   }
 }
 
+@include screen("tablet-portrait") {
+  .customers-payment {
+    &-title {
+      font-size: 30px;
+      padding-bottom: 20px;
+    }
+    &-main {
+      padding-left: 150px;
+      padding-right: 150px;
+    }
+  }
+}
+
 @include screen("tablet-landscape") {
   .home {
     &-search {
@@ -216,90 +408,15 @@
       }
     }
   }
-}
 
-.customers-detail {
-  &-main {
-    padding: 10px;
-    display: grid;
-    grid-template-columns: auto;
-    gap: 20px;
-  }
-  &-title {
-    font-size: 25px;
-  }
-  &-nav {
-    display: grid;
-    grid-template-columns: auto auto auto auto;
-  }
-  &-position {
-    width: 100%;
-    height: 100%;
-    background-color: $black;
-    color: $white;
-
-    display: grid;
-    text-align: center;
-    align-items: center;
-  }
-  &-button {
-    &-liquidate {
-      background-color: $red;
-      border-color: $red;
-      border-radius: 0;
+  .customers-payment {
+    &-title {
+      font-size: 30px;
+      padding-bottom: 20px;
     }
-    + &-edit {
-      background-color: $orange;
-      border-color: $orange;
-      border-radius: 0;
-    }
-    &-cash {
-      background-color: $green;
-      border-color: $green;
-      border-radius: 0;
-    }
-  }
-  &-date,
-  &-info,
-  &-reference,
-  &-values {
-    background-color: $inputBackgroud;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    padding: 5px;
-    p {
-      font-weight: bold;
-      font-size: 16px;
-    }
-    span {
-      font-size: 16px;
-    }
-  }
-  &-actions {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-items: center;
-    padding: 10px;
-  }
-  &-icons {
-    width: 50px;
-    height: 50px;
-    cursor: pointer;
-  }
-  &-footer {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 10px;
-    &-pay {
-      border-radius: 10px;
-      background-color: $green;
-      border-color: $green;
-    }
-    &-balance {
-      border-radius: 10px;
-      background-color: $orange;
-      border-color: $orange;
+    &-main {
+      padding-left: 250px;
+      padding-right: 250px;
     }
   }
 }
@@ -366,6 +483,17 @@
       span {
         font-size: 20px;
       }
+    }
+  }
+
+  .customers-payment {
+    &-title {
+      font-size: 30px;
+      padding-bottom: 20px;
+    }
+    &-main {
+      padding-left: 250px;
+      padding-right: 250px;
     }
   }
 }

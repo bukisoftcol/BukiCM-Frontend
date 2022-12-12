@@ -48,11 +48,7 @@
     <nz-form-item>
       <nz-form-control
         [nzValidateStatus]="
-          reactiveForm.get('position')?.value === ''
-            ? ' '
-            : reactiveForm.get('position')?.valid === true
-            ? 'success'
-            : 'error'
+          reactiveForm.get('position')?.status ? 'success' : 'error' 
         "
         [nzSpan]="0"
         nzErrorTip=""

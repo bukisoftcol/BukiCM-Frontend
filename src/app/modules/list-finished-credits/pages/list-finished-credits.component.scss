@@ -1,0 +1,52 @@
+@import "../../../../assets/styles/settings.global.scss";
+
+.list-credits-finished {
+  &-main {
+    display: grid;
+    grid-template-columns: auto;
+    justify-content: center;
+    color: $black;
+    padding-top: 25px;
+    width: 100vw;
+    height: 90%;
+  }
+  &-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow-y: scroll;
+    height: 100%;
+    padding: 10px;
+  }
+  &-cards {
+    display: grid;
+    grid-template-columns: auto;
+    background-color: $cardsListCredits;
+    min-width: 300px;
+    border-radius: 10px;
+    padding: 10px;
+    span {
+      font-size: 18px;
+    }
+  }
+  &-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 25px;
+    padding-bottom: 20px;
+  }
+  &-total{
+    display: grid;
+    text-align: center;
+    background-color: $black;
+    border-radius: 10px;
+    padding: 5px;
+    color: $white;
+    min-width: 300px;
+    span{
+
+        font-size: 25px;
+    }
+  }
+}

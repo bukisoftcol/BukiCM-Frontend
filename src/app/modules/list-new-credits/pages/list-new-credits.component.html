@@ -1,0 +1,37 @@
+<app-nav-bar></app-nav-bar>
+
+<div *ngIf="isLoading" class="spinner">
+  <div
+    class="spinner-border"
+    style="width: 3rem; height: 3rem"
+    role="status"
+  ></div>
+  <span class="">Cargando...</span>
+</div>
+
+<div *ngIf="!isLoading" class="list-credits-main">
+  <span class="list-credits-title">Nuevos crédito</span>
+
+  <div class="list-credits-container">
+    <div class="list-credits-cards" *ngFor="let item of listNewCredits">
+      <span>Nombre completo:</span>
+      <p>{{ item.fullName }}</p>
+      <hr />
+      <span>Total crédito:</span>
+      <p>${{ item.totalCredit | number }}</p>
+      <hr />
+      <span>Valor cuota:</span>
+      <p>${{ item.quotaValue | number }}</p>
+      <hr />
+      <span>Cantidad cuotas:</span>
+      <p>{{ item.quotaNumbers }}</p>
+      <hr />
+      <span style="text-align: right">Fecha: {{ item.startDate }}</span>
+    </div>
+  </div>
+  <div class="list-credits-total">
+    <span>Cantidad: {{ listNewCredits.length }} </span>
+    <hr />
+    <span>Total: $ {{ total | number}} </span>
+  </div>
+</div>

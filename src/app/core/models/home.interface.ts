@@ -24,7 +24,7 @@ export namespace IHome {
     quotaValue: string;
     quotasPaid: number;
     paymentBalance: string;
-    idCustomer : number;
+    idCustomer: number;
   }
 
   export interface Details {
@@ -41,5 +41,11 @@ export namespace IHome {
     quotaValue: string;
     quotasPaid: number;
     paymentBalance: string;
+  }
+
+  export interface IPayments {
+    creditsId: string;
+    total: string;
+    atCreated: string;
   }
 }

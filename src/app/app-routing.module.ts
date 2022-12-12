@@ -39,6 +39,22 @@ const routes: Routes = [
   },
   {
     canActivate: [AuthGuard],
+    path: "list-new-credits",
+    loadChildren: () =>
+      import("./modules/list-new-credits/list-new-credits.module").then(
+        (m) => m.ListNewCreditsModule
+      ),
+  },
+  {
+    canActivate: [AuthGuard],
+    path: "list-finished-credits",
+    loadChildren: () =>
+      import(
+        "./modules/list-finished-credits/list-finished-credits.module"
+      ).then((m) => m.ListFinishedCreditsModule),
+  },
+  {
+    canActivate: [AuthGuard],
     path: "report-daily",
     loadChildren: () =>
       import("./modules/report-daily/report-daily.module").then(

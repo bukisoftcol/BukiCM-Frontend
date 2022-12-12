@@ -18,7 +18,8 @@
           nz-input
           placeholder="Búsqueda por nombre del cliente"
           class="global-input-search"
-          [(ngModel)]="filterByName" name="filterByName"
+          [(ngModel)]="filterByName"
+          name="filterByName"
         />
       </nz-input-group>
 
@@ -39,7 +40,12 @@
   </div>
 
   <div class="home-cards">
-    <div class="home-cards-item" *ngFor="let item of data | filter:filterByName">
+    <div
+      class="home-cards-item"
+      [style.border]="changeColor[i] ? '4px solid red' : 'none'"
+      *ngFor="let item of data | filter : filterByName; let i = index"
+      (click)="selectCard(item?.position, i)"
+    >
       <div
         class="home-cards-item-number home-cards-item-number-{{
           item.colorNum
@@ -66,50 +72,106 @@
   </div>
 </div>
 
-<div *ngIf="isVisibleDetail" class="customers-detail-main">
+<form
+  [formGroup]="reactiveForm"
+  *ngIf="isVisibleDetail"
+  class="customers-detail-main"
+>
   <p class="customers-detail-title">Detalles del cliente</p>
   <div class="customers-detail-nav">
     <div class="customers-detail-position">
-      <span>Posición: {{ creditDetail?.uuid }}</span>
+      <span>Posición: {{ creditDetail?.position }}</span>
     </div>
     <button
       class="customers-detail-button-liquidate"
       nz-button
       nzType="primary"
+      (click)="showLiquidConfirm()"
     >
       Liquidar
     </button>
-    <button class="customers-detail-button-edit" nz-button nzType="primary">
-      Editar
+    <button
+      class="customers-detail-button-edit"
+      nz-button
+      nzType="primary"
+      (click)="showUpdateConfirm()"
+    >
+      <span nz-icon nzType="edit" nzTheme="outline"></span>
     </button>
+
+    <button
+      class="customers-detail-button-payment"
+      nz-button
+      nzType="primary"
+      (click)="seePayments()"
+    >
+      <span nz-icon nzType="dollar" nzTheme="outline"></span>
+    </button>
+
     <button class="customers-detail-button-cash" nz-button nzType="primary">
-      Cobrar
+      <span nz-icon nzType="more" nzTheme="outline"></span>
     </button>
   </div>
 
   <div class="customers-detail-date">
     <p>Inicio: {{ creditDetail?.startDate }}</p>
-    <p>Finalización: {{ creditDetail?.finishDate }}</p>
+    <p>Finalización: {{ (creditDetail?.finishDate)?.split(" ")[0] || 'No registra' }}</p>
   </div>
 
   <div class="customers-detail-info">
     <p>
-      Nombre: <span>{{ creditDetail?.name }} {{ creditDetail?.lastName }}</span>
+      Nombre:
+      <input
+        formControlName="name"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <p>
-      Doc ID: <span>{{ creditDetail?.identification }} </span>
+      Doc ID:
+      <input
+        formControlName="identification"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <p>
-      Barrio: <span> {{ creditDetail?.neighborhood }} </span>
+      Barrio:
+      <input
+        formControlName="neighborhood"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <p>
-      Dirección: <span> {{ creditDetail?.address }} </span>
+      Dirección:
+      <input
+        formControlName="address"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <p>
-      Ocupación: <span> {{ creditDetail?.neighborhood }} </span>
+      Ocupación:
+      <input
+        formControlName="carrer"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <p>
-      Celular: <span> {{ creditDetail?.phone }} </span>
+      Celular:
+      <input
+        formControlName="phone"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <div class="customers-detail-actions">
       <img
@@ -117,7 +179,12 @@
         src="../../../../../assets/icons/gps.png"
         alt="gps logo"
       />
-      <a target="_black" href="https://wa.me/+57{{ creditDetail?.phone  }}?text=%C2%A1Hola+buenos+días!">
+      <a
+        target="_black"
+        href="https://wa.me/+57{{
+          creditDetail?.phone
+        }}?text=%C2%A1Hola+buenos+días!"
+      >
         <img
           class="customers-detail-icons"
           src="../../../../../assets/icons/whatsapp.png"
@@ -129,10 +196,22 @@
 
   <div class="customers-detail-reference">
     <p>
-      Referencia: <span> {{ creditDetail?.reference }} </span>
+      Referencia:
+      <input
+        formControlName="referenceName"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <p>
-      Celular: <span> {{ creditDetail?.phoneReference }} </span>
+      Celular:
+      <input
+        formControlName="referencePhone"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
     </p>
     <div class="customers-detail-actions">
       <img
@@ -140,9 +219,11 @@
         src="../../../../../assets/icons/gps.png"
         alt="gps logo"
       />
-      <a 
-        target="_black" 
-        href="https://wa.me/+57{{ creditDetail?.details?.phoneReference  }}?text=%C2%A1Hola+buenos+días!"
+      <a
+        target="_black"
+        href="https://wa.me/+57{{
+          creditDetail?.details?.phoneReference
+        }}?text=%C2%A1Hola+buenos+días!"
       >
         <img
           class="customers-detail-icons"
@@ -166,10 +247,20 @@
   </div>
 
   <div class="customers-detail-footer">
-    <button class="customers-detail-footer-pay" nz-button nzType="primary" (click)="pay()" >
+    <button
+      class="customers-detail-footer-pay"
+      nz-button
+      nzType="primary"
+      (click)="pay()"
+    >
       Abonar
     </button>
-    <button class="customers-detail-footer-balance" nz-button nzType="primary" (click)="showModal()">
+    <button
+      class="customers-detail-footer-balance"
+      nz-button
+      nzType="primary"
+      (click)="showModal()"
+    >
       Saldo
     </button>
   </div>
@@ -182,20 +273,189 @@
   >
     Regresar
   </button>
+</form>
+
+<div *ngIf="isVisiblePayments" class="customers-payment-main">
+  <p class="customers-payment-title">Registro de abonos</p>
+
+
+  <div class="container-detail">
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-date">
+        <span>Fecha</span>
+      </div>
+  
+      <div class="customers-payment-detail-cant">
+        <span>Cantidad</span>
+      </div>
+    </div>
+    <hr />
+  
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$15.000</p>
+      </div>
+    </div>
+    <hr />
+  
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+  
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+  
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+  
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+  
+    <div class="customers-payment-detail">
+      <div class="customers-payment-detail-1">
+        <p>12/12/2022</p>
+      </div>
+  
+      <div class="customers-payment-detail-2">
+        <p>$30.000</p>
+      </div>
+    </div>
+    <hr />
+  </div>
+
+
+
+
+
+
+
+  <div class="customers-payment-total">
+    <p>Total $200.000</p>
+  </div>
+
+  <button
+    class="expenses-btn-back"
+    nz-button
+    nzType="primary"
+    (click)="backDetail()"
+  >
+    Regresar
+  </button>
 </div>
 
-
-<nz-modal [(nzVisible)]="isVisible" nzTitle="Saldo del crédito"  nzOkText="Aceptar" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="Saldo del crédito"
+  nzOkText="Aceptar"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+>
   <ng-container *nzModalContent>
-    <p style="font-size:25px;">${{ creditDetail?.paymentBalance }}</p>
+    <p style="font-size: 25px">${{ totalResumeCredit }}</p>
   </ng-container>
 </nz-modal>
 
-<nz-modal [(nzVisible)]="isVisiblePay" nzTitle="Abono de crédito" nzOkText="Guardar" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+<nz-modal
+  [(nzVisible)]="isVisiblePay"
+  nzTitle="Abono de crédito"
+  nzOkText="Guardar"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+>
   <ng-container *nzModalContent>
     <div class="container-modal-main">
-      <p style="font-size:20px;">Ingrese el valor del abono</p>
-      <input type="number" [(ngModel)]="payQuota" nz-input placeholder="$"  />
-    </div>    
+      <p style="font-size: 20px">Ingrese el valor del abono</p>
+      <input type="number" [(ngModel)]="payQuota" nz-input placeholder="$" />
+    </div>
   </ng-container>
 </nz-modal>

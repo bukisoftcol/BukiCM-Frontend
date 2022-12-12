@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import {
   FormBuilder,
   FormControl,
@@ -18,13 +18,14 @@ import { NewCreditService } from "src/app/core/services/new-credit/new-credit.se
   templateUrl: "./new-credit.component.html",
   styleUrls: ["./new-credit.component.scss"],
 })
-export class NewCreditComponent implements OnInit {
+export class NewCreditComponent implements OnInit, OnDestroy {
   reactiveForm: FormGroup = new FormGroup({});
   isLoading: boolean = false;
   customersList: ICustomers[] = [];
   listSearch: any[] = [];
   idCustomer: number = 0;
   filteredOptions: string[] = [];
+  position!: number;
 
   constructor(
     private fb: FormBuilder,
@@ -37,6 +38,13 @@ export class NewCreditComponent implements OnInit {
     this.buildForm();
     this.getAllCustomers();
     this.filteredOptions = this.listSearch;
+    this.position = parseInt(sessionStorage.getItem("position") || "0", 10);
+    this.reactiveForm.get('position')?.setValue(this.position + 1);
+    this.reactiveForm.get('position')?.disable();
+  }
+
+  ngOnDestroy(): void {
+    sessionStorage.removeItem("position");
   }
 
   buildForm(): void {
@@ -95,6 +103,8 @@ export class NewCreditComponent implements OnInit {
           this.clearForm();
         }
       });
+
+    this.quotasNumber();
   }
 
   getCreditByCustomer(): void {
@@ -250,7 +260,6 @@ export class NewCreditComponent implements OnInit {
       phone: "",
       referenceName: "",
       referencePhone: "",
-      position: "",
       totalCredit: "",
       quotaValue: "",
       interests: "",
@@ -350,5 +359,23 @@ export class NewCreditComponent implements OnInit {
         this.clearForm();
       }
     }
+  }
+
+  quotasNumber(): void {
+    this.reactiveForm
+      .get("totalCredit")
+      ?.valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        const quotas = value / this.reactiveForm.get('quotaValue')?.value;
+        this.reactiveForm.get('quotaNumbers')?.setValue(quotas);
+      });
+
+    this.reactiveForm
+      .get("quotaValue")
+      ?.valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        const quotas = this.reactiveForm.get('totalCredit')?.value / value;
+        this.reactiveForm.get('quotaNumbers')?.setValue(quotas);
+      });
   }
 }

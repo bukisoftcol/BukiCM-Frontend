@@ -12,8 +12,39 @@ export class HomeService {
   constructor(private http: HttpClient) {}
 
   getCredits() {
+    return this.http.get<any>(`${environment.urlapi}/credits`).pipe(
+      map((request: IResponseHTTP): any => {
+        return request;
+      }),
+      catchError((e) => {
+        return of({
+          error: e.error.message,
+          result: null,
+        });
+      })
+    );
+  }
+
+  setPayQuota(idCredit: number, payment: string) {
     return this.http
-      .get<any>(`${environment.urlapi}/credits`)
+      .post<any>(`${environment.urlMockApi}/paymoney`, {
+        CreditsId: idCredit,
+        Total: payment,
+      })
+      .pipe(
+        map((request: any): any => {
+          return request;
+        }),
+        catchError((e) => {
+          console.log(`An error has occurred: ${e}`);
+          return of(false);
+        })
+      );
+  }
+
+  liquidCredit(id: number) {
+    return this.http
+      .put<any>(`${environment.urlapi}/credits/liquidate-credit/${id}`, {})
       .pipe(
         map((request: IResponseHTTP): any => {
           return request;
@@ -27,17 +58,33 @@ export class HomeService {
       );
   }
 
-  setPayQuota(data: any) {
+  getPayments(idCredit: number) {
     return this.http
-      .post<any>(`${environment.urlMockApi}/add-pay-quota`, data)
+      .get<any>(`${environment.urlapi}/paymoney/${idCredit}`)
       .pipe(
-        map((request: any): any => {
+        map((request: IResponseHTTP): any => {
           return request;
         }),
         catchError((e) => {
-          console.log(`An error has occurred: ${e}`);
-          return of(false);
+          return of({
+            error: e.error.message,
+            result: null,
+          });
         })
       );
+  }
+
+  updateDetailsCustomer(id: number) {
+    return this.http.put<any>(`${environment.urlapi}/customers/${id}`, {}).pipe(
+      map((request: IResponseHTTP): any => {
+        return request;
+      }),
+      catchError((e) => {
+        return of({
+          error: e.error.message,
+          result: null,
+        });
+      })
+    );
   }
 }
