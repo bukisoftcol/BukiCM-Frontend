@@ -42,9 +42,11 @@ export class HomeService {
       );
   }
 
-  liquidCredit(id: number) {
+  liquidCredit(id: number, position : number) {
     return this.http
-      .put<any>(`${environment.urlapi}/credits/liquidate-credit/${id}`, {})
+      .put<any>(`${environment.urlapi}/credits/liquidate-credit/${id}`, {
+        position: position
+      })
       .pipe(
         map((request: IResponseHTTP): any => {
           return request;

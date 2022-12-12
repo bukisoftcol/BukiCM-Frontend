@@ -37,6 +37,7 @@ export class HomeComponent implements OnInit {
   dataPayments: IHome.IPayments[] = [];
   idCustomer: number = 0;
   totalResumeCredit: number = 0;
+  currentPosition : number = 0;
 
   constructor(
     private homeService: HomeService,
@@ -98,6 +99,7 @@ export class HomeComponent implements OnInit {
       this.idCredit = id;
       this.creditDetail = filter[0];
       this.idCustomer = this.creditDetail.idCustomer;
+      this.currentPosition = this.creditDetail.position;
       this.setDetailForm();
       this.getPayments();
     }
@@ -183,7 +185,7 @@ export class HomeComponent implements OnInit {
 
   liquid(): void {
     this.homeService
-      .liquidCredit(4012)
+      .liquidCredit(this.idCredit, this.currentPosition)
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
