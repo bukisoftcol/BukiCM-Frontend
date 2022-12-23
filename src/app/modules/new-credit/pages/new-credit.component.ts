@@ -5,6 +5,8 @@ import {
   FormGroup,
   Validators,
 } from "@angular/forms";
+import { Router } from "@angular/router";
+import { createMask } from "@ngneat/input-mask";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { NzModalService } from "ng-zorro-antd/modal";
 import { NzNotificationService } from "ng-zorro-antd/notification";
@@ -26,12 +28,26 @@ export class NewCreditComponent implements OnInit, OnDestroy {
   idCustomer: number = 0;
   filteredOptions: string[] = [];
   position!: number;
+  currentPosition: number = 0;
+  currencyInputMask = createMask({
+    alias: "numeric",
+    groupSeparator: ".",
+    digits: 0,
+    digitsOptional: false,
+    prefix: "$ ",
+    placeholder: "0",
+    parser: (value: string) => {
+      const values = value.split(" ");
+      return parseInt(values[1].split(".").join(""), 10);
+    },
+  });
 
   constructor(
     private fb: FormBuilder,
     private modal: NzModalService,
     private newCreditService: NewCreditService,
-    private notification: NzNotificationService
+    private notification: NzNotificationService,
+    private route: Router
   ) {}
 
   ngOnInit(): void {
@@ -39,8 +55,9 @@ export class NewCreditComponent implements OnInit, OnDestroy {
     this.getAllCustomers();
     this.filteredOptions = this.listSearch;
     this.position = parseInt(sessionStorage.getItem("position") || "0", 10);
-    this.reactiveForm.get('position')?.setValue(this.position + 1);
-    this.reactiveForm.get('position')?.disable();
+    this.currentPosition = this.position + 1;
+    this.reactiveForm.get("position")?.setValue(this.position + 1);
+    this.reactiveForm.get("position")?.disable();
   }
 
   ngOnDestroy(): void {
@@ -91,9 +108,10 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       .get("searchCustomer")
       ?.valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
-        this.idCustomer = this.customersList.filter(
-          (x) => x?.name + " " + x?.lastName === value
-        )[0]?.id;
+        this.idCustomer =
+          this.customersList.filter(
+            (x) => x?.name + " " + x?.lastName === value
+          )[0]?.id || 0;
 
         if (this.idCustomer > 0) {
           this.getCreditByCustomer();
@@ -148,7 +166,7 @@ export class NewCreditComponent implements OnInit, OnDestroy {
 
   saveCredit(): void {
     this.newCreditService
-      .save(this.idCustomer, this.reactiveForm.value)
+      .save(this.idCustomer, this.reactiveForm.value, this.currentPosition)
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
@@ -157,6 +175,7 @@ export class NewCreditComponent implements OnInit, OnDestroy {
             "Exito",
             response.message || "Cambios almacenados correctamente"
           );
+          this.route.navigate(["/", "home"]);
         } else if (response.result === null) {
           this.createNotification(
             "warning",
@@ -166,7 +185,6 @@ export class NewCreditComponent implements OnInit, OnDestroy {
         }
         this.getAllCustomers();
         this.reactiveForm.get("searchCustomer")?.setValue("");
-        this.isLoading = false;
       });
   }
   getCustomerById(): void {
@@ -289,12 +307,13 @@ export class NewCreditComponent implements OnInit, OnDestroy {
             response?.error || "Este cliente ya posee un crédito activo"
           );
         }
-        this.isLoading = false;
         if (
           response.error !==
           "Existe un cliente con el mismo nombre, por favor coloca un distintivo."
         ) {
           this.reactiveForm.get("searchCustomer")?.setValue("");
+        } else {
+          this.isLoading = false;
         }
       });
   }
@@ -310,11 +329,11 @@ export class NewCreditComponent implements OnInit, OnDestroy {
           this.saveCredit();
         } else if (response.result === null) {
           this.createNotification("warning", "Lo sentimos", response.error);
+          this.isLoading = false;
         }
         this.reactiveForm.get("searchCustomer")?.setValue("");
         this.idCustomer = 0;
         this.clearForm();
-        this.isLoading = false;
       });
   }
 
@@ -366,16 +385,16 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       .get("totalCredit")
       ?.valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
-        const quotas = value / this.reactiveForm.get('quotaValue')?.value;
-        this.reactiveForm.get('quotaNumbers')?.setValue(quotas);
+        const quotas = value / this.reactiveForm.get("quotaValue")?.value;
+        this.reactiveForm.get("quotaNumbers")?.setValue(quotas);
       });
 
     this.reactiveForm
       .get("quotaValue")
       ?.valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
-        const quotas = this.reactiveForm.get('totalCredit')?.value / value;
-        this.reactiveForm.get('quotaNumbers')?.setValue(quotas);
+        const quotas = this.reactiveForm.get("totalCredit")?.value / value;
+        this.reactiveForm.get("quotaNumbers")?.setValue(quotas);
       });
   }
 }

@@ -12,11 +12,13 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from "@angular/common/http";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { NgDesingModule } from "./shared/modules/ng-desing.module";
 import { InterceptorHttpService } from "./core/interceptors/interceptor.http.service";
+import { InputMaskModule } from '@ngneat/input-mask';
+import { PhonePipe } from './core/pipes/phone.pipe';
 
 registerLocaleData(en);
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, PhonePipe],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -24,6 +26,7 @@ registerLocaleData(en);
     HttpClientModule,
     BrowserAnimationsModule,
     NgDesingModule,
+    InputMaskModule
   ],
   providers: [
     { provide: NZ_I18N, useValue: en_US },

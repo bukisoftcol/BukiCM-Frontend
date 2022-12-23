@@ -44,7 +44,8 @@ export namespace IHome {
   }
 
   export interface IPayments {
-    creditsId: string;
+    id: number
+    creditsId: number;
     total: string;
     atCreated: string;
   }

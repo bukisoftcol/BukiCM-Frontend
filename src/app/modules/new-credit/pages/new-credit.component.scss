@@ -23,6 +23,10 @@
   min-width: 370px;
 }
 
+.credits-input{
+  text-align: left !important;
+}
+
 .credit {
   &-main {
     width: 100vw;
@@ -51,7 +55,7 @@
     height: 100%;
     overflow-y: scroll;
     display: grid;
-    text-align: left;
+    text-align: left !important;
     grid-template-columns: auto;
     justify-content: center;
     p {

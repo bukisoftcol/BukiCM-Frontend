@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { HomeService } from "src/app/core/services/home/home.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { IHome } from "src/app/core/models/home.interface";
@@ -11,6 +11,7 @@ import {
   FormGroup,
   Validators,
 } from "@angular/forms";
+import { PhonePipe } from "src/app/core/pipes/phone.pipe";
 
 @UntilDestroy()
 @Component({
@@ -37,13 +38,18 @@ export class HomeComponent implements OnInit {
   dataPayments: IHome.IPayments[] = [];
   idCustomer: number = 0;
   totalResumeCredit: number = 0;
-  currentPosition : number = 0;
+  currentPosition: number = 0;
+  totalPayment: number = 0;
+  isNoData: boolean = false;
+  quotasNumber: number = 0;
 
   constructor(
     private homeService: HomeService,
     private notification: NzNotificationService,
     private modal: NzModalService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdf: ChangeDetectorRef,
+    private phonePipe: PhonePipe
   ) {}
 
   ngOnInit(): void {
@@ -54,10 +60,11 @@ export class HomeComponent implements OnInit {
   buildForm(): void {
     this.reactiveForm = this.fb.group({
       name: new FormControl("", [Validators.required]),
+      lastName: new FormControl("", [Validators.required]),
       identification: new FormControl("", [Validators.required]),
       neighborhood: new FormControl("", [Validators.required]),
       address: new FormControl("", [Validators.required]),
-      carrer: new FormControl("", [Validators.required]),
+      career: new FormControl("", [Validators.required]),
       phone: new FormControl("", [
         Validators.required,
         Validators.minLength(6),
@@ -69,7 +76,14 @@ export class HomeComponent implements OnInit {
       ]),
     });
 
-    //this.reactiveForm.valueChanges.subscribe((value) => {});
+    this.reactiveForm.valueChanges.subscribe((value) => {
+
+      console.log(this.reactiveForm.get('phone')?.status);
+      
+      console.log(this.reactiveForm.get('referencePhone')?.status);
+      
+
+    });
     this.reactiveForm.get("identification")?.disable();
   }
 
@@ -82,6 +96,7 @@ export class HomeComponent implements OnInit {
           this.data = response.result;
           this.isVisibleMain = true;
           this.isLoading = false;
+          if (this.data.length === 0) this.isNoData = true;
           sessionStorage.setItem("position", this.data.length.toString());
         } else if (!response) {
           this.createNotification(
@@ -98,9 +113,9 @@ export class HomeComponent implements OnInit {
       const filter = this.data.filter((item) => item.idCredit === id);
       this.idCredit = id;
       this.creditDetail = filter[0];
+
       this.idCustomer = this.creditDetail.idCustomer;
       this.currentPosition = this.creditDetail.position;
-      this.setDetailForm();
       this.getPayments();
     }
 
@@ -108,6 +123,10 @@ export class HomeComponent implements OnInit {
     if (!isEmpty) {
       this.isVisibleMain = !this.isVisibleMain;
       this.isVisibleDetail = !this.isVisibleDetail;
+      this.setDetailForm();
+      if (id === 0) {
+        this.getCredits();
+      }
     } else {
       this.createNotification(
         "warning",
@@ -118,6 +137,10 @@ export class HomeComponent implements OnInit {
     this.changeColor = [];
   }
 
+  resumeTotalCredit(): void {
+    this.totalResumeCredit = this.creditDetail?.totalCredit - this.totalPayment;
+  }
+
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
   }
@@ -126,20 +149,25 @@ export class HomeComponent implements OnInit {
     this.isVisible = true;
   }
 
-  handleOk(): void {
+  handleOk(flag: boolean = false): void {
     this.isVisible = false;
+
     if (this.payQuota.toString().length > 0) {
       this.saveQuotaPay();
       this.isVisiblePay = false;
       this.payQuota = "";
-    } else {
-      this.createNotification('warning', 'Atención', 'No haz ingresado un valor válido')
+    } else if (!flag) {
+      this.createNotification(
+        "warning",
+        "Atención",
+        "No haz ingresado un valor válido"
+      );
     }
   }
 
   saveQuotaPay(): void {
     this.homeService
-      .setPayQuota(this.idCredit, this.payQuota)
+      .setPayQuota(this.idCredit, this.payQuota.toString())
       .pipe(untilDestroyed(this))
       .subscribe((response: IHome.IHomeResponse) => {
         if (response.error === null) {
@@ -148,6 +176,7 @@ export class HomeComponent implements OnInit {
             "Exito",
             "Abono realizado correctamente"
           );
+          this.getPayments();
         } else if (!response) {
           this.createNotification(
             "error",
@@ -184,6 +213,7 @@ export class HomeComponent implements OnInit {
   }
 
   liquid(): void {
+    this.isLoading = true;
     this.homeService
       .liquidCredit(this.idCredit, this.currentPosition)
       .pipe(untilDestroyed(this))
@@ -207,14 +237,16 @@ export class HomeComponent implements OnInit {
   setDetailForm(): void {
     this.reactiveForm.patchValue({
       name: this.creditDetail.name,
+      lastName: this.creditDetail.lastName,
       identification: this.creditDetail.identification,
       neighborhood: this.creditDetail.neighborhood,
       address: this.creditDetail.address,
-      carrer: this.creditDetail.carrer,
-      phone: this.creditDetail.phone,
+      career: this.creditDetail.carrer,
+      phone: this.phonePipe.transform(this.creditDetail.phone),
       referenceName: this.creditDetail.reference,
-      referencePhone: this.creditDetail.phoneReference,
+      referencePhone: this.phonePipe.transform(this.creditDetail.phoneReference),
     });
+    this.cdf.markForCheck();
   }
 
   showUpdateConfirm(): void {
@@ -235,8 +267,9 @@ export class HomeComponent implements OnInit {
   }
 
   updateDetailsCustomer(): void {
+    this.isLoading = true;
     this.homeService
-      .getPayments(this.idCustomer)
+      .updateDetailsCustomer(this.idCustomer, this.reactiveForm.value)
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
@@ -252,6 +285,7 @@ export class HomeComponent implements OnInit {
             "Verifica tu conexión a internet e intentalo nuevamente."
           );
         }
+        this.isLoading = false;
       });
   }
 
@@ -265,9 +299,15 @@ export class HomeComponent implements OnInit {
       this.isVisiblePayments = !this.isVisiblePayments;
       this.isVisibleMain = false;
       this.isVisibleDetail = false;
-    } else {
+    } else if (this.dataPayments.length === 0) {
       this.createNotification(
         "warning",
+        "Lo sentimos",
+        "El crédito aún no presenta abonos registrados"
+      );
+    } else {
+      this.createNotification(
+        "error",
         "Lo sentimos",
         "La información no esta disponible en este momento."
       );
@@ -281,15 +321,49 @@ export class HomeComponent implements OnInit {
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.dataPayments = response.result;
+          this.quotasNumber = this.dataPayments.length;
+          this.totalPayment = 0;
           for (const iterator of this.dataPayments) {
-            this.totalResumeCredit += parseInt(iterator.total, 10);
+            this.totalPayment += parseInt(iterator.total, 10);
           }
+          this.resumeTotalCredit();
         } else if (response.result === null) {
           this.createNotification(
             "error",
             "Algo salió mal",
             "Verifica tu conexión a internet e intentalo nuevamente."
           );
+        }
+      });
+  }
+
+  confirmNoPay(): void {
+    this.modal.confirm({
+      nzTitle: "¿Deseas realizar esta acción?",
+      nzContent: "",
+      nzOkText: "Si",
+      nzOnOk: () => this.noPay(),
+    });
+  }
+
+  noPay(): void {
+    this.isVisibleMain = false;
+    this.isVisibleDetail = false;
+    this.isLoading = true;
+    this.homeService
+      .noPay(this.idCredit)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            response.message || "Usuario actualizado correctamente"
+          );
+
+          this.getCredits();
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
         }
       });
   }

@@ -4,17 +4,20 @@ html,
 body {
   height: 100%;
   font-size: 14px;
+  zoom: reset;
 }
 
 body {
   margin: 0;
   font-family: "OpenSans", "Helvetica Neue", sans-serif;
+  zoom: reset;
 }
 
 * {
   font-size: 14px;
   margin: 0;
   font-family: "OpenSans-Regular", "Helvetica Neue", sans-serif;
+  zoom: reset;
 }
 
 //generals class
@@ -124,14 +127,15 @@ body {
   min-height: 40px;
 }
 
-
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
-  -webkit-appearance: none; 
-  margin: 0; 
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-input[type=number] { -moz-appearance:textfield; }
+input[type="number"] {
+  -moz-appearance: textfield;
+}
 
 //ng-zorro
 ::ng-deep {

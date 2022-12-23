@@ -1,15 +1,15 @@
 export interface ICustomers {
-    id:             number;
+    id?:             number;
     name:           string;
     lastName:       string;
     identification: string;
-    email:          string;
+    email?:          string;
     neighborhood:   string;
     address:        string;
     career:         string;
     phone:          string;
     referenceName:  string;
     referencePhone: string;
-    isActive:       boolean;
-    atCreated:      string;
+    isActive?:       boolean;
+    atCreated?:      string;
 }

@@ -11,10 +11,10 @@ import { IResponseHTTP } from "../../models/http.interface";
 export class NewCreditService {
   constructor(private http: HttpClient) {}
 
-  save(idCustomer: number, data: any) {
+  save(idCustomer: number, data: any, position : number) {
     return this.http
       .post<any>(`${environment.urlapi}/credits/register`, {
-        Position: data?.position,
+        Position: data?.position || position,
         CustomersId: idCustomer,
         CapitalValue: data?.capitalValue.toString(),
         Interests: data?.interests.toString(),

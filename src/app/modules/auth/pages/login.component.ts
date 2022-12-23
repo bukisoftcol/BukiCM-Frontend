@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, HostListener, OnInit } from "@angular/core";
 import {
   FormBuilder,
   FormControl,
@@ -19,6 +19,19 @@ export class LoginComponent implements OnInit {
   reactiveForm: FormGroup = new FormGroup({});
   isLoading: boolean = false;
 
+  @HostListener("window:resize", ["$event"])
+  onResize(event: any) {
+    event.target.innerWidth;
+    console.log("cambio", event);
+
+    document.documentElement.style.setProperty("overflow", "auto");
+    const metaViewport = document.querySelector("meta[name=viewport]");
+    metaViewport?.setAttribute(
+      "content",
+      "height=" + 100 + "%, width=device-width, initial-scale=1.0"
+    );
+  }
+
   constructor(
     private fb: FormBuilder,
     private loginService: LoginService,
@@ -36,8 +49,7 @@ export class LoginComponent implements OnInit {
       password: new FormControl("", [Validators.required]),
     });
 
-    this.reactiveForm.valueChanges.subscribe((value: any) => {
-    });
+    this.reactiveForm.valueChanges.subscribe((value: any) => {});
   }
 
   auth(): void {
@@ -52,9 +64,9 @@ export class LoginComponent implements OnInit {
             "Exito",
             "Haz iniciado sesión correctamente"
           );
-          sessionStorage.setItem('token', response.result?.token)
-          sessionStorage.setItem('idGlobalUser', response.result?.id)
-          sessionStorage.setItem('idGlobalRol', response.result?.rolesId)
+          sessionStorage.setItem("token", response.result?.token);
+          sessionStorage.setItem("idGlobalUser", response.result?.id);
+          sessionStorage.setItem("idGlobalRol", response.result?.rolesId);
           this.reactiveForm.reset();
           this.isLoading = false;
           setTimeout(() => {
@@ -71,5 +83,4 @@ export class LoginComponent implements OnInit {
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
   }
-
 }

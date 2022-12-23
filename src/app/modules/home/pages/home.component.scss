@@ -20,6 +20,19 @@
   height: 100%;
 }
 
+.home-data {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  padding-top: 100px;
+  img {
+    max-width: 200px;
+    max-height: 200px;
+  }
+}
+
 .home {
   &-main {
     padding-top: 25px;
@@ -38,6 +51,8 @@
     align-content: center;
     gap: 0px;
     padding-left: 9px;
+    width: 350px;
+    justify-self: center;
 
     .ant-btn {
       border: none;
@@ -278,6 +293,11 @@
       background-color: $orange;
       border-color: $orange;
     }
+    &-payment{
+      border-radius: 10px;
+      background-color: $red;
+      border-color: $red;
+    }
   }
 }
 
@@ -294,6 +314,7 @@
   &-main {
     display: grid;
     grid-template-columns: auto;
+    align-content: flex-start;
     gap: 10px;
     padding: 20px;
     height: 90%;
@@ -301,7 +322,7 @@
   &-detail {
     display: grid;
     grid-template-columns: 50% auto;
-    gap:5px;
+    gap: 5px;
     padding-top: 10px;
     padding-bottom: 10px;
     span {
@@ -387,7 +408,8 @@
 @include screen("tablet-landscape") {
   .home {
     &-search {
-      gap: 100px;
+      gap: 50px;
+      width: 400px;
     }
     &-cards {
       &-item {
@@ -492,8 +514,14 @@
       padding-bottom: 20px;
     }
     &-main {
-      padding-left: 250px;
-      padding-right: 250px;
+      padding-left: 350px;
+      padding-right: 350px;
+    }
+  }
+  .home {
+    &-search {
+      gap: 50px;
+      width: 800px;
     }
   }
 }

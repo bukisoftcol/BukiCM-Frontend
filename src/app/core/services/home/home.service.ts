@@ -4,6 +4,7 @@ import { HttpClient } from "@angular/common/http";
 import { map, catchError } from "rxjs/operators";
 import { of } from "rxjs";
 import { IResponseHTTP } from "../../models/http.interface";
+import { ICustomers } from "src/app/core/models/customers.interface";
 
 @Injectable({
   providedIn: "root",
@@ -27,7 +28,7 @@ export class HomeService {
 
   setPayQuota(idCredit: number, payment: string) {
     return this.http
-      .post<any>(`${environment.urlMockApi}/paymoney`, {
+      .post<any>(`${environment.urlapi}/paymoney/register`, {
         CreditsId: idCredit,
         Total: payment,
       })
@@ -42,10 +43,10 @@ export class HomeService {
       );
   }
 
-  liquidCredit(id: number, position : number) {
+  liquidCredit(id: number, position: number) {
     return this.http
       .put<any>(`${environment.urlapi}/credits/liquidate-credit/${id}`, {
-        position: position
+        position: position,
       })
       .pipe(
         map((request: IResponseHTTP): any => {
@@ -62,7 +63,7 @@ export class HomeService {
 
   getPayments(idCredit: number) {
     return this.http
-      .get<any>(`${environment.urlapi}/paymoney/${idCredit}`)
+      .get<any>(`${environment.urlapi}/paymoney/get-by-creditsid/${idCredit}`)
       .pipe(
         map((request: IResponseHTTP): any => {
           return request;
@@ -76,17 +77,46 @@ export class HomeService {
       );
   }
 
-  updateDetailsCustomer(id: number) {
-    return this.http.put<any>(`${environment.urlapi}/customers/${id}`, {}).pipe(
-      map((request: IResponseHTTP): any => {
-        return request;
-      }),
-      catchError((e) => {
-        return of({
-          error: e.error.message,
-          result: null,
-        });
+  updateDetailsCustomer(id: number, data: ICustomers) {
+    return this.http
+      .put<any>(`${environment.urlapi}/customers/${id}`, {
+        Name: data?.name,
+        LastName: data?.lastName,
+        Identification: data?.identification,
+        Neighborhood: data?.neighborhood,
+        Address: data?.address,
+        Career: data?.career,
+        Phone: data?.phone.toString(),
+        ReferenceName: data?.referenceName,
+        ReferencePhone: data?.referencePhone.toString(),
+        Email: "none",
       })
-    );
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return request;
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
+  }
+
+  noPay(id: number) {
+    return this.http
+      .put<any>(`${environment.urlapi}/credits/no-pay/${id}`, {})
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return request;
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
   }
 }

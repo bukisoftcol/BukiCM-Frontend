@@ -9,8 +9,9 @@
 </div>
 
 <div *ngIf="!isLoading" class="credit-main">
+  <span class="credit-title">Nuevo crédito</span>
   <form class="credit-form" nz-form [formGroup]="reactiveForm">
-    <span class="credit-title">Nuevo crédito</span>
+    
     <div></div>
     <div></div>
     <div></div>
@@ -48,7 +49,7 @@
     <nz-form-item>
       <nz-form-control
         [nzValidateStatus]="
-          reactiveForm.get('position')?.status ? 'success' : 'error' 
+          reactiveForm.get('position')?.status ? 'success' : 'error'
         "
         [nzSpan]="0"
         nzErrorTip=""
@@ -290,11 +291,11 @@
         nzHasFeedback
       >
         <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
           formControlName="capitalValue"
-          class="global-input"
+          class="global-input credits-input"
           nz-input
-          placeholder=""
-          type="number"
           (ngModelChange)="sumTotal()"
         />
       </nz-form-control>
@@ -315,11 +316,11 @@
         nzHasFeedback
       >
         <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
           formControlName="interests"
-          class="global-input"
+          class="global-input credits-input"
           nz-input
-          placeholder=""
-          type="number"
           (ngModelChange)="sumTotal()"
         />
       </nz-form-control>
@@ -340,11 +341,11 @@
         nzHasFeedback
       >
         <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
           formControlName="totalCredit"
-          class="global-input"
+          class="global-input credits-input"
           nz-input
-          placeholder=""
-          type="number"
         />
       </nz-form-control>
     </nz-form-item>
@@ -364,11 +365,11 @@
         nzHasFeedback
       >
         <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
           formControlName="quotaValue"
-          class="global-input"
+          class="global-input credits-input"
           nz-input
-          placeholder=""
-          type="number"
         />
       </nz-form-control>
     </nz-form-item>
@@ -420,16 +421,16 @@
         nzHasFeedback
       >
         <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
           formControlName="creditInsurance"
-          class="global-input"
+          class="global-input credits-input"
           nz-input
           placeholder=""
-          type="number"
         />
       </nz-form-control>
     </nz-form-item>
   </form>
-
 
   <button
     nz-button
@@ -441,14 +442,12 @@
     Guardar
   </button>
 
-
   <button
-  nz-button
-  nzType="primary"
-  class="global-button"
-  (click)="clearForm(true)"
->
-  Limpiar formulario
-</button>
-
+    nz-button
+    nzType="primary"
+    class="global-button"
+    (click)="clearForm(true)"
+  >
+    Limpiar formulario
+  </button>
 </div>

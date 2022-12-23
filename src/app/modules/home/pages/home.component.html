@@ -39,6 +39,11 @@
     ></span>
   </div>
 
+  <div *ngIf="isNoData" class="home-data">
+    <img src="../../../../assets/icons/empty-box.png" alt="No data" />
+    <span class="">No hay créditos en este momento</span>
+  </div>
+
   <div class="home-cards">
     <div
       class="home-cards-item"
@@ -115,7 +120,10 @@
 
   <div class="customers-detail-date">
     <p>Inicio: {{ creditDetail?.startDate }}</p>
-    <p>Finalización: {{ (creditDetail?.finishDate)?.split(" ")[0] || 'No registra' }}</p>
+    <p>
+      Finalización:
+      {{ creditDetail?.finishDate?.split(" ")[0] || "No registra" }}
+    </p>
   </div>
 
   <div class="customers-detail-info">
@@ -123,6 +131,15 @@
       Nombre:
       <input
         formControlName="name"
+        class="global-input"
+        nz-input
+        placeholder=""
+      />
+    </p>
+    <p>
+      Apellido:
+      <input
+        formControlName="lastName"
         class="global-input"
         nz-input
         placeholder=""
@@ -158,7 +175,7 @@
     <p>
       Ocupación:
       <input
-        formControlName="carrer"
+        formControlName="career"
         class="global-input"
         nz-input
         placeholder=""
@@ -167,12 +184,16 @@
     <p>
       Celular:
       <input
+        phoneMask
+        type="tel"
+        maxlength="11"
         formControlName="phone"
         class="global-input"
         nz-input
         placeholder=""
       />
     </p>
+
     <div class="customers-detail-actions">
       <img
         class="customers-detail-icons"
@@ -211,6 +232,9 @@
         class="global-input"
         nz-input
         placeholder=""
+        phoneMask
+        type="tel"
+        maxlength="11"
       />
     </p>
     <div class="customers-detail-actions">
@@ -236,13 +260,13 @@
 
   <div class="customers-detail-values">
     <p>
-      Valor del crédito: <span>{{ creditDetail?.totalCredit }} </span>
+      Valor del crédito: <span>${{ creditDetail?.totalCredit | number }} </span>
     </p>
     <p>
-      Valor cuota: <span>{{ creditDetail?.quotaValue }} </span>
+      Valor cuota: <span>${{ creditDetail?.quotaValue | number }} </span>
     </p>
     <p>
-      Cuotas abonadas: <span>{{ creditDetail?.quotasPaid }} </span>
+      Cuotas abonadas: <span>{{ quotasNumber }} </span>
     </p>
   </div>
 
@@ -266,6 +290,15 @@
   </div>
 
   <button
+    class="customers-detail-footer-payment"
+    nz-button
+    nzType="primary"
+    (click)="confirmNoPay()"
+  >
+    No abono
+  </button>
+
+  <button
     class="expenses-btn-back"
     nz-button
     nzType="primary"
@@ -278,149 +311,32 @@
 <div *ngIf="isVisiblePayments" class="customers-payment-main">
   <p class="customers-payment-title">Registro de abonos</p>
 
-
   <div class="container-detail">
     <div class="customers-payment-detail">
       <div class="customers-payment-detail-date">
         <span>Fecha</span>
       </div>
-  
+
       <div class="customers-payment-detail-cant">
         <span>Cantidad</span>
       </div>
     </div>
     <hr />
-  
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$15.000</p>
-      </div>
-    </div>
-    <hr />
-  
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-  
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-  
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-  
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
 
-    <div class="customers-payment-detail">
+    <div class="customers-payment-detail" *ngFor="let item of dataPayments">
       <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
+        <p>{{ item.atCreated.split(" ")[0] }}</p>
       </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
 
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
       <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
-      </div>
-    </div>
-    <hr />
-  
-    <div class="customers-payment-detail">
-      <div class="customers-payment-detail-1">
-        <p>12/12/2022</p>
-      </div>
-  
-      <div class="customers-payment-detail-2">
-        <p>$30.000</p>
+        <p>${{ item.total | number }}</p>
       </div>
     </div>
     <hr />
   </div>
 
-
-
-
-
-
-
   <div class="customers-payment-total">
-    <p>Total $200.000</p>
+    <p>Total ${{ totalPayment | number }}</p>
   </div>
 
   <button
@@ -438,10 +354,10 @@
   nzTitle="Saldo del crédito"
   nzOkText="Aceptar"
   (nzOnCancel)="handleCancel()"
-  (nzOnOk)="handleOk()"
+  (nzOnOk)="handleOk(true)"
 >
   <ng-container *nzModalContent>
-    <p style="font-size: 25px">${{ totalResumeCredit }}</p>
+    <p style="font-size: 25px">${{ totalResumeCredit | number }}</p>
   </ng-container>
 </nz-modal>
 

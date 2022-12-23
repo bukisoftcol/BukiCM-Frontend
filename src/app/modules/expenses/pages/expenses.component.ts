@@ -65,7 +65,7 @@ export class ExpensesComponent implements OnInit {
     this.expensesService
       .getAll()
       .pipe()
-      .subscribe((response: IResponseHTTP) => {        
+      .subscribe((response: IResponseHTTP) => {     
         if (response.error === null) {
           this.filterListRegister(response?.result);
           this.generateTotal();
@@ -79,7 +79,7 @@ export class ExpensesComponent implements OnInit {
 
   filterListRegister(list: IExpenses[]): void {
     const userId = sessionStorage.getItem("idGlobalUser") || "0";
-    this.listRegister = list.filter((item) => item.userId == parseInt(userId, 10));
+    this.listRegister = list.filter((item) => item?.userId == parseInt(userId, 10));
   }
 
   generateTotal(): void {
