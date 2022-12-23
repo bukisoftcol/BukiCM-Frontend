@@ -76,14 +76,8 @@ export class HomeComponent implements OnInit {
       ]),
     });
 
-    this.reactiveForm.valueChanges.subscribe((value) => {
-
-      console.log(this.reactiveForm.get('phone')?.status);
-      
-      console.log(this.reactiveForm.get('referencePhone')?.status);
-      
-
-    });
+    // this.reactiveForm.valueChanges.subscribe((value) => {
+    // });
     this.reactiveForm.get("identification")?.disable();
   }
 
