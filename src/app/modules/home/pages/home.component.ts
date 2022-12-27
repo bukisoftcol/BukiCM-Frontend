@@ -21,6 +21,7 @@ import { PhonePipe } from "src/app/core/pipes/phone.pipe";
 })
 export class HomeComponent implements OnInit {
   data: IHome.Result[] = [];
+  dataBackUp: IHome.Result[] = [];
   creditDetail: any = {};
   isVisibleMain: boolean = false;
   isVisibleDetail: boolean = false;
@@ -42,6 +43,8 @@ export class HomeComponent implements OnInit {
   totalPayment: number = 0;
   isNoData: boolean = false;
   quotasNumber: number = 0;
+  statusForm: boolean = false;
+  isClavos: boolean = false;
 
   constructor(
     private homeService: HomeService,
@@ -76,8 +79,8 @@ export class HomeComponent implements OnInit {
       ]),
     });
 
-    // this.reactiveForm.valueChanges.subscribe((value) => {
-    // });
+    //  this.reactiveForm.valueChanges.subscribe((value) => {
+    //  });
     this.reactiveForm.get("identification")?.disable();
   }
 
@@ -88,6 +91,7 @@ export class HomeComponent implements OnInit {
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.data = response.result;
+          this.dataBackUp = response.result;
           this.isVisibleMain = true;
           this.isLoading = false;
           if (this.data.length === 0) this.isNoData = true;
@@ -238,9 +242,11 @@ export class HomeComponent implements OnInit {
       career: this.creditDetail.carrer,
       phone: this.phonePipe.transform(this.creditDetail.phone),
       referenceName: this.creditDetail.reference,
-      referencePhone: this.phonePipe.transform(this.creditDetail.phoneReference),
+      referencePhone: this.phonePipe.transform(
+        this.creditDetail.phoneReference
+      ),
     });
-    this.cdf.markForCheck();
+    //this.cdf.markForCheck();
   }
 
   showUpdateConfirm(): void {
@@ -346,6 +352,47 @@ export class HomeComponent implements OnInit {
     this.isLoading = true;
     this.homeService
       .noPay(this.idCredit)
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            response.message || "Usuario actualizado correctamente"
+          );
+
+          this.getCredits();
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+      });
+  }
+
+  findClavos(): void {
+    this.data = this.data.filter((clavo) => clavo.isClavo);
+    this.isClavos = true;
+  }
+
+  clearClavos(): void {
+    this.data = this.dataBackUp;
+    this.isClavos = false;
+  }
+
+  confirmSetClavo(): void {
+    this.modal.confirm({
+      nzTitle: "¿Deseas convertir esta crédito en clavo?",
+      nzContent: "",
+      nzOkText: "Si",
+      nzOnOk: () => this.setClavo(),
+    });
+  }
+
+  setClavo(): void {
+    this.isVisibleMain = false;
+    this.isVisibleDetail = false;
+    this.isLoading = true;
+    this.homeService
+      .setClavo(this.idCredit)
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {

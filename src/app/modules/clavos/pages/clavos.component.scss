@@ -1,0 +1,27 @@
+@import"../../../../assets/styles/settings.global.scss";
+
+.clavos {
+    &-main{
+        display: grid;
+        grid-template-columns: auto;
+        width: 100vw;
+        height: 100%;
+        padding: 15px;
+        
+    }
+    &-title p {
+        font-size: 25px;
+    }
+
+    &-list{
+
+        &-card{
+            color: $white;
+            padding: 10px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            background-color: $gray;
+        }
+    }
+}

@@ -77,6 +77,14 @@ const routes: Routes = [
         (m) => m.ExpensesModule
       ),
   },
+  {
+    canActivate: [AuthGuard],
+    path: "clavos",
+    loadChildren: () =>
+      import("./modules/clavos/clavos.module").then(
+        (m) => m.ClavosModule
+      ),
+  },
 ];
 
 @NgModule({

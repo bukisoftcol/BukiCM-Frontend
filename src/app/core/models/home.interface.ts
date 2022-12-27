@@ -25,6 +25,7 @@ export namespace IHome {
     quotasPaid: number;
     paymentBalance: string;
     idCustomer: number;
+    isClavo: boolean;
   }
 
   export interface Details {

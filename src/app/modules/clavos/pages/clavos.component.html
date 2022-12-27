@@ -1,0 +1,26 @@
+<app-nav-bar></app-nav-bar>
+
+<div *ngIf="isLoading" class="spinner">
+    <div
+      class="spinner-border"
+      style="width: 3rem; height: 3rem"
+      role="status"
+    ></div>
+    <span class="">Cargando...</span>
+  </div>
+
+<div *ngIf="!isLoading" class="clavos-main">
+    <div class="clavos-title">
+        <p>Clavos</p>
+    </div>
+
+    <div class="clavos-list">
+<div class="clavos-list-card">
+    <p>Nombre:</p>
+    <p>Celular:</p>
+    <p>Valor capital:</p>
+    <p>Cuotas abonadas:</p>
+    <p>Total abonado:</p>
+</div>
+    </div>
+</div>

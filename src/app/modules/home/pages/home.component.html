@@ -1,4 +1,4 @@
-<app-nav-bar></app-nav-bar>
+<app-nav-bar *ngIf="!isLoading" (findClavos)="findClavos()"></app-nav-bar>
 
 <div *ngIf="isLoading" class="home-spinner">
   <div
@@ -44,6 +44,22 @@
     <span class="">No hay créditos en este momento</span>
   </div>
 
+  <div style="text-align: center;"
+    >
+    <button
+      nz-button
+      nzType="primary"
+      nzSize="large"
+      nzShape="round"
+      *ngIf="isClavos"
+      (click)="clearClavos()"
+      style="background-color: darkgrey; border-color:darkgrey"
+
+      >
+      Limpiar Filtro
+    </button>
+  </div>
+
   <div class="home-cards">
     <div
       class="home-cards-item"
@@ -84,9 +100,9 @@
 >
   <p class="customers-detail-title">Detalles del cliente</p>
   <div class="customers-detail-nav">
-    <div class="customers-detail-position">
+    <!-- <div class="customers-detail-position">
       <span>Posición: {{ creditDetail?.position }}</span>
-    </div>
+    </div> -->
     <button
       class="customers-detail-button-liquidate"
       nz-button
@@ -113,7 +129,7 @@
       <span nz-icon nzType="dollar" nzTheme="outline"></span>
     </button>
 
-    <button class="customers-detail-button-cash" nz-button nzType="primary">
+    <button class="customers-detail-button-cash" nz-button nzType="primary" (click)="confirmSetClavo()">
       <span nz-icon nzType="more" nzTheme="outline"></span>
     </button>
   </div>
@@ -152,6 +168,7 @@
         class="global-input"
         nz-input
         placeholder=""
+        type="number"
       />
     </p>
     <p>
@@ -186,7 +203,7 @@
       <input
         phoneMask
         type="tel"
-        maxlength="11"
+        maxlength="14"
         formControlName="phone"
         class="global-input"
         nz-input
@@ -234,7 +251,7 @@
         placeholder=""
         phoneMask
         type="tel"
-        maxlength="11"
+        maxlength="14"
       />
     </p>
     <div class="customers-detail-actions">

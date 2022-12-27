@@ -119,4 +119,20 @@ export class HomeService {
         })
       );
   }
+
+  setClavo(id: number) {
+    return this.http
+      .put<any>(`${environment.urlapi}/credits/set-clavo/${id}`, {})
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return request;
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
+  }
 }

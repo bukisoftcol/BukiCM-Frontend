@@ -194,7 +194,8 @@
   }
   &-nav {
     display: grid;
-    grid-template-columns: auto auto auto auto auto;
+    grid-template-columns: auto auto auto auto;
+    width: 100%;
   }
   &-position {
     width: 100%;
@@ -257,15 +258,14 @@
 
     p {
       font-weight: bold;
-      font-size: 16px;
     }
     span {
-      font-size: 16px;
+      font-size: 20px;
     }
     input {
       background-color: $white;
       color: $black;
-      font-size: 16px;
+      font-size: 20px;
     }
   }
   &-actions {
@@ -287,16 +287,19 @@
       border-radius: 10px;
       background-color: $green;
       border-color: $green;
+      height: auto;
     }
     &-balance {
       border-radius: 10px;
       background-color: $orange;
       border-color: $orange;
+      height: auto;
     }
-    &-payment{
+    &-payment {
       border-radius: 10px;
       background-color: $red;
       border-color: $red;
+      height: auto;
     }
   }
 }
@@ -461,7 +464,7 @@
       &-edit,
       &-cash {
         font-size: 25px;
-        height: 40px;
+        height: auto;
         display: flex;
         align-items: center;
         justify-content: space-around;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 
 @Component({
@@ -8,12 +8,14 @@ import { Router, Routes } from '@angular/router';
 })
 export class NavBarComponent implements OnInit {
 
+  @Output() findClavos = new EventEmitter();
+
   constructor(private route : Router) { }
 
   ngOnInit(): void {
   }
 
-  routing(route : string) : void { 
+  routing(route : string) : void {
     this.route.navigate(["/", route])
   }
 
@@ -22,6 +24,10 @@ export class NavBarComponent implements OnInit {
     sessionStorage.removeItem('idGlobalUser')
     sessionStorage.removeItem('idGlobalRol')
     this.route.navigate(["/", "login"]);
+  }
+
+  findClavo() : void { 
+    this.findClavos.emit();
   }
 
 }
