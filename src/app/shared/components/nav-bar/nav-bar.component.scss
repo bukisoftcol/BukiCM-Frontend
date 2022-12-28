@@ -28,8 +28,13 @@ nav {
       border-radius: 10px;
       cursor: pointer;
     }
+    a, p{
+      font-size: 20px;
+    }
+
     a:hover {
       text-decoration: underline;
+
     }
   }
 }

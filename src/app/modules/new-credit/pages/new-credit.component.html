@@ -11,7 +11,6 @@
 <div *ngIf="!isLoading" class="credit-main">
   <span class="credit-title">Nuevo crédito</span>
   <form class="credit-form" nz-form [formGroup]="reactiveForm">
-    
     <div></div>
     <div></div>
     <div></div>
@@ -220,11 +219,13 @@
         nzHasFeedback
       >
         <input
+          phoneMask
+          type="tel"
+          maxlength="14"
           formControlName="phone"
           class="global-input"
           nz-input
           placeholder=""
-          type="number"
         />
       </nz-form-control>
     </nz-form-item>

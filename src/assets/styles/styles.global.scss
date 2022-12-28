@@ -3,7 +3,7 @@
 html,
 body {
   height: 100%;
-  font-size: 14px;
+  font-size: 25px;
   zoom: reset;
 }
 
@@ -14,7 +14,7 @@ body {
 }
 
 * {
-  font-size: 20px;
+  font-size: 25px;
   margin: 0;
   font-family: "OpenSans-Regular", "Helvetica Neue", sans-serif;
   zoom: reset;
@@ -46,6 +46,7 @@ body {
   border-radius: 10px;
   min-width: 300px;
   min-height: 40px;
+  height: fit-content;
 }
 
 .global-search {
@@ -105,8 +106,8 @@ body {
   border-color: $black;
   color: $black;
   border-radius: 10px;
-  font-size: 20px;
-  min-height: 40px;
+  font-size: 25px;
+  height: fit-content;
 }
 
 .expenses-btn-reg {
@@ -114,8 +115,22 @@ body {
   border-color: $black;
   color: $black;
   border-radius: 10px;
-  font-size: 20px;
+  font-size: 25px;
   min-height: 40px;
+  height: fit-content;
+}
+
+.home-data {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  padding-top: 100px;
+  img {
+    max-width: 200px;
+    max-height: 200px;
+  }
 }
 
 .expenses-btn-save {
@@ -123,8 +138,9 @@ body {
   border-color: $black;
   color: $white;
   border-radius: 10px;
-  font-size: 20px;
+  font-size: 25px;
   min-height: 40px;
+  height: fit-content;
 }
 
 input[type="number"]::-webkit-inner-spin-button,

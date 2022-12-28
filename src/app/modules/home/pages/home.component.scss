@@ -20,19 +20,6 @@
   height: 100%;
 }
 
-.home-data {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: center;
-  padding-top: 100px;
-  img {
-    max-width: 200px;
-    max-height: 200px;
-  }
-}
-
 .home {
   &-main {
     padding-top: 25px;
@@ -134,7 +121,7 @@
         align-items: center;
         justify-items: center;
         span {
-          font-size: 20px;
+          font-size: 25px;
         }
         button {
           background-color: $black;
@@ -231,6 +218,8 @@
       background-color: $green;
       border-color: $green;
       border-radius: 0;
+      display: grid;
+      align-items: center;
       span {
         font-size: 25px;
       }
@@ -241,9 +230,27 @@
       background-color: $gray;
       border-color: $gray;
       border-radius: 0;
+      display: grid;
+      align-items: center;
       span {
         font-size: 25px;
       }
+    }
+  }
+  &-date{
+    display: grid;
+    grid-template-columns: auto 60px;
+    
+    align-items: center;
+    &-2{
+      text-align: center;
+      border-radius: 100%;
+      background-color: $black;
+    }
+    &-2 p{
+      color: $white;
+      font-size: 40px;
+
     }
   }
   &-date,
@@ -265,7 +272,7 @@
     input {
       background-color: $white;
       color: $black;
-      font-size: 20px;
+      font-size: 25px;
     }
   }
   &-actions {
@@ -507,6 +514,14 @@
       }
       span {
         font-size: 20px;
+      }
+    }
+    &-date{
+      grid-template-columns: auto 70px;
+      &-2 p{
+        color: $white;
+        font-size: 50px;
+  
       }
     }
   }

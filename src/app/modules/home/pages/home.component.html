@@ -44,8 +44,7 @@
     <span class="">No hay créditos en este momento</span>
   </div>
 
-  <div style="text-align: center;"
-    >
+  <div style="text-align: center">
     <button
       nz-button
       nzType="primary"
@@ -53,9 +52,8 @@
       nzShape="round"
       *ngIf="isClavos"
       (click)="clearClavos()"
-      style="background-color: darkgrey; border-color:darkgrey"
-
-      >
+      style="background-color: darkgrey; border-color: darkgrey"
+    >
       Limpiar Filtro
     </button>
   </div>
@@ -129,17 +127,28 @@
       <span nz-icon nzType="dollar" nzTheme="outline"></span>
     </button>
 
-    <button class="customers-detail-button-cash" nz-button nzType="primary" (click)="confirmSetClavo()">
+    <button
+      class="customers-detail-button-cash"
+      nz-button
+      nzType="primary"
+      (click)="confirmSetClavo()"
+    >
       <span nz-icon nzType="more" nzTheme="outline"></span>
     </button>
   </div>
 
   <div class="customers-detail-date">
-    <p>Inicio: {{ creditDetail?.startDate }}</p>
-    <p>
-      Finalización:
-      {{ creditDetail?.finishDate?.split(" ")[0] || "No registra" }}
-    </p>
+    <div class="customers-detail-date-1">
+      <p>Inicio: {{ creditDetail?.startDate }}</p>
+      <p>
+        Finalización:
+        {{ creditDetail?.finishDate?.split(" ")[0] || "No registra" }}
+      </p>
+    </div>
+
+    <div class="customers-detail-date-2">
+      <p>{{ creditDetail?.position }}</p>
+    </div>
   </div>
 
   <div class="customers-detail-info">

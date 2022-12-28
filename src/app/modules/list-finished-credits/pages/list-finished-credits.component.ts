@@ -15,6 +15,7 @@ export class ListFinishedCreditsComponent implements OnInit {
   isLoading: boolean = false;
   listFinishedCredits: INewCredits[] = [];
   total: number = 0;
+  isNoData: boolean = false;
 
   constructor(
     private listFinishedCreditsService: ListFinishedCreditsService,
@@ -32,7 +33,8 @@ export class ListFinishedCreditsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
-          this.listFinishedCredits = response.result;
+          this.listFinishedCredits = [];
+          this.isNoData = this.listFinishedCredits.length === 0 ? true : false;
           for (const iterator of this.listFinishedCredits) {
             this.total += parseInt(iterator.totalCredit, 10);
           }

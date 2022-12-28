@@ -9,7 +9,7 @@
   <span class="">Cargando...</span>
 </div>
 
-<div *ngIf="!isLoading" class="list-credits-finished-main">
+<div *ngIf="!isLoading && !isNoData" class="list-credits-finished-main">
   <span class="list-credits-finished-title">Créditos finalizados</span>
 
   <div class="list-credits-finished-container">
@@ -35,4 +35,11 @@
   <div class="list-credits-finished-total">
     <span>Cantidad: {{ listFinishedCredits.length }} </span>
   </div>
+</div>
+
+<div *ngIf="isNoData" class="home-data">
+  <img src="../../../../assets/icons/empty-box.png" alt="No data" />
+  <span style="text-align: center"
+    >No hay registro de créditos finalizados en este momento</span
+  >
 </div>

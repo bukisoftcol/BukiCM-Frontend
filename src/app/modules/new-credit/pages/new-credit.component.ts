@@ -12,6 +12,7 @@ import { NzModalService } from "ng-zorro-antd/modal";
 import { NzNotificationService } from "ng-zorro-antd/notification";
 import { ICustomers } from "src/app/core/models/customers.interface";
 import { IResponseHTTP } from "src/app/core/models/http.interface";
+import { PhonePipe } from "src/app/core/pipes/phone.pipe";
 import { NewCreditService } from "src/app/core/services/new-credit/new-credit.service";
 
 @UntilDestroy()
@@ -47,7 +48,8 @@ export class NewCreditComponent implements OnInit, OnDestroy {
     private modal: NzModalService,
     private newCreditService: NewCreditService,
     private notification: NzNotificationService,
-    private route: Router
+    private route: Router,
+    private phonePipe: PhonePipe
   ) {}
 
   ngOnInit(): void {

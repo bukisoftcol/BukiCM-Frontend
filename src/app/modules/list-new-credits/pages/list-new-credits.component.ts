@@ -15,6 +15,7 @@ export class ListNewCreditsComponent implements OnInit {
   isLoading: boolean = false;
   listNewCredits: INewCredits[] = [];
   total: number = 0;
+  isNoData : boolean = false;
 
   constructor(
     private listNewCreditsService: ListNewCreditsService,
@@ -33,12 +34,13 @@ export class ListNewCreditsComponent implements OnInit {
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.listNewCredits = response.result;
+          this.isNoData = this.listNewCredits.length === 0 ? true : false;
           for (const iterator of this.listNewCredits) {
             this.total += parseInt(iterator.totalCredit, 10);
           }
         } else if (response.result === null) {
           this.createNotification("warning", "Algo salió mal", response.error);
-        }
+        } 
         this.isLoading = false;
       });
   }
