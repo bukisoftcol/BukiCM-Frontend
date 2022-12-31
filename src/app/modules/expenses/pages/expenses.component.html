@@ -13,7 +13,7 @@
   <p *ngIf="!isVisibleRegisters" class="expenses-title">Gastos</p>
   <div *ngIf="!isVisibleRegisters" class="expenses-add">
     <p>Ingresa el valor</p>
-    <input nz-input placeholder="" [(ngModel)]="expenseValue" type="number"/>
+    <input nz-input placeholder="" [(ngModel)]="expenseValue" type="number" />
     <p>Observación</p>
     <textarea nz-input placeholder="" [(ngModel)]="observationValue"></textarea>
     <button
@@ -37,20 +37,24 @@
 
   <p *ngIf="isVisibleRegisters" class="expenses-title">Registro de gastos</p>
   <div *ngIf="isVisibleRegisters" class="expenses-registers">
-    <p>Registros</p>
+    <p *ngIf="isNoData" style="text-align: center">
+      No hay registros disponibles en este momento
+    </p>
 
-    <div class="expenses-registers-item" *ngFor="let register of listRegister; let i = index;">
+    <div
+      class="expenses-registers-item"
+      *ngFor="let register of listRegister; let i = index"
+    >
       <div class="expenses-registers-item-section">
-        <span class="expenses-registers-item-num">{{i + 1}}</span>
+        <span class="expenses-registers-item-num">{{ i + 1 }}</span>
         <span> {{ register.atCreated.split(" ")[0] }}</span>
         <span> {{ register.totalExpenses }}</span>
       </div>
       <p>{{ register.observation }}</p>
     </div>
-
   </div>
   <div *ngIf="isVisibleRegisters" class="expenses-total">
-    <span *ngIf="isVisibleRegisters">TOTAL: ${{total | number}}</span>
+    <span *ngIf="isVisibleRegisters">TOTAL: ${{ total | number }}</span>
   </div>
   <button
     *ngIf="isVisibleRegisters"

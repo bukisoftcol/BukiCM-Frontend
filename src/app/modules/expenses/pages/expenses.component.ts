@@ -17,6 +17,7 @@ export class ExpensesComponent implements OnInit {
   isLoading: boolean = false;
   listRegister : IExpenses[] = [];
   total : number = 0;
+  isNoData : boolean = false;
 
   constructor(
     private modal: NzModalService,
@@ -80,6 +81,7 @@ export class ExpensesComponent implements OnInit {
   filterListRegister(list: IExpenses[]): void {
     const userId = sessionStorage.getItem("idGlobalUser") || "0";
     this.listRegister = list.filter((item) => item?.userId == parseInt(userId, 10));
+    this.isNoData = this.listRegister.length === 0 ? true : false;
   }
 
   generateTotal(): void {

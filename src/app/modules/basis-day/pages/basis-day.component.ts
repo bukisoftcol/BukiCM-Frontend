@@ -16,6 +16,7 @@ export class BasisDayComponent implements OnInit {
   isLoading: boolean = false;
   registers: IBasisDay[] = [];
   total: number = 0;
+  isNoData : boolean = false;
 
   constructor(
     private modal: NzModalService,
@@ -78,6 +79,7 @@ export class BasisDayComponent implements OnInit {
   filterListRegister(list: IBasisDay[]): void {
     const userId = sessionStorage.getItem("idGlobalUser") || "0";
     this.registers = list.filter((item) => item.userId == parseInt(userId, 10));
+    this.isNoData = this.registers.length === 0 ? true : false;
   }
 
   generateTotal(): void {

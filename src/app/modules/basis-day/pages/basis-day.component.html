@@ -36,7 +36,9 @@
 
   <p *ngIf="isVisibleRegisters" class="basis-title">Registros</p>
   <div *ngIf="isVisibleRegisters" class="basis-registers">
-    <p>Registros</p>
+    <p *ngIf="isNoData" style="text-align: center">
+      No hay registros disponibles en este momento
+    </p>
     <div
       class="basis-registers-item"
       *ngFor="let register of registers; let i = index"
