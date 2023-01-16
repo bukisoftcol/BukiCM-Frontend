@@ -1,56 +1,94 @@
 <app-nav-bar></app-nav-bar>
 
-<div class="report-main">
+<div *ngIf="isLoading" class="spinner">
+  <div
+    class="spinner-border"
+    style="width: 3rem; height: 3rem"
+    role="status"
+  ></div>
+  <span class="">Cargando...</span>
+</div>
+
+
+<div *ngIf="!isLoading" class="report-main" >
   <p class="report-title">Informe diario</p>
   <div></div>
-  <div class="report-form">
+
+  <div class="report-search" style="width: 100%">
+    <nz-date-picker
+      style="border-radius: 10px; height: 50px"
+      [(ngModel)]="date"
+      [nzShowTime]="false"
+      (ngModelChange)="onChange($event)"
+      nzFormat="dd/M/yyy"
+    ></nz-date-picker>
+    <button
+      nz-button
+      style="
+        width: 60px;
+        height: 60px;
+        background-color: red;
+        border-color: red;
+      "
+      nzType="primary"
+      nzShape="circle"
+      (click)="getPaymentsByDate()"
+     
+    >
+      <span nz-icon nzType="search"></span>
+    </button>
+  </div>
+
+  <!-- <button nz-button nzType="primary" class="global-button">Generar reporte</button> -->
+
+  <div *ngIf="isReportView" class="report-form">
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Capital</span>
       </div>
-      <p class="report-form-item-2">$20.000.000</p>
+      <p class="report-form-item-2">${{ reportDaily.totalCapitalCredits | number }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Clavos</span>
       </div>
-      <p class="report-form-item-2">2</p>
+      <p class="report-form-item-2">{{ reportDaily.totalClavos }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Créditos nuevos</span>
       </div>
-      <p class="report-form-item-2">$1.000.000</p>
+      <p class="report-form-item-2">${{ reportDaily.creditsNew | number }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Créditos finalizados</span>
       </div>
-      <p class="report-form-item-2">$3.700.000</p>
+      <p class="report-form-item-2">${{ reportDaily.creditsFinished | number }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Num abonos a créditos</span>
       </div>
-      <p class="report-form-item-2">28</p>
+      <p class="report-form-item-2">{{ reportDaily.numPaymoney }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Abonos a créditos</span>
       </div>
-      <p class="report-form-item-2">$1.600.000</p>
+      <p class="report-form-item-2">${{ reportDaily.sumTotal | number }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Gastos</span>
       </div>
-      <p class="report-form-item-2">$20.000</p>
+      <p class="report-form-item-2">${{ reportDaily.expenses | number }}</p>
     </div>
 
     <div class="report-form-1">
@@ -64,14 +102,14 @@
       <div class="report-form-container">
         <span class="report-form-item-1">Seguros</span>
       </div>
-      <p class="report-form-item-2">$450.000</p>
+      <p class="report-form-item-2">${{ reportDaily.creditInsurance | number }}</p>
     </div>
 
     <div class="report-form-1">
       <div class="report-form-container">
         <span class="report-form-item-1">Base del día</span>
       </div>
-      <p class="report-form-item-2">$350.000</p>
+      <p class="report-form-item-2">${{ reportDaily.basisDay | number }}</p>
     </div>
 
     <div class="report-form-1">

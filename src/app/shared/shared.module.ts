@@ -6,10 +6,13 @@ import { FilterPipe } from "../core/pipes/filter.pipe";
 import { InputMaskModule } from "@ngneat/input-mask";
 import { PhoneMaskDirectiveModule } from "../core/directives/phone-mask.directive";
 import { PhonePipe } from "../core/pipes/phone.pipe";
+import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
+
+
 @NgModule({
   declarations: [NavBarComponent, FilterPipe],
-  imports: [CommonModule, NgDesingModule, InputMaskModule,PhoneMaskDirectiveModule],
-  exports: [NavBarComponent, FilterPipe, InputMaskModule, PhoneMaskDirectiveModule],
+  imports: [CommonModule, NgDesingModule, InputMaskModule,PhoneMaskDirectiveModule, NzDatePickerModule],
+  exports: [NavBarComponent, FilterPipe, InputMaskModule, PhoneMaskDirectiveModule, NzDatePickerModule],
   providers: [PhonePipe],
 })
 export class SharedModule {}
