@@ -47,4 +47,25 @@ export class ExpensesService {
       })
     );
   }
+
+  delete(id : number) {
+    const userId = sessionStorage.getItem("idGlobalUser") || "0";
+    return this.http
+      .delete<any>(`${environment.urlapi}/expenses/${id}`)
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return {
+            result: [],
+            error: null,
+            message: request,
+          };
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
+  }
 }

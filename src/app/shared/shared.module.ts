@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { CommonModule, CurrencyPipe } from "@angular/common";
 import { NavBarComponent } from "./components/nav-bar/nav-bar.component";
 import { NgDesingModule } from "./modules/ng-desing.module";
 import { FilterPipe } from "../core/pipes/filter.pipe";
@@ -13,6 +13,6 @@ import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
   declarations: [NavBarComponent, FilterPipe],
   imports: [CommonModule, NgDesingModule, InputMaskModule,PhoneMaskDirectiveModule, NzDatePickerModule],
   exports: [NavBarComponent, FilterPipe, InputMaskModule, PhoneMaskDirectiveModule, NzDatePickerModule],
-  providers: [PhonePipe],
+  providers: [PhonePipe, CurrencyPipe],
 })
 export class SharedModule {}

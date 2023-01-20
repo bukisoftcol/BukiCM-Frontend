@@ -16,7 +16,7 @@ export class BasisDayComponent implements OnInit {
   isLoading: boolean = false;
   registers: IBasisDay[] = [];
   total: number = 0;
-  isNoData : boolean = false;
+  isNoData: boolean = false;
 
   constructor(
     private modal: NzModalService,
@@ -26,7 +26,7 @@ export class BasisDayComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  goBack() : void { 
+  goBack(): void {
     this.isVisibleRegisters = !this.isVisibleRegisters;
   }
 
@@ -60,6 +60,7 @@ export class BasisDayComponent implements OnInit {
   }
 
   getAll(): void {
+    this.total = 0;
     this.isLoading = true;
     this.basisDayService
       .getAll()
@@ -90,5 +91,35 @@ export class BasisDayComponent implements OnInit {
 
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
+  }
+
+  showDeleteConfirm(id: number): void {
+    this.modal.confirm({
+      nzTitle: "<i>¿Deseas eliminar este registro?</i>",
+      nzContent: `<p> Recuerda que no podrás recuperar esta información</p>`,
+      nzOkText: "Si",
+      nzOnOk: () => this.delete(id),
+    });
+  }
+
+  delete(id: number): void {
+    this.isLoading = true;
+    this.basisDayService
+      .delete(id)
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.isVisibleRegisters = !this.isVisibleRegisters;
+          this.createNotification(
+            "success",
+            "Exito",            
+            "Registro eliminado correctamente"
+          );
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.value = "";
+        this.isLoading = false;
+      });
   }
 }

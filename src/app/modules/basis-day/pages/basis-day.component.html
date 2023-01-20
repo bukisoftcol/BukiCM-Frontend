@@ -46,6 +46,7 @@
       <span class="basis-registers-item-num"> {{ i + 1 }}</span
       ><span> {{ register.atCreated.split(" ")[0] }}</span>
       <span> ${{ register.totalMoney | number }}</span>
+      <button (click)="showDeleteConfirm(register.id)" style="background-color: white;" nz-button><span nz-icon nzType="delete" nzTheme="outline"></span></button>
     </div>
   </div>
   <div *ngIf="isVisibleRegisters" class="basis-total">

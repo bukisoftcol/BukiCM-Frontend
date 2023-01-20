@@ -62,6 +62,7 @@ export class ExpensesComponent implements OnInit {
   }
 
   getAll(): void {
+    this.total = 0;
     this.isLoading = true;
     this.expensesService
       .getAll()
@@ -92,5 +93,37 @@ export class ExpensesComponent implements OnInit {
 
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
+  }
+
+  showDeleteConfirm(id : number): void {
+    this.modal.confirm({
+      nzTitle: "<i>¿Deseas eliminar este registro?</i>",
+      nzContent: `<p>Recuerda que no podrás recuperar esta información</p>`,
+      nzOkText: "Si",
+      nzOnOk: () => this.delete(id)
+      ,
+    });
+  }
+
+  delete(id : number): void {
+    this.isLoading = true;
+    this.expensesService
+      .delete(id)
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            "Registro eliminado correctamente"
+          );
+          this.isVisibleRegisters = !this.isVisibleRegisters;
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.expenseValue = "";
+        this.observationValue = "";
+        this.isLoading = false;
+      });
   }
 }

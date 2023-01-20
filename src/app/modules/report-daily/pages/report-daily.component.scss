@@ -71,6 +71,8 @@
   .report {
     &-main {
       padding-top: 50px;
+      padding-left: 400px;
+      padding-right: 350px;
     }
     &-title {
       font-size: 25px;
@@ -80,6 +82,16 @@
       width: 700px;
       gap: 20px;
       grid-template-columns: auto auto;
+    }
+  }
+}
+
+@include screen("big-desktop") {
+  .report {
+    &-main {
+      padding-top: 50px;
+      padding-left: 600px;
+      padding-right: 600px;
     }
   }
 }

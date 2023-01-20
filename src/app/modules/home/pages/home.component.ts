@@ -12,6 +12,8 @@ import {
   Validators,
 } from "@angular/forms";
 import { PhonePipe } from "src/app/core/pipes/phone.pipe";
+import { CurrencyPipe } from "@angular/common";
+import { createMask } from "@ngneat/input-mask";
 
 @UntilDestroy()
 @Component({
@@ -27,10 +29,10 @@ export class HomeComponent implements OnInit {
   isVisibleDetail: boolean = false;
   isVisiblePayments: boolean = false;
   isLoading: boolean = true;
-  whatsapp: string = "https://wa.me/+573044186996?text=%C2%A1Estoy+interesado!";
   isVisible = false;
   isVisiblePay = false;
   payQuota: string = "";
+  payQuotaNoFormat: any;
   idCredit: number = 0;
   filterByName: string = "";
   changeColor: boolean[] = [];
@@ -45,6 +47,19 @@ export class HomeComponent implements OnInit {
   quotasNumber: number = 0;
   statusForm: boolean = false;
   isClavos: boolean = false;
+  currencyInputMask = createMask({
+    alias: "numeric",
+    groupSeparator: ".",
+    digits: 0,
+    digitsOptional: false,
+    prefix: "$ ",
+    placeholder: "0",
+    parser: (value: string) => {
+      const values = value.split(" ");
+      return parseInt(values[1].split(".").join(""), 10);
+    },
+  });
+  balance: number = 0;
 
   constructor(
     private homeService: HomeService,
@@ -52,7 +67,8 @@ export class HomeComponent implements OnInit {
     private modal: NzModalService,
     private fb: FormBuilder,
     private cdf: ChangeDetectorRef,
-    private phonePipe: PhonePipe
+    private phonePipe: PhonePipe,
+    private currencyPipe: CurrencyPipe
   ) {}
 
   ngOnInit(): void {
@@ -193,6 +209,7 @@ export class HomeComponent implements OnInit {
 
   pay(): void {
     this.isVisiblePay = true;
+    this.payQuota = this.creditDetail?.quotaValue;
   }
 
   selectCard(position: number, i: number = 0): void {
@@ -323,10 +340,12 @@ export class HomeComponent implements OnInit {
           this.dataPayments = response.result;
           this.quotasNumber = this.dataPayments.length;
           this.totalPayment = 0;
+
           for (const iterator of this.dataPayments) {
             this.totalPayment += parseInt(iterator.total, 10);
           }
           this.resumeTotalCredit();
+          this.balance = this.creditDetail?.totalCredit - this.totalPayment;
         } else if (response.result === null) {
           this.createNotification(
             "error",
@@ -407,5 +426,9 @@ export class HomeComponent implements OnInit {
           this.createNotification("warning", "Algo salió mal", response.error);
         }
       });
+  }
+
+  clearPayInput(): void {
+    this.payQuota = "";
   }
 }

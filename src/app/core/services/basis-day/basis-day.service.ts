@@ -43,4 +43,22 @@ export class BasisDayService {
       })
     );
   }
+
+  delete(id: number) {
+    return this.http.delete<any>(`${environment.urlapi}/basisday/${id}`).pipe(
+      map((request: IResponseHTTP): any => {
+        return {
+          result: [],
+          error: null,
+          message: request,
+        };
+      }),
+      catchError((e) => {
+        return of({
+          error: e.error.message,
+          result: null,
+        });
+      })
+    );
+  }
 }

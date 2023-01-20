@@ -229,8 +229,8 @@
       <a
         target="_black"
         href="https://wa.me/+57{{
-          creditDetail?.phone
-        }}?text=%C2%A1Hola+buenos+días!"
+          creditDetail?.details?.phone
+        }}?text=%C2%A1Hola+buenos+días+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+{{payQuota}}+,+tu+nuevo+saldo+es:+$+{{balance}}!"
       >
         <img
           class="customers-detail-icons"
@@ -272,7 +272,7 @@
       <a
         target="_black"
         href="https://wa.me/+57{{
-          creditDetail?.details?.phoneReference
+          creditDetail?.phoneReference
         }}?text=%C2%A1Hola+buenos+días!"
       >
         <img
@@ -285,15 +285,9 @@
   </div>
 
   <div class="customers-detail-values">
-    <p>
-      Valor del crédito: ${{ creditDetail?.totalCredit | number }} 
-    </p>
-    <p>
-      Valor cuota: ${{ creditDetail?.quotaValue | number }} 
-    </p>
-    <p>
-      Cuotas abonadas: {{ quotasNumber }} 
-    </p>
+    <p>Valor del crédito: ${{ creditDetail?.totalCredit | number }}</p>
+    <p>Valor cuota: ${{ creditDetail?.quotaValue | number }}</p>
+    <p>Cuotas abonadas: {{ quotasNumber }}</p>
   </div>
 
   <div class="customers-detail-footer">
@@ -397,7 +391,14 @@
   <ng-container *nzModalContent>
     <div class="container-modal-main">
       <p style="font-size: 20px">Ingrese el valor del abono</p>
-      <input type="number" [(ngModel)]="payQuota" nz-input placeholder="$" />
+      <input
+        [inputMask]="currencyInputMask"
+        type="text"
+        [(ngModel)]="payQuota"
+        nz-input
+        placeholder="$"
+        (click)="clearPayInput()"
+      />
     </div>
   </ng-container>
 </nz-modal>

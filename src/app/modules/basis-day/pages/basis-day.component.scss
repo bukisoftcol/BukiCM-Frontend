@@ -13,7 +13,6 @@
   &-title {
     font-size: 25px;
   }
-
   &-add {
     width: 100%;
     background-color: $inputBackgroud;
@@ -47,14 +46,14 @@
     }
     &-item {
       display: grid;
-      grid-template-columns: 10% 55% 25%;
+      grid-template-columns: 10% 45% 35% 20%;
       background-color: $black;
       color: $white;
       padding: 10px;
       border-radius: 10px;
       text-align: center;
       span {
-        font-size: 18px;
+        font-size: 25px;
       }
       &-num {
         background-color: $primary;
@@ -79,7 +78,7 @@
   .basis {
     &-registers {
       &-item {
-        grid-template-columns: 10% 67% 25%;
+        grid-template-columns: 10% 45% 35% 20%;
       }
     }
   }
@@ -89,7 +88,7 @@
   .basis {
     &-registers {
       &-item {
-        grid-template-columns: 10% 65% 25%;
+        grid-template-columns: 10% 45% 35% 20%;
       }
     }
   }

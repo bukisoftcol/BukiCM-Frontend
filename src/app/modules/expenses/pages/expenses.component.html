@@ -48,7 +48,8 @@
       <div class="expenses-registers-item-section">
         <span class="expenses-registers-item-num">{{ i + 1 }}</span>
         <span> {{ register.atCreated.split(" ")[0] }}</span>
-        <span> {{ register.totalExpenses }}</span>
+        <span> ${{ register.totalExpenses | number }}</span>
+        <button (click)="showDeleteConfirm(register.id)" style="background-color: white;" nz-button><span nz-icon nzType="delete" nzTheme="outline"></span></button>
       </div>
       <p>{{ register.observation }}</p>
     </div>
