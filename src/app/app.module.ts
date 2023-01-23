@@ -15,6 +15,7 @@ import { InterceptorHttpService } from "./core/interceptors/interceptor.http.ser
 import { InputMaskModule } from '@ngneat/input-mask';
 import { PhonePipe } from './core/pipes/phone.pipe';
 
+
 registerLocaleData(en);
 
 @NgModule({

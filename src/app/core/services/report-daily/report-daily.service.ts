@@ -89,6 +89,8 @@ export class ReportDailyService {
               totalCapitalCredits: request.result.totalCapitalCredits,
               totalClavos: request.result.totalClavos,
               creditInsurance: request.result.creditInsurance,
+              cashDaily : sumTotal - creditsNew,
+              utility : request.result.utility
             },
             message: request.message,
           };

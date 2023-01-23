@@ -58,8 +58,10 @@ export class ReportDailyComponent implements OnInit {
               creditsNew : response.result.creditsNew,
               totalCapitalCredits: response.result.totalCapitalCredits,
               totalClavos : response.result.totalClavos,
-              creditInsurance : response.result.creditInsurance
-            };
+              creditInsurance : response.result.creditInsurance,
+              cashDaily : response.result.cashDaily,
+              utility : response.result.utility
+            };            
             this.isReportView = true;
             
           } else if (response.result === null) {

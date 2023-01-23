@@ -100,6 +100,10 @@ export class HomeComponent implements OnInit {
     this.reactiveForm.get("identification")?.disable();
   }
 
+  getSubstractDate(): void {
+    for (let i = 0; i < this.data.length; i++) {}
+  }
+
   getCredits(): void {
     this.homeService
       .getCredits()
@@ -127,7 +131,6 @@ export class HomeComponent implements OnInit {
       const filter = this.data.filter((item) => item.idCredit === id);
       this.idCredit = id;
       this.creditDetail = filter[0];
-
       this.idCustomer = this.creditDetail.idCustomer;
       this.currentPosition = this.creditDetail.position;
       this.getPayments();

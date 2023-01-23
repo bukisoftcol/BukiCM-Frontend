@@ -8,6 +8,8 @@ export interface IReportDaily {
   totalCapitalCredits?: number;
   totalClavos?: number;
   creditInsurance?: number;
+  cashDaily?: number;
+  utility?: number;
 }
 
 export const DEFAULT_REPORT_DAILY: IReportDaily = {
@@ -20,4 +22,6 @@ export const DEFAULT_REPORT_DAILY: IReportDaily = {
   totalCapitalCredits: 0,
   totalClavos:0,
   creditInsurance:0,
+  cashDaily: 0,
+  utility: 0
 };

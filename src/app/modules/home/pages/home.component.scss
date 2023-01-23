@@ -33,12 +33,12 @@
   }
   &-search {
     display: grid;
-    grid-template-columns: 82% 18%;
+    grid-template-columns: auto auto auto;
     align-items: center;
     align-content: center;
     gap: 0px;
     padding-left: 9px;
-    width: 350px;
+    width: 400px;
     justify-self: center;
 
     .ant-btn {

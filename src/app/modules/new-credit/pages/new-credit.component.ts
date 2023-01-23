@@ -388,7 +388,7 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       ?.valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
         const quotas = value / this.reactiveForm.get("quotaValue")?.value;
-        this.reactiveForm.get("quotaNumbers")?.setValue(quotas);
+        this.reactiveForm.get("quotaNumbers")?.setValue(Math.round(quotas));
       });
 
     this.reactiveForm
@@ -396,7 +396,47 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       ?.valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
         const quotas = this.reactiveForm.get("totalCredit")?.value / value;
-        this.reactiveForm.get("quotaNumbers")?.setValue(quotas);
+        this.reactiveForm.get("quotaNumbers")?.setValue(Math.round(quotas));
       });
+  }
+
+  resetCapitalValue(): void {
+    this.reactiveForm.get("capitalValue")?.setValue(" ");
+  }
+
+  checkPressedKeyCapital(event: any): void {
+    if (event.key === "Backspace") {
+      this.reactiveForm.get("capitalValue")?.setValue(" ");
+    }
+  }
+
+  resetInterestsValue(): void {
+    this.reactiveForm.get("interests")?.setValue(" ");
+  }
+
+  checkPressedKeyInterests(event: any): void {
+    if (event.key === "Backspace") {
+      this.reactiveForm.get("interests")?.setValue(" ");
+    }
+  }
+
+  resetQuotaValueValue(): void {
+    this.reactiveForm.get("quotaValue")?.setValue(" ");
+  }
+
+  checkPressedKeyQuotaValue(event: any): void {
+    if (event.key === "Backspace") {
+      this.reactiveForm.get("quotaValue")?.setValue(" ");
+    }
+  }
+
+  resetCreditInsuranceValue(): void {
+    this.reactiveForm.get("creditInsurance")?.setValue(" ");
+  }
+
+  checkPressedKeyCreditInsurance(event: any): void {
+    if (event.key === "Backspace") {
+      this.reactiveForm.get("creditInsurance")?.setValue(" ");
+    }
   }
 }

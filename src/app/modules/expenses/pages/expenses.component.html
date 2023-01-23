@@ -13,7 +13,14 @@
   <p *ngIf="!isVisibleRegisters" class="expenses-title">Gastos</p>
   <div *ngIf="!isVisibleRegisters" class="expenses-add">
     <p>Ingresa el valor</p>
-    <input nz-input placeholder="" [(ngModel)]="expenseValue" type="number" />
+    <input
+      nz-input
+      placeholder=""
+      [(ngModel)]="expenseValue"
+      [inputMask]="currencyInputMask"
+      (click)="resetExpenseValue()"
+      (keyup)="checkPressedKey($event)"
+    />
     <p>Observación</p>
     <textarea nz-input placeholder="" [(ngModel)]="observationValue"></textarea>
     <button
@@ -49,7 +56,13 @@
         <span class="expenses-registers-item-num">{{ i + 1 }}</span>
         <span> {{ register.atCreated.split(" ")[0] }}</span>
         <span> ${{ register.totalExpenses | number }}</span>
-        <button (click)="showDeleteConfirm(register.id)" style="background-color: white;" nz-button><span nz-icon nzType="delete" nzTheme="outline"></span></button>
+        <button
+          (click)="showDeleteConfirm(register.id)"
+          style="background-color: white"
+          nz-button
+        >
+          <span nz-icon nzType="delete" nzTheme="outline"></span>
+        </button>
       </div>
       <p>{{ register.observation }}</p>
     </div>

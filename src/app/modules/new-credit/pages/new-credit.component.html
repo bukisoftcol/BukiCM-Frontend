@@ -301,6 +301,8 @@
           class="global-input credits-input"
           nz-input
           (ngModelChange)="sumTotal()"
+          (click)="resetCapitalValue()"
+          (keyup)="checkPressedKeyCapital($event)"
         />
       </nz-form-control>
     </nz-form-item>
@@ -326,6 +328,8 @@
           class="global-input credits-input"
           nz-input
           (ngModelChange)="sumTotal()"
+          (click)="resetInterestsValue()"
+          (keyup)="checkPressedKeyInterests($event)"
         />
       </nz-form-control>
     </nz-form-item>
@@ -374,6 +378,8 @@
           formControlName="quotaValue"
           class="global-input credits-input"
           nz-input
+          (click)="resetQuotaValueValue()"
+          (keyup)="checkPressedKeyQuotaValue($event)"
         />
       </nz-form-control>
     </nz-form-item>
@@ -431,6 +437,8 @@
           class="global-input credits-input"
           nz-input
           placeholder=""
+          (click)="resetCreditInsuranceValue()"
+          (keyup)="checkPressedKeyCreditInsurance($event)"
         />
       </nz-form-control>
     </nz-form-item>

@@ -1,4 +1,4 @@
-<app-nav-bar *ngIf="!isLoading" (findClavos)="findClavos()"></app-nav-bar>
+<app-nav-bar *ngIf="!isLoading"></app-nav-bar>
 
 <div *ngIf="isLoading" class="home-spinner">
   <div
@@ -30,13 +30,23 @@
       </ng-template>
     </div>
 
-    <span
-      nz-icon
-      nzType="plus-circle"
-      nzTheme="outline"
-      style="font-size: 45px; cursor: pointer; width: 10px"
+    <div>
+      <img
+      style="max-width: 50px"
+      src="../../../../assets/icons/add.png"
+      alt="filtrar clavos"
       [routerLink]="['/new-credit']"
-    ></span>
+    />
+    </div>
+
+    <div>
+      <img
+        style="max-width: 50px"
+        src="../../../../assets/icons/filter.png"
+        alt="filtrar clavos"
+        (click)="findClavos()"
+      />
+    </div>
   </div>
 
   <div *ngIf="isNoData" class="home-data">
@@ -230,7 +240,9 @@
         target="_black"
         href="https://wa.me/+57{{
           creditDetail?.details?.phone
-        }}?text=%C2%A1Hola+buenos+días+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+{{payQuota}}+,+tu+nuevo+saldo+es:+$+{{balance}}!"
+        }}?text=%C2%A1Hola+buenos+días+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+{{
+          payQuota
+        }}+,+tu+nuevo+saldo+es:+$+{{ balance }}!"
       >
         <img
           class="customers-detail-icons"
@@ -285,9 +297,17 @@
   </div>
 
   <div class="customers-detail-values">
-    <p>Valor del crédito: ${{ creditDetail?.totalCredit | number }}</p>
+    <hr />
+    <p style="font-weight: bold">
+      Capital del crédito: ${{ creditDetail?.capital | number }}
+    </p>
+    <hr />
+    <p>Intereses del crédito: ${{ creditDetail?.interests | number }}</p>
+    <hr />
     <p>Valor cuota: ${{ creditDetail?.quotaValue | number }}</p>
+    <hr />
     <p>Cuotas abonadas: {{ quotasNumber }}</p>
+    <hr />
   </div>
 
   <div class="customers-detail-footer">

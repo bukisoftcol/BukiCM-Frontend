@@ -4,6 +4,7 @@ import { NzNotificationService } from "ng-zorro-antd/notification";
 import { IBasisDay } from "src/app/core/models/basis-day.interface";
 import { IResponseHTTP } from "src/app/core/models/http.interface";
 import { BasisDayService } from "src/app/core/services/basis-day/basis-day.service";
+import { createMask } from "@ngneat/input-mask";
 
 @Component({
   selector: "app-basis-day",
@@ -17,6 +18,18 @@ export class BasisDayComponent implements OnInit {
   registers: IBasisDay[] = [];
   total: number = 0;
   isNoData: boolean = false;
+  currencyInputMask = createMask({
+    alias: "numeric",
+    groupSeparator: ".",
+    digits: 0,
+    digitsOptional: false,
+    prefix: "$ ",
+    placeholder: "",
+    parser: (value: string) => {
+      const values = value?.split(" ");
+      return parseInt(values[1]?.split(".").join(""), 10);
+    },
+  });
 
   constructor(
     private modal: NzModalService,
@@ -121,5 +134,15 @@ export class BasisDayComponent implements OnInit {
         this.value = "";
         this.isLoading = false;
       });
+  }
+
+  resetExpenseValue(): void {
+    this.value = "";
+  }
+
+  checkPressedKey(event: any): void {
+    if (event.key === "Backspace") {
+      this.value = "";
+    }
   }
 }
