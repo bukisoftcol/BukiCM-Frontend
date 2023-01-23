@@ -32,11 +32,11 @@
 
     <div>
       <img
-      style="max-width: 50px"
-      src="../../../../assets/icons/add.png"
-      alt="filtrar clavos"
-      [routerLink]="['/new-credit']"
-    />
+        style="max-width: 50px"
+        src="../../../../assets/icons/add.png"
+        alt="filtrar clavos"
+        [routerLink]="['/new-credit']"
+      />
     </div>
 
     <div>
@@ -236,13 +236,12 @@
         src="../../../../../assets/icons/gps.png"
         alt="gps logo"
       />
+
       <a
         target="_black"
         href="https://wa.me/+57{{
-          creditDetail?.details?.phone
-        }}?text=%C2%A1Hola+buenos+días+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+{{
-          payQuota
-        }}+,+tu+nuevo+saldo+es:+$+{{ balance }}!"
+          creditDetail?.phone
+        }}?text=%C2%A1Hola+buenos+días!"
       >
         <img
           class="customers-detail-icons"

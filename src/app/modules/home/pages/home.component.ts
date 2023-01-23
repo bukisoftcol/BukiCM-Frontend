@@ -14,6 +14,7 @@ import {
 import { PhonePipe } from "src/app/core/pipes/phone.pipe";
 import { CurrencyPipe } from "@angular/common";
 import { createMask } from "@ngneat/input-mask";
+import { Router } from "@angular/router";
 
 @UntilDestroy()
 @Component({
@@ -60,6 +61,7 @@ export class HomeComponent implements OnInit {
     },
   });
   balance: number = 0;
+  backPhone = "";
 
   constructor(
     private homeService: HomeService,
@@ -68,7 +70,8 @@ export class HomeComponent implements OnInit {
     private fb: FormBuilder,
     private cdf: ChangeDetectorRef,
     private phonePipe: PhonePipe,
-    private currencyPipe: CurrencyPipe
+    private currencyPipe: CurrencyPipe,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -172,7 +175,6 @@ export class HomeComponent implements OnInit {
     if (this.payQuota.toString().length > 0) {
       this.saveQuotaPay();
       this.isVisiblePay = false;
-      this.payQuota = "";
     } else if (!flag) {
       this.createNotification(
         "warning",
@@ -183,25 +185,33 @@ export class HomeComponent implements OnInit {
   }
 
   saveQuotaPay(): void {
-    this.homeService
-      .setPayQuota(this.idCredit, this.payQuota.toString())
-      .pipe(untilDestroyed(this))
-      .subscribe((response: IHome.IHomeResponse) => {
-        if (response.error === null) {
-          this.createNotification(
-            "success",
-            "Exito",
-            "Abono realizado correctamente"
-          );
-          this.getPayments();
-        } else if (!response) {
-          this.createNotification(
-            "error",
-            "Algo salió mal",
-            "Verifica tu conexión a internet e intentalo nuevamente."
-          );
-        }
-      });
+    if (this.totalResumeCredit - parseInt(this.payQuota,10) >= 0) {
+      this.homeService
+        .setPayQuota(this.idCredit, this.payQuota.toString())
+        .pipe(untilDestroyed(this))
+        .subscribe((response: IHome.IHomeResponse) => {
+          if (response.error === null) {
+            this.createNotification(
+              "success",
+              "Exito",
+              "Abono realizado correctamente"
+            );
+            this.getPayments(true);
+          } else if (!response) {
+            this.createNotification(
+              "error",
+              "Algo salió mal",
+              "Verifica tu conexión a internet e intentalo nuevamente."
+            );
+          }
+        });
+    } else {
+      this.createNotification(
+        "warning",
+        "Atención",
+        "El monto del abono sobre pasa la deuda actual."
+      );
+    }
   }
 
   handleCancel(): void {
@@ -266,7 +276,6 @@ export class HomeComponent implements OnInit {
         this.creditDetail.phoneReference
       ),
     });
-    //this.cdf.markForCheck();
   }
 
   showUpdateConfirm(): void {
@@ -287,6 +296,25 @@ export class HomeComponent implements OnInit {
   }
 
   updateDetailsCustomer(): void {
+    const getPhone: any = this.reactiveForm.get("phone")?.value;
+    const getPhoneReference: any =
+      this.reactiveForm.get("referencePhone")?.value;
+
+    if (this.phonePipe.transform(this.creditDetail.phone) === getPhone) {
+      this.reactiveForm.patchValue({
+        phone: this.creditDetail.phone,
+      });
+    }
+
+    if (
+      this.phonePipe.transform(this.creditDetail.phoneReference) ===
+      getPhoneReference
+    ) {
+      this.reactiveForm.patchValue({
+        referencePhone: this.creditDetail.phoneReference,
+      });
+    }
+
     this.isLoading = true;
     this.homeService
       .updateDetailsCustomer(this.idCustomer, this.reactiveForm.value)
@@ -334,7 +362,7 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  getPayments(): void {
+  getPayments(flag: boolean = false): void {
     this.homeService
       .getPayments(this.idCredit)
       .pipe(untilDestroyed(this))
@@ -349,6 +377,9 @@ export class HomeComponent implements OnInit {
           }
           this.resumeTotalCredit();
           this.balance = this.creditDetail?.totalCredit - this.totalPayment;
+          if (flag) {
+            this.whatsAppSend();
+          }
         } else if (response.result === null) {
           this.createNotification(
             "error",
@@ -357,6 +388,28 @@ export class HomeComponent implements OnInit {
           );
         }
       });
+  }
+
+  whatsAppSend(): void {
+    const number: string = this.creditDetail.phone;
+    const payQuota: string =
+      this.currencyPipe.transform(
+        this.payQuota.toString(),
+        "USD",
+        "symbol",
+        "1.0-0"
+      ) || "NULL";
+    const balance: string =
+      this.currencyPipe.transform(
+        this.balance.toString(),
+        "USD",
+        "symbol",
+        "1.0-0"
+      ) || "NULL";
+
+    const urlWhatsapp: string = `https://wa.me/+57${number}?text=%C2%A1Hola+buen+día+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+${payQuota}+...+tu+nuevo+saldo+es:${balance}!`;
+    //window.location.href = urlWhatsapp;
+    this.payQuota = "";
   }
 
   confirmNoPay(): void {
@@ -434,4 +487,6 @@ export class HomeComponent implements OnInit {
   clearPayInput(): void {
     this.payQuota = "";
   }
+
+  goBackApp(): void {}
 }
