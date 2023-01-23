@@ -46,18 +46,19 @@
     }
     &-item {
       display: grid;
-      grid-template-columns: 10% 45% 35% 20%;
+      grid-template-columns: 13% 30% 44% 20%;
       background-color: $black;
       color: $white;
       padding: 10px;
       border-radius: 10px;
       text-align: center;
+      gap: 5px;
       span {
         font-size: 25px;
       }
       &-num {
         background-color: $primary;
-        max-width: 30px;
+        max-width: 40px;
         border-radius: 25px;
       }
     }
@@ -78,7 +79,7 @@
   .basis {
     &-registers {
       &-item {
-        grid-template-columns: 10% 45% 35% 20%;
+        grid-template-columns: 13% 30% 44% 20%;
       }
     }
   }
@@ -88,7 +89,7 @@
   .basis {
     &-registers {
       &-item {
-        grid-template-columns: 10% 45% 35% 20%;
+        grid-template-columns: 13% 30% 44% 20%;
       }
     }
   }
