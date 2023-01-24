@@ -15,6 +15,7 @@ import { PhonePipe } from "src/app/core/pipes/phone.pipe";
 import { CurrencyPipe } from "@angular/common";
 import { createMask } from "@ngneat/input-mask";
 import { Router } from "@angular/router";
+import { ResetColorsTagService } from "src/app/core/services/resetColorsTag/reset-colors-tag.service";
 
 @UntilDestroy()
 @Component({
@@ -71,12 +72,34 @@ export class HomeComponent implements OnInit {
     private cdf: ChangeDetectorRef,
     private phonePipe: PhonePipe,
     private currencyPipe: CurrencyPipe,
-    private router: Router
+    private router: Router,
+    private resetColorsTagService : ResetColorsTagService
   ) {}
 
   ngOnInit(): void {
-    this.buildForm();
-    this.getCredits();
+    this.buildForm();    
+    this.resetColorsTag();
+
+    setTimeout(() => {
+      this.getCredits();
+    }, 1500);
+  }
+
+  resetColorsTag() : void { 
+    this.resetColorsTagService
+      .resetTagColors()
+      .pipe(untilDestroyed(this))
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+
+        } else if (!response) {
+          this.createNotification(
+            "error",
+            "Algo salió mal",
+            "Verifica tu conexión a internet e intentalo nuevamente."
+          );
+        }
+      });
   }
 
   buildForm(): void {
