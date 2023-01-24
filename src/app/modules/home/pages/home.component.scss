@@ -418,8 +418,10 @@
 @include screen("tablet-landscape") {
   .home {
     &-search {
-      gap: 50px;
-      width: 400px;
+      //gap: 50px;
+      &-section{
+        width: 200px;
+      }
     }
     &-cards {
       &-item {
@@ -536,10 +538,13 @@
       padding-right: 350px;
     }
   }
+
   .home {
     &-search {
-      gap: 50px;
-      width: 800px;
+      width: auto;
+      &-section{
+        width: 500px;
+      }
     }
   }
 }

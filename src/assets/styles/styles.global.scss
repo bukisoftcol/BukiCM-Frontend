@@ -182,3 +182,19 @@ input[type="number"] {
     background-color: $inputBackgroud;
   }
 }
+
+@include screen("desktop") {
+  html,
+  body {
+    height: 100%;
+    font-size: 15px;
+    zoom: reset;
+  }
+
+  * {
+    font-size: 15px;
+    margin: 0;
+    font-family: "OpenSans-Regular", "Helvetica Neue", sans-serif;
+    zoom: reset;
+  }
+}

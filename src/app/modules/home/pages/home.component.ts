@@ -408,7 +408,7 @@ export class HomeComponent implements OnInit {
       ) || "NULL";
 
     const urlWhatsapp: string = `https://wa.me/+57${number}?text=%C2%A1Hola+buen+día+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+${payQuota}+...+tu+nuevo+saldo+es:${balance}!`;
-    //window.location.href = urlWhatsapp;
+    window.location.href = urlWhatsapp;
     this.payQuota = "";
   }
 

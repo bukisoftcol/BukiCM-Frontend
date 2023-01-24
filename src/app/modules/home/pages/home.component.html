@@ -30,23 +30,23 @@
       </ng-template>
     </div>
 
-    <div>
+    
       <img
         style="max-width: 50px"
         src="../../../../assets/icons/add.png"
         alt="filtrar clavos"
         [routerLink]="['/new-credit']"
       />
-    </div>
+   
 
-    <div>
+    
       <img
         style="max-width: 50px"
         src="../../../../assets/icons/filter.png"
         alt="filtrar clavos"
         (click)="findClavos()"
       />
-    </div>
+    
   </div>
 
   <div *ngIf="isNoData" class="home-data">
@@ -241,7 +241,7 @@
         target="_black"
         href="https://wa.me/+57{{
           creditDetail?.phone
-        }}?text=%C2%A1Hola+buenos+días!"
+        }}?text=%C2%A1Hola+buen+día!"
       >
         <img
           class="customers-detail-icons"
@@ -284,7 +284,7 @@
         target="_black"
         href="https://wa.me/+57{{
           creditDetail?.phoneReference
-        }}?text=%C2%A1Hola+buenos+días!"
+        }}?text=%C2%A1Hola+buen+día!"
       >
         <img
           class="customers-detail-icons"
