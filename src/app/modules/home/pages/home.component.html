@@ -30,23 +30,19 @@
       </ng-template>
     </div>
 
-    
-      <img
-        style="max-width: 50px"
-        src="../../../../assets/icons/add.png"
-        alt="filtrar clavos"
-        [routerLink]="['/new-credit']"
-      />
-   
+    <img
+      style="max-width: 50px"
+      src="../../../../assets/icons/add.png"
+      alt="filtrar clavos"
+      [routerLink]="['/new-credit']"
+    />
 
-    
-      <img
-        style="max-width: 50px"
-        src="../../../../assets/icons/filter.png"
-        alt="filtrar clavos"
-        (click)="findClavos()"
-      />
-    
+    <img
+      style="max-width: 50px"
+      src="../../../../assets/icons/filter.png"
+      alt="filtrar clavos"
+      (click)="findClavos()"
+    />
   </div>
 
   <div *ngIf="isNoData" class="home-data">
@@ -231,11 +227,13 @@
     </p>
 
     <div class="customers-detail-actions">
-      <img
-        class="customers-detail-icons"
-        src="../../../../../assets/icons/gps.png"
-        alt="gps logo"
-      />
+      <!-- <a target="_blank"  href="http://maps.google.com/?q=barrio {{ reactiveForm.get('neighborhood')?.value }}">
+        <img
+          class="customers-detail-icons"
+          src="../../../../../assets/icons/gps.png"
+          alt="gps logo"
+        />
+      </a> -->
 
       <a
         target="_black"
@@ -275,11 +273,14 @@
       />
     </p>
     <div class="customers-detail-actions">
-      <img
-        class="customers-detail-icons"
-        src="../../../../../assets/icons/gps.png"
-        alt="gps logo"
-      />
+      <!-- <a target="_blank" href="http://maps.google.com/?q=barrio {{ reactiveForm.get('neighborhood')?.value }}">
+        <img
+          class="customers-detail-icons"
+          src="../../../../../assets/icons/gps.png"
+          alt="gps logo"
+        />
+      </a> -->
+
       <a
         target="_black"
         href="https://wa.me/+57{{
