@@ -237,20 +237,34 @@
       }
     }
   }
-  &-date{
+  &-date {
     display: grid;
     grid-template-columns: auto 60px;
-    
+
     align-items: center;
-    &-2{
+    &-2 {
       text-align: center;
       border-radius: 100%;
       background-color: $black;
+      &-green {
+        background-color: $green;
+      }
+      &-blue {
+        background-color: $blue;
+      }
+      &-gray {
+        background-color: $gray;
+      }
+      &-orange {
+        background-color: $orange;
+      }
+      &-red {
+        background-color: $red;
+      }
     }
-    &-2 p{
+    &-2 p {
       color: $white;
       font-size: 40px;
-
     }
   }
   &-date,
@@ -419,7 +433,7 @@
   .home {
     &-search {
       //gap: 50px;
-      &-section{
+      &-section {
         width: 200px;
       }
     }
@@ -518,12 +532,11 @@
         font-size: 20px;
       }
     }
-    &-date{
+    &-date {
       grid-template-columns: auto 70px;
-      &-2 p{
+      &-2 p {
         color: $white;
         font-size: 50px;
-  
       }
     }
   }
@@ -542,7 +555,7 @@
   .home {
     &-search {
       width: auto;
-      &-section{
+      &-section {
         width: 500px;
       }
     }
