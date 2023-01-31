@@ -37,7 +37,9 @@ export class LoginComponent implements OnInit {
     private loginService: LoginService,
     private notification: NzNotificationService,
     private route: Router
-  ) {}
+  ) {
+    this.logOutSession();
+  }
 
   ngOnInit(): void {
     this.buildForm();
@@ -82,5 +84,12 @@ export class LoginComponent implements OnInit {
 
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
+  }
+
+  logOutSession(): void {   
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('idGlobalUser');
+    sessionStorage.removeItem('idGlobalRol');
+    sessionStorage.removeItem('position');
   }
 }

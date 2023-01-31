@@ -318,6 +318,7 @@
       nz-button
       nzType="primary"
       (click)="pay()"
+      [disabled]="totalResumeCredit > 0 ? false : true"
     >
       Abonar
     </button>
@@ -326,6 +327,7 @@
       nz-button
       nzType="primary"
       (click)="showModal()"
+      
     >
       Saldo
     </button>
@@ -336,6 +338,8 @@
     nz-button
     nzType="primary"
     (click)="confirmNoPay()"
+    *ngIf="!creditDetail.isClavo"
+    [disabled]="totalResumeCredit > 0 ? false : true"
   >
     No abono
   </button>

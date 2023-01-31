@@ -84,7 +84,7 @@ export class BasisDayComponent implements OnInit {
           this.generateTotal();
           this.isVisibleRegisters = !this.isVisibleRegisters;
         } else if (response.result === null) {
-          this.createNotification("warning", "Algo 3244923851salió mal", response.error);
+          this.createNotification("warning", "Algo salió mal", response.error);
         }
         this.isLoading = false;
       });

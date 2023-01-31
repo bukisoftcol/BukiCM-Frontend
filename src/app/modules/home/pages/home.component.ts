@@ -157,8 +157,6 @@ export class HomeComponent implements OnInit {
       const filter = this.data.filter((item) => item.idCredit === id);
       this.idCredit = id;
       this.creditDetail = filter[0];
-      console.log(this.creditDetail);
-      
       this.idCustomer = this.creditDetail.idCustomer;
       this.currentPosition = this.creditDetail.position;
       this.getPayments();

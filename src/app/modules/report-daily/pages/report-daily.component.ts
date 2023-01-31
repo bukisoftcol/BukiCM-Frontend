@@ -36,7 +36,7 @@ export class ReportDailyComponent implements OnInit {
   onChange(result: Date): void {
 
     this.isReportView = result === null ? false : false;
-    let getResult = result !== null ? format(result, "dd/M/yyy") : null;
+    let getResult = result !== null ? format(result, "d/M/yyy") : null;
     this.dateSelected = getResult?.toString() || "";
   }
 
