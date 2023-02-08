@@ -229,13 +229,15 @@
     </p>
 
     <div class="customers-detail-actions">
-      <!-- <a target="_blank"  href="http://maps.google.com/?q=barrio {{ reactiveForm.get('neighborhood')?.value }}">
+      <a target="_blank" href="tel:+57{{
+        creditDetail?.phone
+      }}">
         <img
           class="customers-detail-icons"
-          src="../../../../../assets/icons/gps.png"
-          alt="gps logo"
+          src="../../../../assets/icons/telephone.png"
+          alt="phone logo"
         />
-      </a> -->
+      </a>
 
       <a
         target="_black"
@@ -275,13 +277,15 @@
       />
     </p>
     <div class="customers-detail-actions">
-      <!-- <a target="_blank" href="http://maps.google.com/?q=barrio {{ reactiveForm.get('neighborhood')?.value }}">
+      <a target="_blank" href="tel:+57{{
+        creditDetail?.phoneReference
+      }}">
         <img
           class="customers-detail-icons"
-          src="../../../../../assets/icons/gps.png"
+          src="../../../../assets/icons/telephone.png"
           alt="gps logo"
         />
-      </a> -->
+      </a>
 
       <a
         target="_black"
@@ -300,11 +304,13 @@
 
   <div class="customers-detail-values">
     <hr />
-    <p style="font-weight: bold">
+    <p>
       Capital del crédito: ${{ creditDetail?.capital | number }}
     </p>
     <hr />
     <p>Intereses del crédito: ${{ creditDetail?.interests | number }}</p>
+    <hr />
+    <p>Total del crédito: ${{ creditDetail?.totalCredit | number }}</p>
     <hr />
     <p>Valor cuota: ${{ creditDetail?.quotaValue | number }}</p>
     <hr />

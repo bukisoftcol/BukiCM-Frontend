@@ -73,11 +73,11 @@ export class HomeComponent implements OnInit {
     private phonePipe: PhonePipe,
     private currencyPipe: CurrencyPipe,
     private router: Router,
-    private resetColorsTagService : ResetColorsTagService
+    private resetColorsTagService: ResetColorsTagService
   ) {}
 
   ngOnInit(): void {
-    this.buildForm();    
+    this.buildForm();
     this.resetColorsTag();
 
     setTimeout(() => {
@@ -85,13 +85,12 @@ export class HomeComponent implements OnInit {
     }, 1500);
   }
 
-  resetColorsTag() : void { 
+  resetColorsTag(): void {
     this.resetColorsTagService
       .resetTagColors()
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
-
         } else if (!response) {
           this.createNotification(
             "error",
@@ -208,7 +207,9 @@ export class HomeComponent implements OnInit {
   }
 
   saveQuotaPay(): void {
-    if (this.totalResumeCredit - parseInt(this.payQuota,10) >= 0) {
+    this.isLoading = true;
+    this.isVisibleDetail = false;
+    if (this.totalResumeCredit - parseInt(this.payQuota, 10) >= 0) {
       this.homeService
         .setPayQuota(this.idCredit, this.payQuota.toString())
         .pipe(untilDestroyed(this))
@@ -227,6 +228,8 @@ export class HomeComponent implements OnInit {
               "Verifica tu conexión a internet e intentalo nuevamente."
             );
           }
+          this.isLoading = false;
+          this.isVisibleDetail = true;
         });
     } else {
       this.createNotification(
@@ -386,6 +389,10 @@ export class HomeComponent implements OnInit {
   }
 
   getPayments(flag: boolean = false): void {
+    if (flag) {
+      this.isLoading = true;
+      this.isVisibleDetail = false;
+    }
     this.homeService
       .getPayments(this.idCredit)
       .pipe(untilDestroyed(this))
@@ -410,10 +417,15 @@ export class HomeComponent implements OnInit {
             "Verifica tu conexión a internet e intentalo nuevamente."
           );
         }
+        if (flag) {
+          this.isLoading = false;
+          this.isVisibleDetail = true;
+        }
       });
   }
 
   whatsAppSend(): void {
+    this.isLoading = false;
     const number: string = this.creditDetail.phone;
     const payQuota: string =
       this.currencyPipe.transform(

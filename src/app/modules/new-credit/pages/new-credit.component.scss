@@ -23,12 +23,16 @@
   min-width: 370px;
 }
 
-.credits-input{
+.credits-input {
   text-align: left !important;
 }
 
 .credit {
   &-main {
+    nz-select {
+      font-size: 25px;
+    }
+
     width: 100vw;
     height: 90%;
     display: grid;
