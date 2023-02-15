@@ -9,19 +9,40 @@
   <span class="">Cargando...</span>
 </div>
 
-
-<div *ngIf="!isLoading" class="report-main" >
+<div *ngIf="!isLoading" class="report-main">
   <p class="report-title">Informe diario</p>
   <div></div>
 
-  <div class="report-search" style="width: 100%">
-    <nz-date-picker
+  <div class="report-search" style="width: 100%;">
+    <!-- <nz-date-picker
       style="border-radius: 10px; height: 50px"
       [(ngModel)]="date"
       [nzShowTime]="false"
       (ngModelChange)="onChange($event)"
       nzFormat="d/M/yyy"
+    ></nz-date-picker> -->
+
+    <nz-date-picker
+    style="border-radius: 10px; height: 50px"
+      [nzDisabledDate]="disabledStartDate"
+      [nzShowTime]="false"
+      nzFormat="d/M/yyy"
+      [(ngModel)]="startValue"
+      nzPlaceHolder="Inicio"
+      (ngModelChange)="handleStartOpenChange($event)"
     ></nz-date-picker>
+
+    <nz-date-picker
+    style="border-radius: 10px; height: 50px"
+      #endDatePicker
+      [nzDisabledDate]="disabledEndDate"
+      [nzShowTime]="false"
+      nzFormat="d/M/yyy"
+      [(ngModel)]="endValue"
+      nzPlaceHolder="Final"
+      (ngModelChange)="handleEndOpenChange($event)"
+    ></nz-date-picker>
+
     <button
       nz-button
       style="
@@ -29,11 +50,11 @@
         height: 60px;
         background-color: red;
         border-color: red;
+        justify-self: right;
       "
       nzType="primary"
       nzShape="circle"
       (click)="getPaymentsByDate()"
-     
     >
       <span nz-icon nzType="search"></span>
     </button>
@@ -46,7 +67,9 @@
       <div class="report-form-container">
         <span class="report-form-item-1">Capital</span>
       </div>
-      <p class="report-form-item-2">${{ reportDaily.totalCapitalCredits | number }}</p>
+      <p class="report-form-item-2">
+        ${{ reportDaily.totalCapitalCredits | number }}
+      </p>
     </div>
 
     <div class="report-form-1">
@@ -67,7 +90,9 @@
       <div class="report-form-container">
         <span class="report-form-item-1">Créditos finalizados</span>
       </div>
-      <p class="report-form-item-2">${{ reportDaily.creditsFinished | number }}</p>
+      <p class="report-form-item-2">
+        ${{ reportDaily.creditsFinished | number }}
+      </p>
     </div>
 
     <div class="report-form-1">
@@ -102,7 +127,9 @@
       <div class="report-form-container">
         <span class="report-form-item-1">Seguros</span>
       </div>
-      <p class="report-form-item-2">${{ reportDaily.creditInsurance | number }}</p>
+      <p class="report-form-item-2">
+        ${{ reportDaily.creditInsurance | number }}
+      </p>
     </div>
 
     <div class="report-form-1">

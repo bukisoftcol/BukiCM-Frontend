@@ -27,10 +27,11 @@ export class ReportDailyService {
       );
   }
 
-  getPaymentsByDate(date: string) {
+  getPaymentsByDate(startDate: string, endDate: string) {
     return this.http
       .post<any>(`${environment.urlapi}/paymoney/get-by-date`, {
-        date: date,
+        startDate: startDate,
+        endDate : endDate
       })
       .pipe(
         map((request: IResponseHTTP): any => {
@@ -39,6 +40,7 @@ export class ReportDailyService {
           let expenses = 0;
           let creditsNew = 0;
           let creditsFinished = 0;
+          let capitalCredit = 0;
 
           for (let index = 0; index < request.result.paymoney.length; index++) {
             sumTotal += parseInt(request.result.paymoney[index].total, 10);
@@ -61,9 +63,14 @@ export class ReportDailyService {
             index++
           ) {
             creditsNew += parseInt(
-              request.result.creditsNew[index].capitalValue,
+              request.result.creditsNew[index].totalCredit,
               10
             );
+
+            capitalCredit += parseInt(
+              request.result.creditsNew[index].capitalValue,
+              10
+            ); 
           }
 
           for (
@@ -89,8 +96,8 @@ export class ReportDailyService {
               totalCapitalCredits: request.result.totalCapitalCredits,
               totalClavos: request.result.totalClavos,
               creditInsurance: request.result.creditInsurance,
-              cashDaily : sumTotal - creditsNew,
-              utility : request.result.utility
+              cashDaily: sumTotal - capitalCredit,
+              utility: request.result.utility,
             },
             message: request.message,
           };

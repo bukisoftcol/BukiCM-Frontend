@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { NzButtonSize } from "ng-zorro-antd/button";
 import { NzModalService } from "ng-zorro-antd/modal";
 import { ReportDailyService } from "src/app/core/services/report-daily/report-daily.service";
@@ -10,6 +10,7 @@ import {
   DEFAULT_REPORT_DAILY,
   IReportDaily,
 } from "src/app/core/models/report-daily";
+import { NzDatePickerComponent } from "ng-zorro-antd/date-picker";
 
 @UntilDestroy()
 @Component({
@@ -20,10 +21,18 @@ import {
 export class ReportDailyComponent implements OnInit {
   size: NzButtonSize = "large";
   dateSelected: string = "";
+
+  startDateSelected: string = "";
+  endDateSelected: string = "";
+
   date = null;
   isLoading: boolean = false;
   reportDaily: IReportDaily = DEFAULT_REPORT_DAILY;
-  isReportView : boolean = false;
+  isReportView: boolean = false;
+
+  startValue: Date | null = null;
+  endValue: Date | null = null;
+  @ViewChild("endDatePicker") endDatePicker!: NzDatePickerComponent;
 
   constructor(
     private modal: NzModalService,
@@ -31,20 +40,57 @@ export class ReportDailyComponent implements OnInit {
     private notification: NzNotificationService
   ) {}
 
+  disabledStartDate = (startValue: Date): boolean => {
+    if (!startValue || !this.endValue) {
+      return false;
+    }
+    return startValue.getTime() > this.endValue.getTime();
+  };
+
+  disabledEndDate = (endValue: Date): boolean => {
+    if (!endValue || !this.startValue) {
+      return false;
+    }
+    return endValue.getTime() <= this.startValue.getTime();
+  };
+
+  handleStartOpenChange(open: boolean): void {
+    if (!open) {
+      this.endDatePicker.open();
+    }
+    console.log("handleStartOpenChange", open);
+    this.isReportView = open === null ? false : false;
+  }
+
+  handleEndOpenChange(open: boolean): void {
+    console.log("handleEndOpenChange", open);
+    this.isReportView = open === null ? false : false;
+  }
+
   ngOnInit(): void {}
 
   onChange(result: Date): void {
-
     this.isReportView = result === null ? false : false;
     let getResult = result !== null ? format(result, "d/M/yyy") : null;
     this.dateSelected = getResult?.toString() || "";
   }
 
+  convertDate(): void {
+    let getStartDate =
+      this.startValue !== null ? format(this.startValue, "d/M/yyy") : null;
+    this.startDateSelected = getStartDate?.toString() || "";
+
+    let getEndDate =
+      this.endValue !== null ? format(this.endValue, "d/M/yyy") : null;
+    this.endDateSelected = getEndDate?.toString() || "";
+  }
+
   getPaymentsByDate(): void {
-    this.isLoading = true;
-    if (this.dateSelected !== "") {
+    this.convertDate();
+    if (this.startDateSelected !== "" && this.endDateSelected !== "") {
+      this.isLoading = true;
       this.reportDailyService
-        .getPaymentsByDate(this.dateSelected)
+        .getPaymentsByDate(this.startDateSelected, this.endDateSelected)
         .pipe(untilDestroyed(this))
         .subscribe((response: IResponseHTTP) => {
           if (response.error === null) {
@@ -54,16 +100,15 @@ export class ReportDailyComponent implements OnInit {
               sumTotal: response.result.sumTotal,
               basisDay: response.result.basisDay,
               expenses: response.result.expenses,
-              creditsFinished : response.result.creditsFinished,
-              creditsNew : response.result.creditsNew,
+              creditsFinished: response.result.creditsFinished,
+              creditsNew: response.result.creditsNew,
               totalCapitalCredits: response.result.totalCapitalCredits,
-              totalClavos : response.result.totalClavos,
-              creditInsurance : response.result.creditInsurance,
-              cashDaily : response.result.cashDaily,
-              utility : response.result.utility
-            };            
+              totalClavos: response.result.totalClavos,
+              creditInsurance: response.result.creditInsurance,
+              cashDaily: response.result.cashDaily,
+              utility: response.result.utility,
+            };
             this.isReportView = true;
-            
           } else if (response.result === null) {
             this.createNotification(
               "error",
@@ -77,7 +122,7 @@ export class ReportDailyComponent implements OnInit {
       this.createNotification(
         "warning",
         "Olvidates algo",
-        "Debes seleccionar una fecha para continuar."
+        "Debes seleccionar un rango de fechas para continuar."
       );
     }
   }

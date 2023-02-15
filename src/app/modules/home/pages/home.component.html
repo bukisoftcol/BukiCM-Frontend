@@ -153,7 +153,9 @@
     </div>
 
     <div
-      class="customers-detail-date-2 customers-detail-date-2-{{ creditDetail?.colorNum }}"
+      class="customers-detail-date-2 customers-detail-date-2-{{
+        creditDetail?.colorNum
+      }}"
     >
       <p>{{ creditDetail?.position }}</p>
     </div>
@@ -229,9 +231,7 @@
     </p>
 
     <div class="customers-detail-actions">
-      <a target="_blank" href="tel:+57{{
-        creditDetail?.phone
-      }}">
+      <a target="_blank" href="tel:+57{{ creditDetail?.phone }}">
         <img
           class="customers-detail-icons"
           src="../../../../assets/icons/telephone.png"
@@ -277,9 +277,7 @@
       />
     </p>
     <div class="customers-detail-actions">
-      <a target="_blank" href="tel:+57{{
-        creditDetail?.phoneReference
-      }}">
+      <a target="_blank" href="tel:+57{{ creditDetail?.phoneReference }}">
         <img
           class="customers-detail-icons"
           src="../../../../assets/icons/telephone.png"
@@ -304,15 +302,32 @@
 
   <div class="customers-detail-values">
     <hr />
-    <p>
-      Capital del crédito: ${{ creditDetail?.capital | number }}
-    </p>
+    <p>Capital del crédito: ${{ creditDetail?.capital | number }}</p>
     <hr />
     <p>Intereses del crédito: ${{ creditDetail?.interests | number }}</p>
     <hr />
     <p>Total del crédito: ${{ creditDetail?.totalCredit | number }}</p>
     <hr />
+    <br />
+    <hr />
+    <p>Total número cuotas: {{ creditDetail?.quotaNumbers }}</p>
+    <hr />
     <p>Valor cuota: ${{ creditDetail?.quotaValue | number }}</p>
+    <hr />
+    <p>
+      Tipo de pago:
+      {{
+        creditDetail?.payment == 1
+          ? "Diario"
+          : creditDetail?.payment == 2
+          ? "Semanal"
+          : creditDetail?.payment == 3
+          ? "Quincenal"
+          : creditDetail?.payment == 4
+          ? "Mensual"
+          : ""
+      }}
+    </p>
     <hr />
     <p>Cuotas abonadas: {{ quotasNumber }}</p>
     <hr />
@@ -333,7 +348,6 @@
       nz-button
       nzType="primary"
       (click)="showModal()"
-      
     >
       Saldo
     </button>
@@ -409,7 +423,7 @@
   (nzOnOk)="handleOk(true)"
 >
   <ng-container *nzModalContent>
-    <p style="font-size: 25px">${{ totalResumeCredit | number }}</p>
+    <p style="font-size: 45px">${{ totalResumeCredit | number }}</p>
   </ng-container>
 </nz-modal>
 
@@ -422,8 +436,9 @@
 >
   <ng-container *nzModalContent>
     <div class="container-modal-main">
-      <p style="font-size: 20px">Ingrese el valor del abono</p>
+      <p style="font-size: 25px">Ingrese el valor del abono</p>
       <input
+        style="font-size: 45px"
         [inputMask]="currencyInputMask"
         type="text"
         [(ngModel)]="payQuota"
