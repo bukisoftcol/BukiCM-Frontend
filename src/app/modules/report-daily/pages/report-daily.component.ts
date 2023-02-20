@@ -32,6 +32,10 @@ export class ReportDailyComponent implements OnInit {
 
   startValue: Date | null = null;
   endValue: Date | null = null;
+  searchType: any;
+  isRange: boolean = false;
+  isDaily: boolean = false;
+
   @ViewChild("endDatePicker") endDatePicker!: NzDatePickerComponent;
 
   constructor(
@@ -44,6 +48,7 @@ export class ReportDailyComponent implements OnInit {
     if (!startValue || !this.endValue) {
       return false;
     }
+
     return startValue.getTime() > this.endValue.getTime();
   };
 
@@ -58,12 +63,10 @@ export class ReportDailyComponent implements OnInit {
     if (!open) {
       this.endDatePicker.open();
     }
-    console.log("handleStartOpenChange", open);
     this.isReportView = open === null ? false : false;
   }
 
   handleEndOpenChange(open: boolean): void {
-    console.log("handleEndOpenChange", open);
     this.isReportView = open === null ? false : false;
   }
 
@@ -86,7 +89,13 @@ export class ReportDailyComponent implements OnInit {
   }
 
   getPaymentsByDate(): void {
-    this.convertDate();
+    if (this.searchType == 1) {
+      this.startDateSelected = this.dateSelected;
+      this.endDateSelected = this.dateSelected;
+    } else {
+      this.convertDate();
+    }
+
     if (this.startDateSelected !== "" && this.endDateSelected !== "") {
       this.isLoading = true;
       this.reportDailyService
@@ -97,7 +106,7 @@ export class ReportDailyComponent implements OnInit {
             this.reportDaily = {
               ...this.reportDaily,
               numPaymoney: response.result.numPaymoney,
-              sumTotal: response.result.sumTotal,
+              paymoney: response.result.paymoney,
               basisDay: response.result.basisDay,
               expenses: response.result.expenses,
               creditsFinished: response.result.creditsFinished,
@@ -129,5 +138,16 @@ export class ReportDailyComponent implements OnInit {
 
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
+  }
+
+  selectTypeSearch(): void {
+    this.isReportView = false;
+    if (this.searchType == 1) {
+      this.isDaily = true;
+      this.isRange = false;
+    } else {
+      this.isDaily = false;
+      this.isRange = true;
+    }
   }
 }

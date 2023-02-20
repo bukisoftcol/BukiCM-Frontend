@@ -31,73 +31,24 @@ export class ReportDailyService {
     return this.http
       .post<any>(`${environment.urlapi}/paymoney/get-by-date`, {
         startDate: startDate,
-        endDate : endDate
+        endDate: endDate,
       })
       .pipe(
         map((request: IResponseHTTP): any => {
-          let sumTotal = 0;
-          let basisDay = 0;
-          let expenses = 0;
-          let creditsNew = 0;
-          let creditsFinished = 0;
-          let capitalCredit = 0;
-
-          for (let index = 0; index < request.result.paymoney.length; index++) {
-            sumTotal += parseInt(request.result.paymoney[index].total, 10);
-          }
-
-          for (let index = 0; index < request.result.basisDay.length; index++) {
-            basisDay += parseInt(request.result.basisDay[index].totalMoney, 10);
-          }
-
-          for (let index = 0; index < request.result.expenses.length; index++) {
-            expenses += parseInt(
-              request.result.expenses[index].totalExpenses,
-              10
-            );
-          }
-
-          for (
-            let index = 0;
-            index < request.result.creditsNew.length;
-            index++
-          ) {
-            creditsNew += parseInt(
-              request.result.creditsNew[index].totalCredit,
-              10
-            );
-
-            capitalCredit += parseInt(
-              request.result.creditsNew[index].capitalValue,
-              10
-            ); 
-          }
-
-          for (
-            let index = 0;
-            index < request.result.creditsFinished.length;
-            index++
-          ) {
-            creditsFinished += parseInt(
-              request.result.creditsFinished[index].capitalValue,
-              10
-            );
-          }
-
           return {
             error: request.error,
             result: {
-              sumTotal: sumTotal,
-              numPaymoney: request.result.paymoney.length,
-              basisDay: basisDay,
-              expenses: expenses,
-              creditsNew: creditsNew,
-              creditsFinished: creditsFinished,
               totalCapitalCredits: request.result.totalCapitalCredits,
               totalClavos: request.result.totalClavos,
-              creditInsurance: request.result.creditInsurance,
-              cashDaily: sumTotal - capitalCredit,
+              creditsNew: request.result.creditsNew,
+              creditsFinished: request.result.creditsFinished,
+              numPaymoney: request.result.numPaymoney,
+              paymoney: request.result.paymoney,
+              expenses: request.result.expenses,
               utility: request.result.utility,
+              creditInsurance: request.result.creditInsurance,
+              basisDay: request.result.basisDay,
+              cashDaily: request.result.cashDaily,
             },
             message: request.message,
           };

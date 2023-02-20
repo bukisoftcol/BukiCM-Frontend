@@ -13,27 +13,38 @@
   <p class="report-title">Informe diario</p>
   <div></div>
 
-  <div class="report-search" style="width: 100%;">
-    <!-- <nz-date-picker
+  <div class="report-search" style="width: 100%">
+    <nz-select
+      [(ngModel)]="searchType"
+      nzPlaceHolder="Selecciona tipo de búsqueda"
+      (ngModelChange)="selectTypeSearch()"
+    >
+      <nz-option nzValue="1" nzLabel="Diaria"></nz-option>
+      <nz-option nzValue="2" nzLabel="Rango"></nz-option>
+    </nz-select>
+
+    <nz-date-picker
       style="border-radius: 10px; height: 50px"
       [(ngModel)]="date"
       [nzShowTime]="false"
       (ngModelChange)="onChange($event)"
       nzFormat="d/M/yyy"
-    ></nz-date-picker> -->
+      *ngIf="isDaily"
+    ></nz-date-picker>
 
     <nz-date-picker
-    style="border-radius: 10px; height: 50px"
+      style="border-radius: 10px; height: 50px"
       [nzDisabledDate]="disabledStartDate"
       [nzShowTime]="false"
       nzFormat="d/M/yyy"
       [(ngModel)]="startValue"
       nzPlaceHolder="Inicio"
       (ngModelChange)="handleStartOpenChange($event)"
+      *ngIf="isRange"
     ></nz-date-picker>
 
     <nz-date-picker
-    style="border-radius: 10px; height: 50px"
+      style="border-radius: 10px; height: 50px"
       #endDatePicker
       [nzDisabledDate]="disabledEndDate"
       [nzShowTime]="false"
@@ -41,6 +52,7 @@
       [(ngModel)]="endValue"
       nzPlaceHolder="Final"
       (ngModelChange)="handleEndOpenChange($event)"
+      *ngIf="isRange"
     ></nz-date-picker>
 
     <button
@@ -106,7 +118,7 @@
       <div class="report-form-container">
         <span class="report-form-item-1">Abonos a créditos</span>
       </div>
-      <p class="report-form-item-2">${{ reportDaily.sumTotal | number }}</p>
+      <p class="report-form-item-2">${{ reportDaily.paymoney | number }}</p>
     </div>
 
     <div class="report-form-1">

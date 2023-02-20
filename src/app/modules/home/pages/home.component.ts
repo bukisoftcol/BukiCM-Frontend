@@ -156,6 +156,7 @@ export class HomeComponent implements OnInit {
       const filter = this.data.filter((item) => item.idCredit === id);
       this.idCredit = id;
       this.creditDetail = filter[0];
+
       this.idCustomer = this.creditDetail.idCustomer;
       this.currentPosition = this.creditDetail.position;
       this.getPayments();
@@ -207,9 +208,7 @@ export class HomeComponent implements OnInit {
   }
 
   saveQuotaPay(): void {
-   
     if (this.totalResumeCredit - parseInt(this.payQuota, 10) >= 0) {
-
       this.isLoading = true;
       this.isVisibleDetail = false;
 
@@ -241,7 +240,6 @@ export class HomeComponent implements OnInit {
         "El monto del abono sobre pasa la deuda actual."
       );
     }
-
   }
 
   handleCancel(): void {
@@ -447,7 +445,7 @@ export class HomeComponent implements OnInit {
       ) || "NULL";
 
     const urlWhatsapp: string = `https://wa.me/+57${number}?text=%C2%A1Hola+buen+día+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+${payQuota}+...+tu+nuevo+saldo+es:${balance}!`;
-    //window.location.href = urlWhatsapp;
+    window.location.href = urlWhatsapp;
     this.payQuota = "";
   }
 
