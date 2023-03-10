@@ -77,7 +77,7 @@ export class HomeService {
       );
   }
 
-  updateDetailsCustomer(id: number, data: ICustomers) {
+  updateDetailsCustomer(id: number, data: ICustomers, idCredit : number, newPosition : number) {
     return this.http
       .put<any>(`${environment.urlapi}/customers/${id}`, {
         Name: data?.name,
@@ -90,6 +90,8 @@ export class HomeService {
         ReferenceName: data?.referenceName,
         ReferencePhone: data?.referencePhone.toString(),
         Email: "none",
+        Position : newPosition,
+        IdCredit : idCredit
       })
       .pipe(
         map((request: IResponseHTTP): any => {

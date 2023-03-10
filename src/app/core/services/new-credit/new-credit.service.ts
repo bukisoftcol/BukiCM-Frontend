@@ -114,6 +114,7 @@ export class NewCreditService {
         ReferenceName: data?.referenceName,
         ReferencePhone: data?.referencePhone.toString(),
         Email: "none",
+        Position : -256
       })
       .pipe(
         map((request: IResponseHTTP): any => {

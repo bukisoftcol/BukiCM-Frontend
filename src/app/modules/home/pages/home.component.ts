@@ -24,6 +24,8 @@ import { ResetColorsTagService } from "src/app/core/services/resetColorsTag/rese
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
+  adress: string = "";
+  newPosition: number = 0;
   data: IHome.Result[] = [];
   dataBackUp: IHome.Result[] = [];
   creditDetail: any = {};
@@ -118,10 +120,12 @@ export class HomeComponent implements OnInit {
         Validators.required,
         Validators.minLength(6),
       ]),
+      newPosition: new FormControl(0, [Validators.required]),
     });
 
-    //  this.reactiveForm.valueChanges.subscribe((value) => {
-    //  });
+    // this.reactiveForm.valueChanges.subscribe((value) => {
+    //   console.log(value.newPosition);
+    // });
     this.reactiveForm.get("identification")?.disable();
   }
 
@@ -151,11 +155,34 @@ export class HomeComponent implements OnInit {
       });
   }
 
+  convertAdressGoogle(): void {
+    const reg = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/g;
+    let convertAdress = this.creditDetail.address.replaceAll(reg, " ");
+    convertAdress = convertAdress.trim().split(" ");
+
+    let newArray = [];
+
+    for (let i = 0; i < convertAdress.length; i++) {
+      if (convertAdress[i] !== "") newArray.push(convertAdress[i]);
+    }
+
+    let resultAdress = newArray.join("+");
+    const convertNeigh = this.creditDetail.neighborhood.split(" ").join("+");
+
+    this.adress = (`${resultAdress}+Barrio+${convertNeigh}+Norte+de+Santander`).toLowerCase();
+  }
+
   details(id: number): void {
     if (id > 0) {
       const filter = this.data.filter((item) => item.idCredit === id);
       this.idCredit = id;
       this.creditDetail = filter[0];
+      this.convertAdressGoogle();
+
+      this.reactiveForm
+        .get("newPosition")
+        ?.setValue(this.creditDetail?.position);
+      this.newPosition = this.reactiveForm.get("newPosition")?.value;
 
       this.idCustomer = this.creditDetail.idCustomer;
       this.currentPosition = this.creditDetail.position;
@@ -343,9 +370,19 @@ export class HomeComponent implements OnInit {
       });
     }
 
+    this.newPosition = parseInt(
+      this.reactiveForm.get("newPosition")?.value,
+      10
+    );
     this.isLoading = true;
+    this.isVisibleDetail = false;
     this.homeService
-      .updateDetailsCustomer(this.idCustomer, this.reactiveForm.value)
+      .updateDetailsCustomer(
+        this.idCustomer,
+        this.reactiveForm.value,
+        this.idCredit,
+        this.newPosition
+      )
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
@@ -354,6 +391,12 @@ export class HomeComponent implements OnInit {
             "Exito",
             "Cambios almacenados correctamente."
           );
+        } else if (response.error) {
+          this.createNotification(
+            "error",
+            "No fué posible actualizar",
+            response.message || "Uno ó más datos estas incompletos"
+          );
         } else if (response.result === null) {
           this.createNotification(
             "error",
@@ -361,7 +404,9 @@ export class HomeComponent implements OnInit {
             "Verifica tu conexión a internet e intentalo nuevamente."
           );
         }
+
         this.isLoading = false;
+        this.isVisibleDetail = true;
       });
   }
 
@@ -524,6 +569,4 @@ export class HomeComponent implements OnInit {
   clearPayInput(): void {
     this.payQuota = "";
   }
-
-  goBackApp(): void {}
 }

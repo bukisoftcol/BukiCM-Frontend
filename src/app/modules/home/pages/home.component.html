@@ -157,7 +157,16 @@
         creditDetail?.colorNum
       }}"
     >
-      <p>{{ creditDetail?.position }}</p>
+      <input
+        formControlName="newPosition"
+        nz-input
+        class="input-global customers-detail-date-2-{{
+          creditDetail?.colorNum
+        }}"
+        style="color: #fff; text-align: center; font-size: 45px"
+        [value]="creditDetail?.position"
+      />
+      <!-- <p>{{ creditDetail?.position }}</p> -->
     </div>
   </div>
 
@@ -239,6 +248,14 @@
         />
       </a>
 
+      <a target="_blank" href="https://www.google.com/maps/search/?api=1&query={{ adress }}">
+        <img
+          class="customers-detail-icons"
+          src="../../../../assets/icons/gps.png"
+          alt="gps logo"
+        />
+      </a>
+
       <a
         target="_black"
         href="https://wa.me/+57{{
@@ -281,8 +298,12 @@
         <img
           class="customers-detail-icons"
           src="../../../../assets/icons/telephone.png"
-          alt="gps logo"
+          alt="phone logo"
         />
+      </a>
+
+      <a target="_blank" href="#">
+       
       </a>
 
       <a

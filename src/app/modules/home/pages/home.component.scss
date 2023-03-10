@@ -239,27 +239,37 @@
   }
   &-date {
     display: grid;
-    grid-template-columns: auto 60px;
+    grid-template-columns: auto 100px;
 
     align-items: center;
     &-2 {
       text-align: center;
       border-radius: 100%;
-      background-color: $black;
+      background-color: $black !important;
       &-green {
-        background-color: $green;
+        background-color: $green !important;
+        border-radius: 100px;
+        border-color: $green !important;;
       }
       &-blue {
-        background-color: $blue;
+        background-color: $blue !important;
+        border-radius: 100px;
+        border-color: $blue !important;;
       }
       &-gray {
-        background-color: $gray;
+        background-color: $gray !important;
+        border-radius: 100px;
+        border-color: $gray !important;;
       }
       &-orange {
-        background-color: $orange;
+        background-color: $orange !important;
+        border-radius: 100px;
+        border-color: $orange !important;;
       }
       &-red {
-        background-color: $red;
+        background-color: $red !important;
+        border-radius: 100px;
+        border-color: $red !important;;
       }
     }
     &-2 p {
@@ -291,7 +301,7 @@
   }
   &-actions {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto auto;
     justify-items: center;
     padding: 10px;
   }
@@ -331,8 +341,6 @@
 }
 
 .customers-payment {
-  
-
   &-title {
     font-size: 25px;
     padding-bottom: 20px;
@@ -382,7 +390,6 @@
         font-size: 25px;
       }
     }
-
   }
   &-total {
     background-color: $black;
