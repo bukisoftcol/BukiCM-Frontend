@@ -31,6 +31,7 @@ export class ExpensesComponent implements OnInit {
       return parseInt(values[1]?.split(".").join(""), 10);
     },
   });
+  isVisible : boolean = false;
 
   constructor(
     private modal: NzModalService,
@@ -38,7 +39,19 @@ export class ExpensesComponent implements OnInit {
     private notification: NzNotificationService
   ) {}
 
-  ngOnInit(): void {}
+  decodeFromBase64(base64: string): string {
+    // Decode the Base64 string to a byte array
+    const bytes = atob(base64).split('').map(char => char.charCodeAt(0));
+  
+    // Convert the byte array to a UTF-8 string
+    const decodedString = new TextDecoder().decode(new Uint8Array(bytes));
+  
+    return decodedString;
+  }
+  
+  ngOnInit(): void {
+    this.isVisible  = (this.decodeFromBase64(sessionStorage.getItem('idGlobalRol') || '2')) == '1' ? true : false;
+  }
 
   showSaveConfirm(): void {
     this.modal.confirm({

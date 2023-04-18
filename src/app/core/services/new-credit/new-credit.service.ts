@@ -11,7 +11,7 @@ import { IResponseHTTP } from "../../models/http.interface";
 export class NewCreditService {
   constructor(private http: HttpClient) {}
 
-  save(idCustomer: number, data: any, position : number) {
+  save(idCustomer: number, data: any, position: number) {
     return this.http
       .post<any>(`${environment.urlapi}/credits/register`, {
         Position: data?.position || position,
@@ -37,12 +37,41 @@ export class NewCreditService {
       );
   }
 
+  update(idCustomer: number, data: any, position: number, idCredit: number) {
+    return this.http
+      .put<any>(`${environment.urlapi}/credits/${idCredit}`, {
+        Position: data?.position || position,
+        CustomersId: idCustomer,
+        CapitalValue: data?.capitalValue.toString(),
+        Interests: data?.interests.toString(),
+        TotalCredit: data?.totalCredit.toString(),
+        QuotaValue: data?.quotaValue.toString(),
+        PaymentId: parseInt(data?.typePayment, 10),
+        QuotaNumbers: data?.quotaNumbers.toString(),
+        CreditInsurance: data?.creditInsurance.toString(),
+      })
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return {
+            error: null,
+            result: null,
+            message: request.message,
+          };
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
+  }
+
   getCreditByCustomer(idCustomer: number) {
     return this.http
       .get<any>(`${environment.urlapi}/credits/get-by-customer/${idCustomer}`)
       .pipe(
         map((request: IResponseHTTP): any => {
-
           return request;
         }),
         catchError((e) => {
@@ -67,7 +96,7 @@ export class NewCreditService {
           return of({
             message: e.error.message,
             result: null,
-            error: true
+            error: true,
           });
         })
       );
@@ -114,7 +143,7 @@ export class NewCreditService {
         ReferenceName: data?.referenceName,
         ReferencePhone: data?.referencePhone.toString(),
         Email: "none",
-        Position : -256
+        Position: -256,
       })
       .pipe(
         map((request: IResponseHTTP): any => {

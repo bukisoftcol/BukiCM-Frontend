@@ -9,7 +9,9 @@
 </div>
 
 <div *ngIf="!isLoading" class="credit-main">
-  <span class="credit-title">Nuevo crédito</span>
+  <span class="credit-title">
+    {{ statusUpdate ? "Renovación de crédito" : "Nuevo crédito" }}</span
+  >
   <form class="credit-form" nz-form [formGroup]="reactiveForm">
     <div></div>
     <div></div>
@@ -18,7 +20,7 @@
     <div></div>
     <div></div>
     <div></div>
-    <div class="credit-search">
+    <div class="credit-search" *ngIf="!statusUpdate">
       <div class="credit-search-section">
         <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
           <input
@@ -45,8 +47,8 @@
       </div>
     </div>
 
-    <p>Posición</p>
-    <nz-form-item>
+    <p *ngIf="!statusUpdate">Posición</p>
+    <nz-form-item *ngIf="!statusUpdate">
       <nz-form-control
         [nzValidateStatus]="
           reactiveForm.get('position')?.status ? 'success' : 'error'
@@ -111,8 +113,8 @@
       </nz-form-control>
     </nz-form-item>
 
-    <p>Documento ID</p>
-    <nz-form-item>
+    <p *ngIf="!statusUpdate">Documento ID</p>
+    <nz-form-item *ngIf="!statusUpdate">
       <nz-form-control
         [nzValidateStatus]="
           reactiveForm.get('identification')?.value === ''
@@ -445,6 +447,7 @@
   </form>
 
   <button
+    *ngIf="!statusUpdate"
     nz-button
     nzType="primary"
     class="global-button"
@@ -452,6 +455,17 @@
     (click)="showSaveConfirm()"
   >
     Guardar
+  </button>
+
+  <button
+    *ngIf="statusUpdate"
+    nz-button
+    nzType="primary"
+    class="global-button"
+    [disabled]="!reactiveForm.valid"
+    (click)="showUpdateConfirm()"
+  >
+    Actualizar
   </button>
 
   <button

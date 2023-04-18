@@ -29,10 +29,10 @@
           >
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('list-new-credits')">Créditos nuevos</a>
+          <a class="nav-link active" (click)="routing('list-new-credits')" *ngIf="isVisible">Créditos nuevos</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('list-finished-credits')"
+          <a class="nav-link active" (click)="routing('list-finished-credits')" *ngIf="isVisible"
             >Créditos finalizados</a
           >
         </li>
@@ -48,7 +48,7 @@
           <a class="nav-link active" (click)="routing('expenses')">Gastos</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('report-daily')"
+          <a class="nav-link active" (click)="routing('report-daily')" *ngIf="isVisible"
             >Informe diario</a
           >
         </li>
@@ -56,7 +56,7 @@
           <a class="nav-link active" (click)="routing('')">Sincronizar</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('users')">Gestion de usuarios</a>
+          <a class="nav-link active" (click)="routing('users')" *ngIf="isVisible">Gestion de usuarios</a>
         </li>
         <li class="nav-item">
           

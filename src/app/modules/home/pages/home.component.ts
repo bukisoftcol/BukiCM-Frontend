@@ -24,6 +24,7 @@ import { ResetColorsTagService } from "src/app/core/services/resetColorsTag/rese
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
+  isRenew : boolean = false;
   adress: string = "";
   newPosition: number = 0;
   data: IHome.Result[] = [];
@@ -568,5 +569,15 @@ export class HomeComponent implements OnInit {
 
   clearPayInput(): void {
     this.payQuota = "";
+  }
+
+  renew() : void {
+    this.isRenew = !this.isRenew;
+  }
+
+  closeRenew(event : boolean) : void {
+    this.isRenew = event;
+    this.isLoading = true;
+    window.location.reload();
   }
 }

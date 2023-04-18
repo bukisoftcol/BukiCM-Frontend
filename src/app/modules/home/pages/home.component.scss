@@ -22,28 +22,39 @@
 
 .home {
   &-main {
-    padding-top: 25px;
+    padding-top: 10px;
     padding-bottom: 15px;
     display: grid;
     justify-content: center;
     align-content: flex-start;
-    gap: 15px;
+    gap: 5px;
     width: 100vw;
     height: 90%;
   }
   &-search {
     display: grid;
-    grid-template-columns: auto auto auto;
+    grid-template-columns: auto;
     align-items: center;
     align-content: center;
     gap: 0px;
     padding-left: 9px;
-    width: 400px;
+    width: auto;
     justify-self: center;
 
     .ant-btn {
       border: none;
       box-shadow: none;
+    }
+    &-btns{
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-items: center;
+      padding-top: 10px;
+      img {
+        max-width: 60px;
+        height: 60px;
+        object-fit: cover;
+      }
     }
   }
 
@@ -116,10 +127,15 @@
         background-color: $black;
         border: 1 solid $black;
       }
+      &-number-purple {
+        background-color: $black;
+        border: 1 solid $black;
+      }
       &-customer {
         display: grid;
         align-items: center;
         justify-items: center;
+        text-align: center;
         span {
           font-size: 25px;
         }
@@ -271,6 +287,11 @@
         border-radius: 100px;
         border-color: $red !important;;
       }
+      &-purple {
+        background-color: $black !important;
+        border-radius: 100px;
+        border-color: $black !important;;
+      }
     }
     &-2 p {
       color: $white;
@@ -330,6 +351,12 @@
       border-radius: 10px;
       background-color: $red;
       border-color: $red;
+      height: auto;
+    }
+    &-renew{
+      border-radius: 10px;
+      background-color: $gray;
+      border-color: $gray;
       height: auto;
     }
   }
@@ -422,6 +449,17 @@
 @include screen("phone-plus") {
   .home {
     &-search {
+      grid-template-columns: auto auto auto;
+    align-items: center;
+
+      &-btns{
+        padding-top: 0px;
+        gap: 5px;
+        img {
+          max-width: 50px;
+          height: 50px;
+        }
+      }
       gap: 10px;
     }
 

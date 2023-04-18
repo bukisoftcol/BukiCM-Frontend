@@ -1,4 +1,4 @@
-<app-nav-bar *ngIf="!isLoading"></app-nav-bar>
+<app-nav-bar *ngIf="!isLoading && !isRenew"></app-nav-bar>
 
 <div *ngIf="isLoading" class="home-spinner">
   <div
@@ -30,19 +30,21 @@
       </ng-template>
     </div>
 
-    <img
-      style="max-width: 50px"
+    <div class="home-search-btns">
+
+      <img      
       src="../../../../assets/icons/add.png"
       alt="filtrar clavos"
       [routerLink]="['/new-credit']"
     />
 
     <img
-      style="max-width: 50px"
       src="../../../../assets/icons/filter.png"
       alt="filtrar clavos"
       (click)="findClavos()"
     />
+    </div>
+  
   </div>
 
   <div *ngIf="isNoData" class="home-data">
@@ -99,7 +101,7 @@
 
 <form
   [formGroup]="reactiveForm"
-  *ngIf="isVisibleDetail"
+  *ngIf="isVisibleDetail && !isRenew"
   class="customers-detail-main"
 >
   <p class="customers-detail-title">Detalles del cliente</p>
@@ -248,7 +250,10 @@
         />
       </a>
 
-      <a target="_blank" href="https://www.google.com/maps/search/?api=1&query={{ adress }}">
+      <a
+        target="_blank"
+        href="https://www.google.com/maps/search/?api=1&query={{ adress }}"
+      >
         <img
           class="customers-detail-icons"
           src="../../../../assets/icons/gps.png"
@@ -302,9 +307,7 @@
         />
       </a>
 
-      <a target="_blank" href="#">
-       
-      </a>
+      <a target="_blank" href="#"> </a>
 
       <a
         target="_black"
@@ -383,6 +386,15 @@
     [disabled]="totalResumeCredit > 0 ? false : true"
   >
     No abono
+  </button>
+
+  <button
+    class="customers-detail-footer-renew"
+    nz-button
+    nzType="primary"
+    (click)="renew()"
+  >
+    Renovar
   </button>
 
   <button
@@ -470,3 +482,6 @@
     </div>
   </ng-container>
 </nz-modal>
+
+
+<app-new-credit *ngIf="isRenew" [creditDetail] = creditDetail (closeUpdate) = "closeRenew($event)"></app-new-credit>
