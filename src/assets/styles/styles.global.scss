@@ -33,11 +33,15 @@ body {
 
 .global-input {
   background-color: $inputBackgroud;
-  color: $inputColor;
+  color: $black;
   border-radius: 10px;
   border-color: $white;
   min-width: 300px;
   height: 40px;
+}
+
+.global-input::placeholder {
+  color: $black;
 }
 
 .global-button {
