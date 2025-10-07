@@ -31,20 +31,18 @@
     </div>
 
     <div class="home-search-btns">
+      <img
+        src="../../../../assets/icons/add.png"
+        alt="filtrar clavos"
+        [routerLink]="['/new-credit']"
+      />
 
-      <img      
-      src="../../../../assets/icons/add.png"
-      alt="filtrar clavos"
-      [routerLink]="['/new-credit']"
-    />
-
-    <img
-      src="../../../../assets/icons/filter.png"
-      alt="filtrar clavos"
-      (click)="findClavos()"
-    />
+      <img
+        src="../../../../assets/icons/filter.png"
+        alt="filtrar clavos"
+        (click)="findClavos()"
+      />
     </div>
-  
   </div>
 
   <div *ngIf="isNoData" class="home-data">
@@ -104,7 +102,15 @@
   *ngIf="isVisibleDetail && !isRenew"
   class="customers-detail-main"
 >
-  <p class="customers-detail-title">Detalles del cliente</p>
+  <p class="customers-detail-title">
+    Detalles del cliente
+    <img
+      *ngIf="creditDetail?.colorNum == 'red'"
+      src="../../../../assets/icons/sirena.png"
+      alt=""
+      style="width: 35px; padding-bottom: 15px"
+    />
+  </p>
   <div class="customers-detail-nav">
     <!-- <div class="customers-detail-position">
       <span>Posición: {{ creditDetail?.position }}</span>
@@ -144,7 +150,6 @@
       <span nz-icon nzType="more" nzTheme="outline"></span>
     </button>
   </div>
-
   <div class="customers-detail-date">
     <div class="customers-detail-date-1">
       <p>Inicio: {{ creditDetail?.startDate }}</p>
@@ -158,6 +163,7 @@
       class="customers-detail-date-2 customers-detail-date-2-{{
         creditDetail?.colorNum
       }}"
+      (click)="wpCall()"
     >
       <input
         formControlName="newPosition"
@@ -385,7 +391,7 @@
     *ngIf="!creditDetail.isClavo"
     [disabled]="totalResumeCredit > 0 ? false : true"
   >
-    No abono
+    No Abonó
   </button>
 
   <button
@@ -483,5 +489,8 @@
   </ng-container>
 </nz-modal>
 
-
-<app-new-credit *ngIf="isRenew" [creditDetail] = creditDetail (closeUpdate) = "closeRenew($event)"></app-new-credit>
+<app-new-credit
+  *ngIf="isRenew"
+  [creditDetail]="creditDetail"
+  (closeUpdate)="closeRenew($event)"
+></app-new-credit>

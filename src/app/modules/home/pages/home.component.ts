@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { HomeService } from "src/app/core/services/home/home.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { IHome } from "src/app/core/models/home.interface";
@@ -14,8 +14,9 @@ import {
 import { PhonePipe } from "src/app/core/pipes/phone.pipe";
 import { CurrencyPipe } from "@angular/common";
 import { createMask } from "@ngneat/input-mask";
-import { Router } from "@angular/router";
 import { ResetColorsTagService } from "src/app/core/services/resetColorsTag/reset-colors-tag.service";
+import { format } from "date-fns";
+import { DomSanitizer } from "@angular/platform-browser";
 
 @UntilDestroy()
 @Component({
@@ -24,7 +25,7 @@ import { ResetColorsTagService } from "src/app/core/services/resetColorsTag/rese
   styleUrls: ["./home.component.scss"],
 })
 export class HomeComponent implements OnInit {
-  isRenew : boolean = false;
+  isRenew: boolean = false;
   adress: string = "";
   newPosition: number = 0;
   data: IHome.Result[] = [];
@@ -66,40 +67,53 @@ export class HomeComponent implements OnInit {
   });
   balance: number = 0;
   backPhone = "";
+  statusRed;
 
   constructor(
     private homeService: HomeService,
     private notification: NzNotificationService,
     private modal: NzModalService,
     private fb: FormBuilder,
-    private cdf: ChangeDetectorRef,
     private phonePipe: PhonePipe,
     private currencyPipe: CurrencyPipe,
-    private router: Router,
-    private resetColorsTagService: ResetColorsTagService
+    private resetColorsTagService: ResetColorsTagService,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit(): void {
     this.buildForm();
-    this.resetColorsTag();
+    this.statusRed = sessionStorage?.getItem("red") || null;
+    if (this.statusRed == "off") {
+      this.createNotification(
+        "error",
+        "Error de conexión",
+        "Haz perdido la conexión a internet."
+      );
+      return;
+    } else {
+      this.resetColorsTag();
 
-    setTimeout(() => {
-      this.getCredits();
-    }, 1500);
+      setTimeout(() => {
+        this.getCredits();
+      }, 1800);
+    }
   }
 
   resetColorsTag(): void {
+    this.isLoading = true;
     this.resetColorsTagService
       .resetTagColors()
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
-        if (response.error === null) {
+        if (response?.error === null) {
+          this.isLoading = false;
         } else if (!response) {
           this.createNotification(
             "error",
             "Algo salió mal",
             "Verifica tu conexión a internet e intentalo nuevamente."
           );
+          this.isLoading = false;
         }
       });
   }
@@ -124,9 +138,6 @@ export class HomeComponent implements OnInit {
       newPosition: new FormControl(0, [Validators.required]),
     });
 
-    // this.reactiveForm.valueChanges.subscribe((value) => {
-    //   console.log(value.newPosition);
-    // });
     this.reactiveForm.get("identification")?.disable();
   }
 
@@ -135,18 +146,20 @@ export class HomeComponent implements OnInit {
   }
 
   getCredits(): void {
+    this.isLoading = true;
     this.homeService
       .getCredits()
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
-        if (response.error === null) {
-          this.data = response.result;
-          this.dataBackUp = response.result;
+        if (response?.error === null) {
+          this.data = response?.result;
+          this.dataBackUp = response?.result;
           this.isVisibleMain = true;
           this.isLoading = false;
-          if (this.data.length === 0) this.isNoData = true;
-          sessionStorage.setItem("position", this.data.length.toString());
+          if (this.data?.length === 0) this.isNoData = true;
+          sessionStorage.setItem("position", this.data?.length?.toString());
         } else if (!response) {
+          this.isLoading = false;
           this.createNotification(
             "error",
             "Algo salió mal",
@@ -170,7 +183,8 @@ export class HomeComponent implements OnInit {
     let resultAdress = newArray.join("+");
     const convertNeigh = this.creditDetail.neighborhood.split(" ").join("+");
 
-    this.adress = (`${resultAdress}+Barrio+${convertNeigh}+Norte+de+Santander`).toLowerCase();
+    this.adress =
+      `${resultAdress}+Barrio+${convertNeigh}+Norte+de+Santander`.toLowerCase();
   }
 
   details(id: number): void {
@@ -191,6 +205,7 @@ export class HomeComponent implements OnInit {
     }
 
     const isEmpty = Object.keys(this.creditDetail).length === 0;
+
     if (!isEmpty) {
       this.isVisibleMain = !this.isVisibleMain;
       this.isVisibleDetail = !this.isVisibleDetail;
@@ -437,6 +452,11 @@ export class HomeComponent implements OnInit {
   }
 
   getPayments(flag: boolean = false): void {
+    const statusRed = sessionStorage?.getItem("red") || null;
+    if (statusRed == "off") {
+      return;
+    }
+
     if (flag) {
       this.isLoading = true;
       this.isVisibleDetail = false;
@@ -472,7 +492,7 @@ export class HomeComponent implements OnInit {
       });
   }
 
-  whatsAppSend(): void {
+  whatsAppSendOld(): void {
     this.isLoading = false;
     const number: string = this.creditDetail.phone;
     const payQuota: string =
@@ -491,8 +511,72 @@ export class HomeComponent implements OnInit {
       ) || "NULL";
 
     const urlWhatsapp: string = `https://wa.me/+57${number}?text=%C2%A1Hola+buen+día+te+informamos+que+haz+realizado+un+abono+a+tu+crédito+actual+por+un+valor+de+${payQuota}+...+tu+nuevo+saldo+es:${balance}!`;
-    window.location.href = urlWhatsapp;
+    //window.location.href = urlWhatsapp;
+    window.open(urlWhatsapp, "_blank");
     this.payQuota = "";
+    setTimeout(() => window.location.reload(), 200);
+  }
+
+  whatsAppSend(): void {
+    this.isLoading = false;
+    const number: string = this.creditDetail.phone;
+    const payQuota: string =
+      this.currencyPipe.transform(
+        this.payQuota.toString(),
+        "USD",
+        "symbol",
+        "1.0-0"
+      ) || "NULL";
+    const balance: string =
+      this.currencyPipe.transform(
+        this.balance.toString(),
+        "USD",
+        "symbol",
+        "1.0-0"
+      ) || "NULL";
+
+    const dateToDay = format(new Date(), "dd-MM-yyyy");
+
+    const msg = `⚠️ Estimado(a) ${this.creditDetail?.name}... *Hoy ${dateToDay}  realizaste ABONO a tú crédito por un valor de ${payQuota}*‼️ tú nuevo saldo es: ${balance}!, te informa Créditos la Suerte 💰`;
+    const msgDecode = encodeURIComponent(msg);
+    const url = this.sanitizer.bypassSecurityTrustUrl(
+      `https://api.whatsapp.com/send/?phone=%2B57${this.creditDetail.phone}&text=${msgDecode}&type=phone_number&app_absent=0`
+    );
+
+    // Extraer la URL segura del objeto SafeUrl
+    const urlSegura = url as any; // Convertir a tipo `any` para acceder a la propiedad
+    const urlString = urlSegura.changingThisBreaksApplicationSecurity;
+    // Abrir la URL en una nueva pestaña
+    window.open(urlString, "_blank");
+    this.payQuota = "";
+    setTimeout(() => window.location.reload(), 200);
+  }
+
+  whatsAppSendNoPay(): void {
+    this.isLoading = false;
+    const number: string = this.creditDetail.phone;
+    const balance: string =
+      this.currencyPipe.transform(
+        this.balance.toString(),
+        "USD",
+        "symbol",
+        "1.0-0"
+      ) || "NULL";
+
+    const dateToDay = format(new Date(), "dd-MM-yyyy");
+
+    const msg = `🚨 ⏰⚠️ Estimado(a) ${this.creditDetail?.name}... *Hoy ${dateToDay} no realizaste ABONO a tú crédito*‼️ Ponte al día lo más pronto posible, tú saldo es: ${balance}!, te informa Créditos la Suerte 💰`;
+    const msgDecode = encodeURIComponent(msg);
+    const url = this.sanitizer.bypassSecurityTrustUrl(
+      `https://api.whatsapp.com/send/?phone=%2B57${this.creditDetail.phone}&text=${msgDecode}&type=phone_number&app_absent=0`
+    );
+
+    // Extraer la URL segura del objeto SafeUrl
+    const urlSegura = url as any; // Convertir a tipo `any` para acceder a la propiedad
+    const urlString = urlSegura.changingThisBreaksApplicationSecurity;
+    // Abrir la URL en una nueva pestaña
+    window.open(urlString, "_blank");
+    setTimeout(() => window.location.reload(), 200);
   }
 
   confirmNoPay(): void {
@@ -518,7 +602,7 @@ export class HomeComponent implements OnInit {
             "Exito",
             response.message || "Usuario actualizado correctamente"
           );
-
+          this.whatsAppSendNoPay();
           this.getCredits();
         } else if (response.result === null) {
           this.createNotification("warning", "Algo salió mal", response.error);
@@ -571,13 +655,34 @@ export class HomeComponent implements OnInit {
     this.payQuota = "";
   }
 
-  renew() : void {
+  renew(): void {
     this.isRenew = !this.isRenew;
   }
 
-  closeRenew(event : boolean) : void {
+  closeRenew(event: boolean): void {
     this.isRenew = event;
     this.isLoading = true;
     window.location.reload();
+  }
+
+  wpCall() {
+    if (this.creditDetail?.colorNum == "red") {
+      const days =
+        this.creditDetail?.daysFinish === 1
+          ? "su crédito vence HOY"
+          : `a su crédito le quedan ${this.creditDetail?.daysFinish} días para vencerse`;
+
+      const msg = `🚨 ⏰⚠️ Estimado(a) ${this.creditDetail?.name}... *Alerta*‼️ *Alerta*‼️ ${days} ⏰⚠️🚨, te informa Créditos la Suerte 💰`;
+      const msgDecode = encodeURIComponent(msg);
+      const url = this.sanitizer.bypassSecurityTrustUrl(
+        `https://api.whatsapp.com/send/?phone=%2B57${this.creditDetail.phone}&text=${msgDecode}&type=phone_number&app_absent=0`
+      );
+
+      // Extraer la URL segura del objeto SafeUrl
+      const urlSegura = url as any; // Convertir a tipo `any` para acceder a la propiedad
+      const urlString = urlSegura.changingThisBreaksApplicationSecurity;
+      // Abrir la URL en una nueva pestaña
+      window.open(urlString, "_blank");
+    }
   }
 }

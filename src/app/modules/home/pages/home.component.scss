@@ -45,7 +45,7 @@
       border: none;
       box-shadow: none;
     }
-    &-btns{
+    &-btns {
       display: grid;
       grid-template-columns: auto auto;
       justify-items: center;
@@ -69,7 +69,8 @@
     filter: drop-shadow(0 1px 1px $gray);
     &-item {
       width: 300px;
-      min-height: 132px;
+      min-height: 170px;
+      align-items: center;
       background-color: $white;
       border-radius: 20px;
       border: 1px solid $gray-border;
@@ -131,6 +132,11 @@
         background-color: $black;
         border: 1 solid $black;
       }
+      &-number-wine {
+        background-color: #5e2129 !important;
+        border-radius: 100px;
+        border-color: #5e2129 !important;
+      }
       &-customer {
         display: grid;
         align-items: center;
@@ -148,7 +154,7 @@
       &-tag {
         background-color: $white;
         min-width: 50px;
-        min-height: 94px;
+        min-height: 170px;
         border-bottom-right-radius: 15px;
         border-top-right-radius: 15px;
         justify-self: flex-end;
@@ -265,32 +271,37 @@
       &-green {
         background-color: $green !important;
         border-radius: 100px;
-        border-color: $green !important;;
+        border-color: $green !important;
       }
       &-blue {
         background-color: $blue !important;
         border-radius: 100px;
-        border-color: $blue !important;;
+        border-color: $blue !important;
       }
       &-gray {
         background-color: $gray !important;
         border-radius: 100px;
-        border-color: $gray !important;;
+        border-color: $gray !important;
       }
       &-orange {
         background-color: $orange !important;
         border-radius: 100px;
-        border-color: $orange !important;;
+        border-color: $orange !important;
       }
       &-red {
         background-color: $red !important;
         border-radius: 100px;
-        border-color: $red !important;;
+        border-color: $red !important;
       }
       &-purple {
         background-color: $black !important;
         border-radius: 100px;
-        border-color: $black !important;;
+        border-color: $black !important;
+      }
+      &-wine {
+        background-color: #5e2129 !important;
+        border-radius: 100px;
+        border-color: #5e2129 !important;
       }
     }
     &-2 p {
@@ -353,7 +364,7 @@
       border-color: $red;
       height: auto;
     }
-    &-renew{
+    &-renew {
       border-radius: 10px;
       background-color: $gray;
       border-color: $gray;
@@ -450,9 +461,9 @@
   .home {
     &-search {
       grid-template-columns: auto auto auto;
-    align-items: center;
+      align-items: center;
 
-      &-btns{
+      &-btns {
         padding-top: 0px;
         gap: 5px;
         img {

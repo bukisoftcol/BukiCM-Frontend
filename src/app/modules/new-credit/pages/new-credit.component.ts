@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from "@angular/core";
 import {
   FormBuilder,
   FormControl,
@@ -68,7 +75,6 @@ export class NewCreditComponent implements OnInit, OnDestroy {
     if (this.creditDetail != undefined) {
       this.loadDataUpdate();
     }
-    console.log(this.creditDetail);
   }
 
   loadDataUpdate(): void {
@@ -88,7 +94,7 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       quotaValue: this.creditDetail.quotaValue,
       interests: this.creditDetail.interests,
       capitalValue: this.creditDetail.capital,
-      typePayment: (this.creditDetail.payment).toString(),
+      typePayment: this.creditDetail.payment.toString(),
       quotaNumbers: this.creditDetail.quotaNumbers,
       creditInsurance: this.creditDetail.creditInsurance,
     });
@@ -120,13 +126,13 @@ export class NewCreditComponent implements OnInit, OnDestroy {
         Validators.required,
         Validators.minLength(2),
       ]),
-      totalCredit: new FormControl("", [Validators.required]),
-      quotaValue: new FormControl("", [Validators.required]),
-      interests: new FormControl("", [Validators.required]),
-      capitalValue: new FormControl("", [Validators.required]),
+      totalCredit: new FormControl("", [Validators.required, Validators.minLength(2)]),
+      quotaValue: new FormControl("", [Validators.required, Validators.minLength(2)]),
+      interests: new FormControl("", [Validators.required, Validators.minLength(2)]),
+      capitalValue: new FormControl("", [Validators.required, Validators.minLength(2)]),
       typePayment: new FormControl("", [Validators.required]),
       quotaNumbers: new FormControl("", [Validators.required]),
-      creditInsurance: new FormControl("", [Validators.required]),
+      creditInsurance: new FormControl("", [Validators.required, Validators.minLength(2)]),
     });
 
     this.reactiveForm.valueChanges
@@ -165,14 +171,14 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       .getCreditByCustomer(this.idCustomer)
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
-        if (response.error === null) {
+        if (response?.error === null) {
           this.createNotification(
             "warning",
             "Lo sentimos",
             "El cliente ya tiene un crédito activo"
           );
           this.reactiveForm.get("searchCustomer")?.setValue("");
-        } else if (response.error) {
+        } else if (response?.error) {
           this.getCustomerById();
         }
         this.reactiveForm.get("identification")?.enable();
@@ -198,7 +204,6 @@ export class NewCreditComponent implements OnInit, OnDestroy {
     }
   }
 
-
   showUpdateConfirm(): void {
     this.modal.confirm({
       nzTitle: "<i>¿Realmente deseas actualizar este crédito?</i>",
@@ -208,7 +213,7 @@ export class NewCreditComponent implements OnInit, OnDestroy {
     });
   }
 
-  update() : void {
+  update(): void {
     this.updateCustomer();
   }
 
@@ -240,9 +245,14 @@ export class NewCreditComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.statusUpdate = false;
     this.newCreditService
-      .update(this.creditDetail.idCustomer, this.reactiveForm.value, this.creditDetail.position, this.creditDetail.idCredit)
+      .update(
+        this.creditDetail.idCustomer,
+        this.reactiveForm.value,
+        this.creditDetail.position,
+        this.creditDetail.idCredit
+      )
       .pipe(untilDestroyed(this))
-      .subscribe((response: IResponseHTTP) => {        
+      .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.createNotification(
             "success",
@@ -254,13 +264,14 @@ export class NewCreditComponent implements OnInit, OnDestroy {
           this.createNotification(
             "warning",
             "Lo sentimos",
-            response?.message || 'No fué posible renovar el crédito'
+            response?.message || "No fué posible renovar el crédito"
           );
         }
         this.getAllCustomers();
         this.reactiveForm.get("searchCustomer")?.setValue("");
       });
   }
+
   getCustomerById(): void {
     this.isLoading = true;
     this.newCreditService
@@ -294,8 +305,8 @@ export class NewCreditComponent implements OnInit, OnDestroy {
   }
 
   sumTotal(): void {
-    const capital = parseInt(this.reactiveForm.get("capitalValue")?.value,10);
-    const interests = parseInt(this.reactiveForm.get("interests")?.value,10);
+    const capital = parseInt(this.reactiveForm.get("capitalValue")?.value, 10);
+    const interests = parseInt(this.reactiveForm.get("interests")?.value, 10);
     this.reactiveForm.get("totalCredit")?.setValue(capital + interests);
   }
 
@@ -393,8 +404,9 @@ export class NewCreditComponent implements OnInit, OnDestroy {
   }
 
   updateCustomer(): void {
-
-    this.idCustomer = this.statusUpdate ? this.creditDetail.idCustomer : this.idCustomer;
+    this.idCustomer = this.statusUpdate
+      ? this.creditDetail.idCustomer
+      : this.idCustomer;
 
     this.isLoading = true;
     this.reactiveForm.get("identification")?.enable();
@@ -403,12 +415,11 @@ export class NewCreditComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
-          if(this.statusUpdate){
+          if (this.statusUpdate) {
             this.updateCredit();
           } else {
             this.saveCredit();
           }
-          
         } else if (response.result === null) {
           this.createNotification("warning", "Lo sentimos", response.error);
           this.isLoading = false;
