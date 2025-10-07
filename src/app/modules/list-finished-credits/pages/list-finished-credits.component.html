@@ -1,0 +1,45 @@
+<app-nav-bar></app-nav-bar>
+
+<div *ngIf="isLoading" class="spinner">
+  <div
+    class="spinner-border"
+    style="width: 3rem; height: 3rem"
+    role="status"
+  ></div>
+  <span class="">Cargando...</span>
+</div>
+
+<div *ngIf="!isLoading && !isNoData" class="list-credits-finished-main">
+  <span class="list-credits-finished-title">Créditos finalizados</span>
+
+  <div class="list-credits-finished-container">
+    <div
+      class="list-credits-finished-cards"
+      *ngFor="let item of listFinishedCredits"
+    >
+      <span>Nombre completo: </span>
+      <p>{{ item.fullName }}</p>
+      <hr />
+      <span>Total crédito:</span>
+      <p>${{ item.totalCredit | number }}</p>
+      <hr />
+      <span>Valor cuota:</span>
+      <p>${{ item.quotaValue | number }}</p>
+      <hr />
+      <span>Cantidad cuotas abonadas:</span>
+      <p>{{ item.quotaNumbers }}</p>
+      <hr />
+      <span style="text-align: right">Fecha: 01/12/2022</span>
+    </div>
+  </div>
+  <div class="list-credits-finished-total">
+    <span>Cantidad: {{ listFinishedCredits.length }} </span>
+  </div>
+</div>
+
+<div *ngIf="isNoData" class="home-data">
+  <img src="../../../../assets/icons/empty-box.png" alt="No data" />
+  <span style="text-align: center"
+    >No hay registro de créditos finalizados en este momento</span
+  >
+</div>

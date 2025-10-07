@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-light">
   <div class="container-fluid">
-    <p class="navbar-brand" style="font-size: 20px"
+    <p class="navbar-brand" style="font-size: 25px"
       >Creditos la suerte
       <img
         src="../../../../assets/icons/dollar.png"
@@ -29,16 +29,16 @@
           >
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')">Créditos nuevos</a>
+          <a class="nav-link active" (click)="routing('list-new-credits')" *ngIf="isVisible">Créditos nuevos</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')"
+          <a class="nav-link active" (click)="routing('list-finished-credits')" *ngIf="isVisible"
             >Créditos finalizados</a
           >
         </li>
-        <li class="nav-item">
-          <a class="nav-link active" (click)="routing('')">Clavos</a>
-        </li>
+        <!-- <li class="nav-item">
+          <a class="nav-link active" (click)="findClavo()">Clavos</a>
+        </li> -->
         <li class="nav-item">
           <a class="nav-link active" (click)="routing('basis-daily')"
             >Base del día</a
@@ -48,7 +48,7 @@
           <a class="nav-link active" (click)="routing('expenses')">Gastos</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('report-daily')"
+          <a class="nav-link active" (click)="routing('report-daily')" *ngIf="isVisible"
             >Informe diario</a
           >
         </li>
@@ -56,7 +56,7 @@
           <a class="nav-link active" (click)="routing('')">Sincronizar</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" (click)="routing('users')">Gestion de usuarios</a>
+          <a class="nav-link active" (click)="routing('users')" *ngIf="isVisible">Gestion de usuarios</a>
         </li>
         <li class="nav-item">
           

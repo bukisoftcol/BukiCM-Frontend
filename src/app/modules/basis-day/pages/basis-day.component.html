@@ -14,7 +14,14 @@
 
   <div *ngIf="!isVisibleRegisters" class="basis-add">
     <p>Ingresa el valor</p>
-    <input nz-input placeholder="" [(ngModel)]="value" type="number" />
+    <input
+      nz-input
+      [inputMask]="currencyInputMask"
+      placeholder=""
+      [(ngModel)]="value"
+      (click)="resetExpenseValue()"
+      (keyup)="checkPressedKey($event)"
+    />
     <button
       class="expenses-btn-save"
       nz-button
@@ -36,16 +43,34 @@
 
   <p *ngIf="isVisibleRegisters" class="basis-title">Registros</p>
   <div *ngIf="isVisibleRegisters" class="basis-registers">
-    <p>Registros</p>
+    <p *ngIf="isNoData" style="text-align: center">
+      No hay registros disponibles en este momento
+    </p>
+
     <div
       class="basis-registers-item"
       *ngFor="let register of registers; let i = index"
     >
-      <span class="basis-registers-item-num"> {{ i + 1 }}</span
-      ><span> {{ register.atCreated.split(" ")[0] }}</span>
-      <span> ${{ register.totalMoney | number }}</span>
+      <div class="basis-registers-item-1">
+        <span class="basis-registers-item-1-num"> {{ i + 1 }}</span>
+        <span> {{ register.atCreated.split(" ")[0] }}</span>
+        <button
+          (click)="showDeleteConfirm(register.id)"
+          style="background-color: white"
+          nz-button
+        >
+          <span nz-icon nzType="delete" nzTheme="outline" *ngIf="isVisible"></span>
+        </button>
+      </div>
+
+      <div class="basis-registers-item-2">
+        <span> ${{ register.totalMoney | number }}</span>
+        
+      </div>
     </div>
+    
   </div>
+
   <div *ngIf="isVisibleRegisters" class="basis-total">
     <span>TOTAL: ${{ total | number }}</span>
   </div>

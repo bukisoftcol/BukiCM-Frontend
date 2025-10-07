@@ -16,7 +16,7 @@ export class ExpensesService {
   save(observation: string, total: string) {
     const userId = sessionStorage.getItem("idGlobalUser") || "0";
     return this.http
-      .post<any>(`${environment.urlpi}/expenses/register`, {
+      .post<any>(`${environment.urlapi}/expenses/register`, {
         UserId: parseInt(userId, 10),
         TotalExpenses: total.toString(),
         Observation: observation,
@@ -35,7 +35,7 @@ export class ExpensesService {
   }
 
   getAll() {
-    return this.http.get<any>(`${environment.urlpi}/expenses`).pipe(
+    return this.http.get<any>(`${environment.urlapi}/expenses`).pipe(
       map((request: IResponseHTTP): any => {
         return request;
       }),
@@ -46,5 +46,26 @@ export class ExpensesService {
         });
       })
     );
+  }
+
+  delete(id : number) {
+    const userId = sessionStorage.getItem("idGlobalUser") || "0";
+    return this.http
+      .delete<any>(`${environment.urlapi}/expenses/${id}`)
+      .pipe(
+        map((request: IResponseHTTP): any => {
+          return {
+            result: [],
+            error: null,
+            message: request,
+          };
+        }),
+        catchError((e) => {
+          return of({
+            error: e.error.message,
+            result: null,
+          });
+        })
+      );
   }
 }

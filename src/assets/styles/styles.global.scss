@@ -3,18 +3,21 @@
 html,
 body {
   height: 100%;
-  font-size: 14px;
+  font-size: 25px;
+  zoom: reset;
 }
 
 body {
   margin: 0;
   font-family: "OpenSans", "Helvetica Neue", sans-serif;
+  zoom: reset;
 }
 
 * {
-  font-size: 14px;
+  font-size: 25px;
   margin: 0;
   font-family: "OpenSans-Regular", "Helvetica Neue", sans-serif;
+  zoom: reset;
 }
 
 //generals class
@@ -30,11 +33,15 @@ body {
 
 .global-input {
   background-color: $inputBackgroud;
-  color: $inputColor;
+  color: $black;
   border-radius: 10px;
   border-color: $white;
   min-width: 300px;
   height: 40px;
+}
+
+.global-input::placeholder {
+  color: $black;
 }
 
 .global-button {
@@ -43,6 +50,7 @@ body {
   border-radius: 10px;
   min-width: 300px;
   min-height: 40px;
+  height: fit-content;
 }
 
 .global-search {
@@ -102,8 +110,8 @@ body {
   border-color: $black;
   color: $black;
   border-radius: 10px;
-  font-size: 20px;
-  min-height: 40px;
+  font-size: 25px;
+  height: fit-content;
 }
 
 .expenses-btn-reg {
@@ -111,8 +119,22 @@ body {
   border-color: $black;
   color: $black;
   border-radius: 10px;
-  font-size: 20px;
+  font-size: 25px;
   min-height: 40px;
+  height: fit-content;
+}
+
+.home-data {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  padding-top: 100px;
+  img {
+    max-width: 200px;
+    max-height: 200px;
+  }
 }
 
 .expenses-btn-save {
@@ -120,21 +142,46 @@ body {
   border-color: $black;
   color: $white;
   border-radius: 10px;
-  font-size: 20px;
+  font-size: 25px;
   min-height: 40px;
+  height: fit-content;
 }
 
-
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
-  -webkit-appearance: none; 
-  margin: 0; 
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-input[type=number] { -moz-appearance:textfield; }
+input[type="number"] {
+  -moz-appearance: textfield;
+}
 
 //ng-zorro
 ::ng-deep {
+  .ant-select-item-option-content {
+    font-size: 25px;
+  }
+  .ant-picker-input > input {
+    font-size: 25px;
+  }
+
+  .ant-modal-title {
+    font-size: 25px;
+  }
+
+  .ant-modal-confirm-body .ant-modal-confirm-title {
+    font-size: 25px;
+  }
+
+  .ant-notification-notice-with-icon .ant-notification-notice-description {
+    font-size: 20px;
+  }
+
+  .ant-notification-notice-with-icon .ant-notification-notice-message {
+    font-size: 25px;
+  }
+
   .checkbox {
     .ant-checkbox-checked .ant-checkbox-inner {
       background-color: $primary;
@@ -160,5 +207,21 @@ input[type=number] { -moz-appearance:textfield; }
   .ant-select:not(.ant-select-customize-input) .ant-select-selector {
     border-radius: 10px;
     background-color: $inputBackgroud;
+  }
+}
+
+@include screen("desktop") {
+  html,
+  body {
+    height: 100%;
+    font-size: 15px;
+    zoom: reset;
+  }
+
+  * {
+    font-size: 15px;
+    margin: 0;
+    font-family: "OpenSans-Regular", "Helvetica Neue", sans-serif;
+    zoom: reset;
   }
 }

@@ -12,18 +12,32 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from "@angular/common/http";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { NgDesingModule } from "./shared/modules/ng-desing.module";
 import { InterceptorHttpService } from "./core/interceptors/interceptor.http.service";
+import { InputMaskModule } from "@ngneat/input-mask";
+import { PhonePipe } from "./core/pipes/phone.pipe";
+import { ServiceWorkerModule } from "@angular/service-worker";
+import { environment } from "../environments/environment";
 
 registerLocaleData(en);
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, PhonePipe],
   imports: [
+    ServiceWorkerModule.register("ngsw-config.json", {
+      enabled: environment.production,
+    }),
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
     BrowserAnimationsModule,
     NgDesingModule,
+    InputMaskModule,
+    ServiceWorkerModule.register("ngsw-worker.js", {
+      enabled: environment.production,
+      // Register the ServiceWorker as soon as the application is stable
+      // or after 30 seconds (whichever comes first).
+      registrationStrategy: "registerWhenStable:30000",
+    }),
   ],
   providers: [
     { provide: NZ_I18N, useValue: en_US },

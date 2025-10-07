@@ -28,11 +28,35 @@ nav {
       border-radius: 10px;
       cursor: pointer;
     }
+    a, p{
+      font-size: 15px;
+    }
+
     a:hover {
       text-decoration: underline;
+
     }
   }
 }
 
 @include screen("big-desktop") {
+  nav {
+    .nav-close-session {
+      background-color: $white;
+      border-color: $white;
+      color: $black !important;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    a, p{
+      font-size: 20px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+
+    }
+  }
 }
+
+

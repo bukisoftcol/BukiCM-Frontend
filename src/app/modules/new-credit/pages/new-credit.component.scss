@@ -15,8 +15,24 @@
   width: 370px;
 }
 
+.global-button {
+  min-width: 370px;
+}
+
+.global-button:disabled {
+  min-width: 370px;
+}
+
+.credits-input {
+  text-align: left !important;
+}
+
 .credit {
   &-main {
+    nz-select {
+      font-size: 25px;
+    }
+
     width: 100vw;
     height: 90%;
     display: grid;
@@ -28,7 +44,6 @@
     button {
       max-width: 150px;
     }
-
   }
   &-title {
     text-align: center;
@@ -44,7 +59,7 @@
     height: 100%;
     overflow-y: scroll;
     display: grid;
-    text-align: left;
+    text-align: left !important;
     grid-template-columns: auto;
     justify-content: center;
     p {

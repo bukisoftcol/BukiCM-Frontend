@@ -13,7 +13,6 @@
   &-title {
     font-size: 25px;
   }
-
   &-add {
     width: 100%;
     background-color: $inputBackgroud;
@@ -23,7 +22,7 @@
     grid-template-columns: auto;
     gap: 15px;
     p {
-      font-size: 16px;
+      font-size: 25px;
     }
     input {
       min-height: 40px;
@@ -45,9 +44,9 @@
     display: grid;
     grid-template-columns: auto;
     gap: 10px;
-
+    
     p {
-      font-size: 16px;
+      font-size: 25px;
     }
     &-item {
       display: grid;
@@ -61,15 +60,15 @@
 
       &-section {
         display: grid;
-        grid-template-columns: auto auto auto;
+        grid-template-columns: 10% 45% 34% 0%;
       }
 
       span {
-        font-size: 18px;
+        font-size: 25px;
       }
       &-num {
         background-color: $primary;
-        max-width: 30px;
+        max-width: 40px;
         border-radius: 25px;
       }
     }

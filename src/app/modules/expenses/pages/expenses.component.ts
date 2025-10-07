@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { createMask } from "@ngneat/input-mask";
 import { NzModalService } from "ng-zorro-antd/modal";
 import { NzNotificationService } from "ng-zorro-antd/notification";
 import { IExpenses } from "src/app/core/models/expenses.interface";
@@ -15,8 +16,22 @@ export class ExpensesComponent implements OnInit {
   expenseValue: string = "";
   observationValue: string = "";
   isLoading: boolean = false;
-  listRegister : IExpenses[] = [];
-  total : number = 0;
+  listRegister: IExpenses[] = [];
+  total: number = 0;
+  isNoData: boolean = false;
+  currencyInputMask = createMask({
+    alias: "numeric",
+    groupSeparator: ".",
+    digits: 0,
+    digitsOptional: false,
+    prefix: "$ ",
+    placeholder: "",
+    parser: (value: string) => {
+      const values = value?.split(" ");
+      return parseInt(values[1]?.split(".").join(""), 10);
+    },
+  });
+  isVisible : boolean = false;
 
   constructor(
     private modal: NzModalService,
@@ -24,7 +39,19 @@ export class ExpensesComponent implements OnInit {
     private notification: NzNotificationService
   ) {}
 
-  ngOnInit(): void {}
+  decodeFromBase64(base64: string): string {
+    // Decode the Base64 string to a byte array
+    const bytes = atob(base64).split('').map(char => char.charCodeAt(0));
+  
+    // Convert the byte array to a UTF-8 string
+    const decodedString = new TextDecoder().decode(new Uint8Array(bytes));
+  
+    return decodedString;
+  }
+  
+  ngOnInit(): void {
+    this.isVisible  = (this.decodeFromBase64(sessionStorage.getItem('idGlobalRol') || '2')) == '1' ? true : false;
+  }
 
   showSaveConfirm(): void {
     this.modal.confirm({
@@ -35,7 +62,7 @@ export class ExpensesComponent implements OnInit {
     });
   }
 
-  goBack() : void { 
+  goBack(): void {
     this.isVisibleRegisters = !this.isVisibleRegisters;
   }
 
@@ -61,11 +88,12 @@ export class ExpensesComponent implements OnInit {
   }
 
   getAll(): void {
+    this.total = 0;
     this.isLoading = true;
     this.expensesService
       .getAll()
       .pipe()
-      .subscribe((response: IResponseHTTP) => {        
+      .subscribe((response: IResponseHTTP) => {
         if (response.error === null) {
           this.filterListRegister(response?.result);
           this.generateTotal();
@@ -79,7 +107,10 @@ export class ExpensesComponent implements OnInit {
 
   filterListRegister(list: IExpenses[]): void {
     const userId = sessionStorage.getItem("idGlobalUser") || "0";
-    this.listRegister = list.filter((item) => item.userId == parseInt(userId, 10));
+    this.listRegister = list.filter(
+      (item) => item?.userId == parseInt(userId, 10)
+    );
+    this.isNoData = this.listRegister.length === 0 ? true : false;
   }
 
   generateTotal(): void {
@@ -90,5 +121,46 @@ export class ExpensesComponent implements OnInit {
 
   createNotification(type: string, title: string, message: string): void {
     this.notification.create(type, title, message);
+  }
+
+  showDeleteConfirm(id: number): void {
+    this.modal.confirm({
+      nzTitle: "<i>¿Deseas eliminar este registro?</i>",
+      nzContent: `<p>Recuerda que no podrás recuperar esta información</p>`,
+      nzOkText: "Si",
+      nzOnOk: () => this.delete(id),
+    });
+  }
+
+  delete(id: number): void {
+    this.isLoading = true;
+    this.expensesService
+      .delete(id)
+      .pipe()
+      .subscribe((response: IResponseHTTP) => {
+        if (response.error === null) {
+          this.createNotification(
+            "success",
+            "Exito",
+            "Registro eliminado correctamente"
+          );
+          this.isVisibleRegisters = !this.isVisibleRegisters;
+        } else if (response.result === null) {
+          this.createNotification("warning", "Algo salió mal", response.error);
+        }
+        this.expenseValue = "";
+        this.observationValue = "";
+        this.isLoading = false;
+      });
+  }
+
+  resetExpenseValue(): void {
+    this.expenseValue = "";
+  }
+
+  checkPressedKey(event: any): void {
+    if (event.key === "Backspace") {
+      this.expenseValue = "";
+    }
   }
 }

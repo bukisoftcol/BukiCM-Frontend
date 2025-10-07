@@ -15,7 +15,7 @@ import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
-
+import { NzAutocompleteModule } from 'ng-zorro-antd/auto-complete';
 @NgModule({
   declarations: [],
   imports: [
@@ -35,7 +35,8 @@ import { NzDividerModule } from 'ng-zorro-antd/divider';
     NzBreadCrumbModule,
     NzIconModule,
     NzSelectModule,
-    NzDividerModule
+    NzDividerModule,
+    NzAutocompleteModule
   ],
   exports: [
     FormsModule,
@@ -53,7 +54,8 @@ import { NzDividerModule } from 'ng-zorro-antd/divider';
     NzBreadCrumbModule,
     NzIconModule,
     NzSelectModule,
-    NzDividerModule
+    NzDividerModule,
+    NzAutocompleteModule
   ],
 })
 export class NgDesingModule {}

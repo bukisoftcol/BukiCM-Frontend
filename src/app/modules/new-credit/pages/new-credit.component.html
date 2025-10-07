@@ -1,158 +1,393 @@
 <app-nav-bar></app-nav-bar>
+<div *ngIf="isLoading" class="spinner">
+  <div
+    class="spinner-border"
+    style="width: 3rem; height: 3rem"
+    role="status"
+  ></div>
+  <span class="">Cargando...</span>
+</div>
 
-<div class="credit-main">
+<div *ngIf="!isLoading" class="credit-main">
+  <span class="credit-title">
+    {{ statusUpdate ? "Renovación de crédito" : "Nuevo crédito" }}</span
+  >
   <form class="credit-form" nz-form [formGroup]="reactiveForm">
-    <span class="credit-title">Nuevo crédito</span>
     <div></div>
     <div></div>
     <div></div>
     <div></div>
     <div></div>
     <div></div>
-    <div class="credit-search">
+    <div></div>
+    <div class="credit-search" *ngIf="!statusUpdate">
       <div class="credit-search-section">
         <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
           <input
             type="text"
             nz-input
-            placeholder="Búsqueda por cédula del cliente"
+            placeholder="Búsqueda por nombre del cliente"
             class="global-input-search"
             formControlName="searchCustomer"
+            (ngModelChange)="onChange($event)"
+            [nzAutocomplete]="auto"
           />
         </nz-input-group>
 
         <ng-template #suffixIconButton>
-          <button nz-button nzType="primary" nzSearch class="global-search" (click)="getCustomerById()">
+          <button nz-button nzType="primary" nzSearch class="global-search">
             <span nz-icon nzType="search" style="font-size: 25px"></span>
           </button>
         </ng-template>
+
+        <nz-autocomplete
+          [nzDataSource]="filteredOptions"
+          #auto
+        ></nz-autocomplete>
       </div>
     </div>
 
-    <p>Posición</p>
-    <input
-      formControlName="position"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <p *ngIf="!statusUpdate">Posición</p>
+    <nz-form-item *ngIf="!statusUpdate">
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('position')?.status ? 'success' : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="position"
+          class="global-input"
+          nz-input
+          placeholder=""
+          type="number"
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Nombre</p>
-    <input
-      formControlName="name"
-      class="global-input"
-      nz-input
-      placeholder=""
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('name')?.value === ''
+            ? ' '
+            : reactiveForm.get('name')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="name"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Apellido</p>
-    <input
-      formControlName="lastName"
-      class="global-input"
-      nz-input
-      placeholder=""
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('lastName')?.value === ''
+            ? ' '
+            : reactiveForm.get('lastName')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="lastName"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
-    <p>Documento ID</p>
-    <input
-      formControlName="identification"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <p *ngIf="!statusUpdate">Documento ID</p>
+    <nz-form-item *ngIf="!statusUpdate">
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('identification')?.value === ''
+            ? ' '
+            : reactiveForm.get('identification')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="identification"
+          class="global-input"
+          nz-input
+          placeholder=""
+          type="number"
+          (blur)="getCustomerByIdentification()"
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Barrio</p>
-    <input
-      formControlName="neighborhood"
-      class="global-input"
-      nz-input
-      placeholder=""
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('neighborhood')?.value === ''
+            ? ' '
+            : reactiveForm.get('neighborhood')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="neighborhood"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Dirección</p>
-    <input
-      formControlName="address"
-      class="global-input"
-      nz-input
-      placeholder=""
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('address')?.value === ''
+            ? ' '
+            : reactiveForm.get('address')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="address"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Ocupación</p>
-    <input
-      formControlName="career"
-      class="global-input"
-      nz-input
-      placeholder=""
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('career')?.value === ''
+            ? ' '
+            : reactiveForm.get('career')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="career"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Celular</p>
-    <input
-      formControlName="phone"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('phone')?.value === ''
+            ? ' '
+            : reactiveForm.get('phone')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          phoneMask
+          type="tel"
+          maxlength="14"
+          formControlName="phone"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Referencia</p>
-    <input
-      formControlName="referenceName"
-      class="global-input"
-      nz-input
-      placeholder=""
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('referenceName')?.value === ''
+            ? ' '
+            : reactiveForm.get('referenceName')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="referenceName"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Celular referencia</p>
-    <input
-      formControlName="referencePhone"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('referencePhone')?.value === ''
+            ? ' '
+            : reactiveForm.get('referencePhone')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          phoneMask
+          type="tel"
+          maxlength="14"
+          formControlName="referencePhone"
+          class="global-input"
+          nz-input
+          placeholder=""
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Valor capital</p>
-    <input
-      formControlName="capitalValue"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-      (ngModelChange)="sumTotal()"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('capitalValue')?.value === ''
+            ? ' '
+            : reactiveForm.get('capitalValue')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
+          formControlName="capitalValue"
+          class="global-input credits-input"
+          nz-input
+          (ngModelChange)="sumTotal()"
+          (click)="resetCapitalValue()"
+          (keyup)="checkPressedKeyCapital($event)"
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Intereses</p>
-    <input
-      formControlName="interests"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-      (ngModelChange)="sumTotal()"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('interests')?.value === ''
+            ? ' '
+            : reactiveForm.get('interests')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
+          formControlName="interests"
+          class="global-input credits-input"
+          nz-input
+          (ngModelChange)="sumTotal()"
+          (click)="resetInterestsValue()"
+          (keyup)="checkPressedKeyInterests($event)"
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Total credito</p>
-    <input
-      formControlName="totalCredit"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('totalCredit')?.value === ''
+            ? ' '
+            : reactiveForm.get('totalCredit')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
+          formControlName="totalCredit"
+          class="global-input credits-input"
+          nz-input
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Valor cuota</p>
-    <input
-      formControlName="quotaValue"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('quotaValue')?.value === ''
+            ? ' '
+            : reactiveForm.get('quotaValue')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
+          formControlName="quotaValue"
+          class="global-input credits-input"
+          nz-input
+          (click)="resetQuotaValueValue()"
+          (keyup)="checkPressedKeyQuotaValue($event)"
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Tipo de cobro</p>
-    <nz-select formControlName="typePayment" style="min-width: 370px;" >
+    <nz-select formControlName="typePayment" style="min-width: 370px">
       <nz-option nzValue="1" nzLabel="Diario"></nz-option>
       <nz-option nzValue="2" nzLabel="Semanal"></nz-option>
       <nz-option nzValue="3" nzLabel="Quincenal"></nz-option>
@@ -160,31 +395,85 @@
     </nz-select>
 
     <p>Cuotas</p>
-    <input
-      formControlName="quotaNumbers"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('quotaNumbers')?.value === ''
+            ? ' '
+            : reactiveForm.get('quotaNumbers')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          formControlName="quotaNumbers"
+          class="global-input"
+          nz-input
+          placeholder=""
+          type="number"
+        />
+      </nz-form-control>
+    </nz-form-item>
 
     <p>Seguro</p>
-    <input
-      formControlName="creditInsurance"
-      class="global-input"
-      nz-input
-      placeholder=""
-      type="number"
-    />
+    <nz-form-item>
+      <nz-form-control
+        [nzValidateStatus]="
+          reactiveForm.get('creditInsurance')?.value === ''
+            ? ' '
+            : reactiveForm.get('creditInsurance')?.valid === true
+            ? 'success'
+            : 'error'
+        "
+        [nzSpan]="0"
+        nzErrorTip=""
+        nzHasFeedback
+      >
+        <input
+          [inputMask]="currencyInputMask"
+          placeholder="$ 0"
+          formControlName="creditInsurance"
+          class="global-input credits-input"
+          nz-input
+          placeholder=""
+          (click)="resetCreditInsuranceValue()"
+          (keyup)="checkPressedKeyCreditInsurance($event)"
+        />
+      </nz-form-control>
+    </nz-form-item>
   </form>
+
+  <button
+    *ngIf="!statusUpdate"
+    nz-button
+    nzType="primary"
+    class="global-button"
+    [disabled]="!reactiveForm.valid"
+    (click)="showSaveConfirm()"
+  >
+    Guardar
+  </button>
+
+  <button
+    *ngIf="statusUpdate"
+    nz-button
+    nzType="primary"
+    class="global-button"
+    [disabled]="!reactiveForm.valid"
+    (click)="showUpdateConfirm()"
+  >
+    Actualizar
+  </button>
 
   <button
     nz-button
     nzType="primary"
     class="global-button"
-    [disabled]="!reactiveForm.valid"
-    (click) ="question()"
+    (click)="clearForm(true)"
   >
-    Guardar
+    Limpiar formulario
   </button>
 </div>
