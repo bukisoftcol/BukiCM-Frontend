@@ -565,7 +565,7 @@ export class HomeComponent implements OnInit {
 
     const dateToDay = format(new Date(), "dd-MM-yyyy");
 
-    const msg = `🚨 ⏰⚠️ Estimado(a) ${this.creditDetail?.name}... *Hoy ${dateToDay} no realizaste ABONO a tú crédito*‼️ Ponte al día lo más pronto posible, tú saldo es: ${balance}!, te informa Créditos la Suerte 💰`;
+    const msg = `🚨 ⏰⚠️ Estimado(a) ${this.creditDetail?.name}... *Hoy ${dateToDay} ‼️ NO ‼️ realizaste ABONO a tú crédito*‼️ Ponte al día lo más pronto posible, tú saldo es: ${balance}!, te informa Créditos la Suerte 💰`;
     const msgDecode = encodeURIComponent(msg);
     const url = this.sanitizer.bypassSecurityTrustUrl(
       `https://api.whatsapp.com/send/?phone=%2B57${this.creditDetail.phone}&text=${msgDecode}&type=phone_number&app_absent=0`
